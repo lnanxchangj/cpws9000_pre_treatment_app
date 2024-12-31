@@ -75,6 +75,7 @@ static int update_success_todo(void)
     uint8_t data[8] = {0x04, 0x05, 0x01, 0x01, 0xFF, 0x00, 0x00, 0x00};
     CAN_Send_Message(0x4F0, data, 8);
     test_write(APP_Num, APP_update_OFF);
+    rt_thread_delay(10);
     if (stmflash_read_word(APP_Num) == APP_update_OFF)
     {
       rt_kprintf("System upgrade successful\n");
