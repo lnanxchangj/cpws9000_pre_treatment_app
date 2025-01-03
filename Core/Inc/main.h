@@ -71,10 +71,12 @@ extern "C"
 #define HARDWART_VERSION 2404
 #define SOFTWARE_VERSION "1.1.0.0"
 
-#define APP_update_OFF 0xFFFFFFFF
-#define APP_update_ON  0x00000000
-#define APP_Num        0x08004000 // update flag address
-#define APP1LICATION_ADDRESS 0x08020000 // update app1 address
+#define FLASH_APP1_ADDR         0x08020000
+#define FLASH_APP2_ADDR         0x08040000
+#define UPDATA_FLAG             0x08004000
+#define UPDATA_STATE            0x08004004
+#define UPDATA_OFF              0xFFFFFFFF
+#define UPDATA_ON               0x00000000
 
 
   enum PWM_CH

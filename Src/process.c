@@ -227,7 +227,14 @@ void process_thread_entry(void *parameter)
             {
                 if (!motor_sample_in.state_run)
                 {
-                    SEND_REPLY_FINISH(0x02, 0x03, 0x00, 0x00, 0xff);
+                    if(sensor_state_check(SENSOR_SAMPLE_IN_LIMIT)==SENSOR_MOTOR_SAMPLE_IN_LIMIT_UNCHECK)
+                    {
+                        SEND_REPLY_FINISH(0x02, 0x01, 0x00, 0x00, 0xff);
+                    }
+                    else
+                    {
+                        SEND_REPLY_FINISH(0x02, 0x03, 0x00, 0x00, 0xff);
+                    }
                     process_state = PROCESS_NO_RUN;
                 }
                 else if (time_cnt > 1000)
@@ -273,22 +280,13 @@ void process_thread_entry(void *parameter)
                 // debug_printf(LOG_TAG, "Executing horizontal sample out...\n");
                 if (!motor_sample_out.state_run)
                 {
-                    if (sensor_state_check(SENSOR_SAMPLE_OUT_FRONT) == SENSOR_MOTOR_SAMPLE_OUT_FRONT_CHECK)
-                    {
-                        rt_event_send(motor_position_control_event, MOTOR_EVENT_HORIZONTAL_LEFT);
-                        time_cnt = 0;
-                        state = SAMPLE_OUT_EVENT_SAMPLE_OUT_PUSH_TUBE_RACK;
-                    }
-                    else
-                    {
-                        debug_printf(LOG_TAG, "Executing sample_out motor moves error...\n");
-                        SEND_REPLY_BUG(0x11);
-                        process_state = PROCESS_NO_RUN;
-                    }
+                    rt_event_send(motor_position_control_event, MOTOR_EVENT_HORIZONTAL_LEFT);
+                    time_cnt = 0;
+                    state = SAMPLE_OUT_EVENT_SAMPLE_OUT_PUSH_TUBE_RACK;
                 }
                 else if (time_cnt > 1000)
                 {
-                    debug_printf(LOG_TAG, "Executing sample_out motor moves error...\n");
+                    debug_printf(LOG_TAG, "Executing sample_out motor moves error2...\n");
                     motor_movement_ctrl(&motor_sample_out, CCW, OFF, 0, OFF);
                     SEND_REPLY_BUG(0x11);
                     process_state = PROCESS_NO_RUN;
@@ -302,7 +300,7 @@ void process_thread_entry(void *parameter)
                 {
                     if (sensor_state_check(SENSOR_CROSS_LEFT) != SENSOR_MOTOR_HORIZONTAL_LEFT_CHECK)
                     {
-                        debug_printf(LOG_TAG, "Executing horizontal motor moves error...\n");
+                        debug_printf(LOG_TAG, "Executing horizontal motor moves error1...\n");
                         SEND_REPLY_BUG(0x19);
                         process_state = PROCESS_NO_RUN;
                     }
@@ -316,7 +314,7 @@ void process_thread_entry(void *parameter)
                 }
                 else if (time_cnt > 1000)
                 {
-                    debug_printf(LOG_TAG, "Executing horizontal motor moves error...\n");
+                    debug_printf(LOG_TAG, "Executing horizontal motor moves error2...\n");
                     motor_movement_ctrl(&motor_horizontal, DIR_MOTOR_SAMPLE_OUT_BEHIND, OFF, 0, OFF);
                     SEND_REPLY_BUG(0x19);
                     process_state = PROCESS_NO_RUN;
@@ -335,7 +333,7 @@ void process_thread_entry(void *parameter)
                 }
                 else if (time_cnt > 1000)
                 {
-                    debug_printf(LOG_TAG, "Executing sample_out motor moves error...\n");
+                    debug_printf(LOG_TAG, "Executing sample_out motor moves error3...\n");
                     motor_movement_ctrl(&motor_sample_out, DIR_MOTOR_SAMPLE_OUT_BEHIND, OFF, 0, OFF);
                     SEND_REPLY_BUG(0x11);
                     process_state = PROCESS_NO_RUN;
@@ -349,7 +347,7 @@ void process_thread_entry(void *parameter)
                 {
                     if (sensor_state_check(SENSOR_CROSS_RIGHT) != SENSOR_MOTOR_HORIZONTAL_RIGHT_CHECK)
                     {
-                        debug_printf(LOG_TAG, "Executing horizontal motor moves error...\n");
+                        debug_printf(LOG_TAG, "Executing horizontal motor moves error3...\n");
                         SEND_REPLY_BUG(0x19);
                         process_state = PROCESS_NO_RUN;
                     }
@@ -363,7 +361,7 @@ void process_thread_entry(void *parameter)
                 }
                 else if (time_cnt > 1000)
                 {
-                    debug_printf(LOG_TAG, "Executing horizontal motor moves error...\n");
+                    debug_printf(LOG_TAG, "Executing horizontal motor moves error4...\n");
                     motor_movement_ctrl(&motor_horizontal, DIR_MOTOR_SAMPLE_OUT_BEHIND, OFF, 0, OFF);
                     SEND_REPLY_BUG(0x19);
                     process_state = PROCESS_NO_RUN;
@@ -377,7 +375,7 @@ void process_thread_entry(void *parameter)
                 {
                     if (sensor_state_check(SENSOR_SAMPLE_OUT_FRONT) != SENSOR_MOTOR_SAMPLE_IN_FRONT_CHECK)
                     {
-                        debug_printf(LOG_TAG, "Executing sample_out motor moves error...\n");
+                        debug_printf(LOG_TAG, "Executing sample_out motor moves error4...\n");
                         SEND_REPLY_BUG(0x11);
                         process_state = PROCESS_NO_RUN;
                     }

@@ -140,7 +140,7 @@ extern int $Super$$main(void);
 /* re-define main function */
 int $Sub$$main(void)
 {
-    SCB->VTOR = APP1LICATION_ADDRESS;
+    SCB->VTOR = FLASH_APP1_ADDR;
     rtthread_startup();
     return 0;
 }

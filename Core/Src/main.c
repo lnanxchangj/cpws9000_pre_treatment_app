@@ -70,13 +70,13 @@ MSH_CMD_EXPORT(reboot, Reboot System);
 
 static int update_success_todo(void)
 {
-  if (stmflash_read_word(APP_Num) == APP_update_ON)
+  if (stmflash_read_word(UPDATA_FLAG) == UPDATA_ON)
   {
     uint8_t data[8] = {0x04, 0x05, 0x01, 0x01, 0xFF, 0x00, 0x00, 0x00};
     CAN_Send_Message(0x4F0, data, 8);
-    test_write(APP_Num, APP_update_OFF);
+    test_write(UPDATA_FLAG, UPDATA_OFF);
     rt_thread_delay(10);
-    if (stmflash_read_word(APP_Num) == APP_update_OFF)
+    if (stmflash_read_word(UPDATA_FLAG) == UPDATA_OFF)
     {
       rt_kprintf("System upgrade successful\n");
       return 0;
@@ -87,7 +87,7 @@ static int update_success_todo(void)
       return 1;
     }
   }
-  else if (stmflash_read_word(APP_Num) == APP_update_OFF)
+  else if (stmflash_read_word(UPDATA_FLAG) == UPDATA_OFF)
   {
     rt_kprintf("No upgrade, start sequentially\n");
     return 0;
@@ -95,7 +95,7 @@ static int update_success_todo(void)
   else
   {
     rt_kprintf("Flag data abnormality\n");
-    test_write(APP_Num, APP_update_OFF);
+    test_write(UPDATA_FLAG, UPDATA_OFF);
     return 0;
   }
 }

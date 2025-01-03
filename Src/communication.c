@@ -4,6 +4,7 @@
 #include "can_init.h"
 #include "mj_3000.h"
 #include "motor.h"
+#include "stmflash.h"
 
 #define LOG_TAG "communication:"
 
@@ -743,6 +744,7 @@ static void communication_assignment(struct communication_obj *communication_obj
     case T_BOOTLOADER:
     {
         debug_printf(LOG_TAG, "order is T_BOOTLOADER\n");
+        test_write(UPDATA_STATE, UPDATA_ON);
         HAL_NVIC_SystemReset();
         break;
     }
@@ -766,13 +768,6 @@ static void communication_assignment(struct communication_obj *communication_obj
     case T_RESET_SUCCESS:
     {
         debug_printf(LOG_TAG, "order is T_RESET_SUCCESS\n");
-        break;
-    }
-
-    case T_CAN_UPDATE:
-    {
-        debug_printf(LOG_TAG, "order is T_CAN_UPDATE\n");
-        HAL_NVIC_SystemReset();
         break;
     }
 

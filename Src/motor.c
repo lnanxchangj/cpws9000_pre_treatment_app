@@ -603,7 +603,7 @@ void motor_position_control_thread_entry(void *parameter)
                 }
                 else
                 {
-                    motor_movement_ctrl(&motor_sample_out, DIR_MOTOR_SAMPLE_OUT_FRONT, ON, 5000, OFF);
+                    motor_movement_ctrl(&motor_sample_out, DIR_MOTOR_SAMPLE_OUT_FRONT, ON, 5000+100, OFF);
                     sensor_flag_before_move[SENSOR_SAMPLE_OUT_FRONT] = SENSOR_MOTOR_SAMPLE_OUT_FRONT_UNCHECK;
                 }
                 time_cnt[SENSOR_SAMPLE_OUT_FRONT] = 0;
