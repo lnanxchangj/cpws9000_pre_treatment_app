@@ -603,7 +603,7 @@ void motor_position_control_thread_entry(void *parameter)
                 }
                 else
                 {
-                    motor_movement_ctrl(&motor_sample_out, DIR_MOTOR_SAMPLE_OUT_FRONT, ON, 5000+100, OFF);
+                    motor_movement_ctrl(&motor_sample_out, DIR_MOTOR_SAMPLE_OUT_FRONT, ON, 5000 + 100, OFF);
                     sensor_flag_before_move[SENSOR_SAMPLE_OUT_FRONT] = SENSOR_MOTOR_SAMPLE_OUT_FRONT_UNCHECK;
                 }
                 time_cnt[SENSOR_SAMPLE_OUT_FRONT] = 0;
@@ -658,6 +658,8 @@ void motor_position_control_thread_entry(void *parameter)
             if (recv_event & MOTOR_EVENT_SHAKE_FRONT_BEHIND_FRONT)
             {
                 // debug_printf(LOG_TAG, "The current task is changed to MOTOR_EVENT_SHAKE_FRONT_BEHIND_FRONT\n");
+
+#if USE_SHAKE_FRONT_SENSOR
                 if (sensor_state_check(SENSOR_SHAKE_FRONT) == SENSOR_MOTOR_SHAKE_F_B_FRONT_CHECK)
                 {
                     motor_movement_ctrl(&motor_shake_front_behind, DIR_MOTOR_SHAKE_F_B_BEHIND, ON, 2 * SPR, OFF);
@@ -668,6 +670,9 @@ void motor_position_control_thread_entry(void *parameter)
                     motor_movement_ctrl(&motor_shake_front_behind, DIR_MOTOR_SHAKE_F_B_FRONT, ON, firmware_parameter.Step_Shake_Inside_Get_Toss, OFF);
                     sensor_flag_before_move[SENSOR_SHAKE_FRONT] = SENSOR_MOTOR_SHAKE_F_B_FRONT_UNCHECK;
                 }
+#else
+                motor_movement_ctrl(&motor_shake_front_behind, DIR_MOTOR_SHAKE_F_B_FRONT, ON, firmware_parameter.Step_Shake_Inside_Get_Toss, OFF);
+#endif
                 time_cnt[SENSOR_SHAKE_FRONT] = 0;
                 sensor_flag |= ON << SENSOR_SHAKE_FRONT;
                 sensor_flag &= ~(ON << SENSOR_SHAKE_BEHIND);
@@ -1076,6 +1081,7 @@ void motor_position_control_thread_entry(void *parameter)
             if (sensor_flag & (ON << SENSOR_SHAKE_FRONT))
             {
                 time_cnt[SENSOR_SHAKE_FRONT]++;
+                #if USE_SHAKE_FRONT_SENSOR
                 if (sensor_state_check(SENSOR_SHAKE_FRONT) != sensor_flag_before_move[SENSOR_SHAKE_FRONT])
                 {
                     // debug_printf(LOG_TAG, "sensor shake front is triggered\n");
@@ -1096,6 +1102,21 @@ void motor_position_control_thread_entry(void *parameter)
                     motor_shake_front_behind.state_error = 1;
                     sensor_flag &= ~(ON << SENSOR_SHAKE_FRONT);
                 }
+                #else
+                if (sensor_state_check(SENSOR_SHAKE_BEHIND) ==SENSOR_MOTOR_SHAKE_F_B_BEHIND_UNCHECK&&!motor_shake_front_behind.state_run)
+                {
+                    // debug_printf(LOG_TAG, "sensor shake front is triggered\n");
+                    motor_shake_front_behind.state_error = 0;
+                    sensor_flag &= ~(ON << SENSOR_SHAKE_FRONT);
+                }
+                else if (time_cnt[SENSOR_SHAKE_FRONT] > TIME_MOTOR_SENSOR_OVER_TIME)
+                {
+                    // debug_printf(LOG_TAG, "sensor shake front is not triggered and over time\n");
+                    motor_movement_ctrl(&motor_shake_front_behind, CCW, OFF, 0, OFF);
+                    motor_shake_front_behind.state_error = 1;
+                    sensor_flag &= ~(ON << SENSOR_SHAKE_FRONT);
+                }
+                #endif
             }
 
             if (sensor_flag & (ON << SENSOR_SHAKE_BEHIND))

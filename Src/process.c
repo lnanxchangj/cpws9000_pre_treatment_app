@@ -227,7 +227,7 @@ void process_thread_entry(void *parameter)
             {
                 if (!motor_sample_in.state_run)
                 {
-                    if(sensor_state_check(SENSOR_SAMPLE_IN_LIMIT)==SENSOR_MOTOR_SAMPLE_IN_LIMIT_UNCHECK)
+                    if (sensor_state_check(SENSOR_SAMPLE_IN_LIMIT) == SENSOR_MOTOR_SAMPLE_IN_LIMIT_UNCHECK)
                     {
                         SEND_REPLY_FINISH(0x02, 0x01, 0x00, 0x00, 0xff);
                     }
@@ -646,6 +646,7 @@ void process_thread_entry(void *parameter)
             {
                 if (!motor_shake_front_behind.state_run)
                 {
+#if USE_SHAKE_FRONT_SENSOR
                     if (sensor_state_check(SENSOR_SHAKE_FRONT) == SENSOR_MOTOR_SHAKE_F_B_FRONT_CHECK)
                     {
                         // debug_printf(LOG_TAG, "Shake start: Moving to top...\n");
@@ -659,6 +660,21 @@ void process_thread_entry(void *parameter)
                         SEND_REPLY_BUG(0x13);
                         process_state = PROCESS_NO_RUN;
                     }
+#else
+                    if (sensor_state_check(SENSOR_SHAKE_BEHIND) == SENSOR_MOTOR_SHAKE_F_B_BEHIND_CHECK)
+                    {
+                        debug_printf(LOG_TAG, "Shake start: Shake f_b error...\n");
+                        SEND_REPLY_BUG(0x13);
+                        process_state = PROCESS_NO_RUN;
+                    }
+                    else
+                    {
+                        // debug_printf(LOG_TAG, "Shake start: Moving to top...\n");
+                        rt_event_send(motor_position_control_event, MOTOR_EVENT_SHAKE_LIFT_TOP);
+                        time_cnt = 0;
+                        state = SHAKE_EVENT_START_SHAKE_TOP_ALITTLE;
+                    }
+#endif
                 }
                 else if (time_cnt > 1000)
                 {
