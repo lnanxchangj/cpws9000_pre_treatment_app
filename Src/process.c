@@ -163,18 +163,21 @@ void process_thread_entry(void *parameter)
                 if (!motor_sample_in.state_run)
                 {
                     // debug_printf(LOG_TAG, "Executing sample in front - sample_in motor on the front...\n");
-                    if (sensor_state_check(SENSOR_SAMPLE_IN_LIMIT) == SENSOR_MOTOR_SAMPLE_IN_LIMIT_CHECK || sensor_state_check(SENSOR_SAMPLE_IN_FRONT) == SENSOR_MOTOR_SAMPLE_IN_FRONT_CHECK)
-                    {
-                        motor_movement_ctrl(&motor_sample_in, DIR_MOTOR_SAMPLE_IN_FRONT, ON, firmware_parameter.Step_Injection, OFF);
-                        time_cnt = 0;
-                        state = SAMPLE_IN_EVENT_SAMPLE_IN_BEHIND;
-                    }
-                    else
-                    {
-                        debug_printf(LOG_TAG, "Executing sample_in motor moves error...1\n");
-                        SEND_REPLY_BUG(0x10);
-                        process_state = PROCESS_NO_RUN;
-                    }
+                    // if (sensor_state_check(SENSOR_SAMPLE_IN_LIMIT) == SENSOR_MOTOR_SAMPLE_IN_LIMIT_CHECK || sensor_state_check(SENSOR_SAMPLE_IN_FRONT) == SENSOR_MOTOR_SAMPLE_IN_FRONT_CHECK)
+                    // {
+                    //     motor_movement_ctrl(&motor_sample_in, DIR_MOTOR_SAMPLE_IN_FRONT, ON, firmware_parameter.Step_Injection, OFF);
+                    //     time_cnt = 0;
+                    //     state = SAMPLE_IN_EVENT_SAMPLE_IN_BEHIND;
+                    // }
+                    // else
+                    // {
+                    //     debug_printf(LOG_TAG, "Executing sample_in motor moves error...1\n");
+                    //     SEND_REPLY_BUG(0x10);
+                    //     process_state = PROCESS_NO_RUN;
+                    // }
+                    motor_movement_ctrl(&motor_sample_in, DIR_MOTOR_SAMPLE_IN_FRONT, ON, firmware_parameter.Step_Injection, OFF);
+                    time_cnt = 0;
+                    state = SAMPLE_IN_EVENT_SAMPLE_IN_BEHIND;
                 }
                 else if (time_cnt > 1000)
                 {
