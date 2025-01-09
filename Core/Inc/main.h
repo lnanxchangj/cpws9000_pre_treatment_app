@@ -81,7 +81,6 @@ extern "C"
 #define UPDATA_OFF              0xFFFFFFFF
 #define UPDATA_ON               0x00000000
 
-
   enum PWM_CH
   {
     CH_1 = TIM_CHANNEL_1,

@@ -271,10 +271,26 @@ void process_thread_entry(void *parameter)
             {
                 rt_event_send(motor_position_control_event, MOTOR_EVENT_SAMPLE_OUT_FRONT);
                 time_cnt = 0;
-                state = SAMPLE_OUT_EVENT_HORIZONTAL_SAMPLE_OUT;
+                state = SAMPLE_OUT_EVENT_SAMPLE_OUT_FRONT_FIRST_ALITTLE;
                 break;
             }
-
+            case SAMPLE_OUT_EVENT_SAMPLE_OUT_FRONT_FIRST_ALITTLE:
+            {
+                if (!motor_sample_out.state_run)
+                {
+                    motor_movement_ctrl(&motor_sample_out, DIR_MOTOR_SAMPLE_OUT_FRONT, ON, 300, OFF);
+                    time_cnt = 0;
+                    state = SAMPLE_OUT_EVENT_HORIZONTAL_SAMPLE_OUT;
+                }
+                else if (time_cnt > 1000)
+                {
+                    debug_printf(LOG_TAG, "Executing sample_out motor moves error1...\n");
+                    motor_movement_ctrl(&motor_sample_out, CCW, OFF, 0, OFF);
+                    SEND_REPLY_BUG(0x11);
+                    process_state = PROCESS_NO_RUN;
+                }
+                break;
+            }
             case SAMPLE_OUT_EVENT_HORIZONTAL_SAMPLE_OUT:
             {
                 // debug_printf(LOG_TAG, "Executing horizontal sample out...\n");
@@ -298,19 +314,23 @@ void process_thread_entry(void *parameter)
             {
                 if (!motor_horizontal.state_run)
                 {
-                    if (sensor_state_check(SENSOR_CROSS_LEFT) != SENSOR_MOTOR_HORIZONTAL_LEFT_CHECK)
-                    {
-                        debug_printf(LOG_TAG, "Executing horizontal motor moves error1...\n");
-                        SEND_REPLY_BUG(0x19);
-                        process_state = PROCESS_NO_RUN;
-                    }
-                    else
-                    {
-                        // debug_printf(LOG_TAG, "Executing sample out push tube rack...\n");
-                        rt_event_send(motor_position_control_event, MOTOR_EVENT_SAMPLE_OUT_BEHIND);
-                        time_cnt = 0;
-                        state = SAMPLE_OUT_EVENT_HORIZONTAL_RESET;
-                    }
+                    // if (sensor_state_check(SENSOR_CROSS_LEFT) != SENSOR_MOTOR_HORIZONTAL_LEFT_CHECK)
+                    // {
+                    //     debug_printf(LOG_TAG, "Executing horizontal motor moves error1...\n");
+                    //     SEND_REPLY_BUG(0x19);
+                    //     process_state = PROCESS_NO_RUN;
+                    // }
+                    // else
+                    // {
+                    //     // debug_printf(LOG_TAG, "Executing sample out push tube rack...\n");
+                    //     rt_event_send(motor_position_control_event, MOTOR_EVENT_SAMPLE_OUT_BEHIND);
+                    //     time_cnt = 0;
+                    //     state = SAMPLE_OUT_EVENT_HORIZONTAL_RESET;
+                    // }
+                    // debug_printf(LOG_TAG, "Executing sample out push tube rack...\n");
+                    rt_event_send(motor_position_control_event, MOTOR_EVENT_SAMPLE_OUT_BEHIND);
+                    time_cnt = 0;
+                    state = SAMPLE_OUT_EVENT_HORIZONTAL_RESET;
                 }
                 else if (time_cnt > 1000)
                 {
@@ -345,19 +365,23 @@ void process_thread_entry(void *parameter)
             {
                 if (!motor_horizontal.state_run)
                 {
-                    if (sensor_state_check(SENSOR_CROSS_RIGHT) != SENSOR_MOTOR_HORIZONTAL_RIGHT_CHECK)
-                    {
-                        debug_printf(LOG_TAG, "Executing horizontal motor moves error3...\n");
-                        SEND_REPLY_BUG(0x19);
-                        process_state = PROCESS_NO_RUN;
-                    }
-                    else
-                    {
-                        // debug_printf(LOG_TAG, "Executing sample out front...\n");
-                        rt_event_send(motor_position_control_event, MOTOR_EVENT_SAMPLE_OUT_FRONT);
-                        time_cnt = 0;
-                        state = SAMPLE_OUT_EVENT_SAMPLE_OUT_FRONT_ALITTLE;
-                    }
+                    // if (sensor_state_check(SENSOR_CROSS_RIGHT) != SENSOR_MOTOR_HORIZONTAL_RIGHT_CHECK)
+                    // {
+                    //     debug_printf(LOG_TAG, "Executing horizontal motor moves error3...\n");
+                    //     SEND_REPLY_BUG(0x19);
+                    //     process_state = PROCESS_NO_RUN;
+                    // }
+                    // else
+                    // {
+                    //     // debug_printf(LOG_TAG, "Executing sample out front...\n");
+                    //     rt_event_send(motor_position_control_event, MOTOR_EVENT_SAMPLE_OUT_FRONT);
+                    //     time_cnt = 0;
+                    //     state = SAMPLE_OUT_EVENT_SAMPLE_OUT_FRONT_ALITTLE;
+                    // }
+                    // debug_printf(LOG_TAG, "Executing sample out front...\n");
+                    rt_event_send(motor_position_control_event, MOTOR_EVENT_SAMPLE_OUT_FRONT);
+                    time_cnt = 0;
+                    state = SAMPLE_OUT_EVENT_SAMPLE_OUT_FRONT_ALITTLE;
                 }
                 else if (time_cnt > 1000)
                 {
@@ -373,18 +397,21 @@ void process_thread_entry(void *parameter)
             {
                 if (!motor_sample_out.state_run)
                 {
-                    if (sensor_state_check(SENSOR_SAMPLE_OUT_FRONT) != SENSOR_MOTOR_SAMPLE_IN_FRONT_CHECK)
-                    {
-                        debug_printf(LOG_TAG, "Executing sample_out motor moves error4...\n");
-                        SEND_REPLY_BUG(0x11);
-                        process_state = PROCESS_NO_RUN;
-                    }
-                    else
-                    {
-                        // debug_printf(LOG_TAG, "Executing sample out front alittle...\n");
-                        motor_movement_ctrl(&motor_sample_out, DIR_MOTOR_SAMPLE_OUT_FRONT, ON, 500, OFF);
-                        state = SAMPLE_OUT_EVENT_SEND_FINISHED;
-                    }
+                    // if (sensor_state_check(SENSOR_SAMPLE_OUT_FRONT) != SENSOR_MOTOR_SAMPLE_IN_FRONT_CHECK)
+                    // {
+                    //     debug_printf(LOG_TAG, "Executing sample_out motor moves error4...\n");
+                    //     SEND_REPLY_BUG(0x11);
+                    //     process_state = PROCESS_NO_RUN;
+                    // }
+                    // else
+                    // {
+                    //     // debug_printf(LOG_TAG, "Executing sample out front alittle...\n");
+                    //     motor_movement_ctrl(&motor_sample_out, DIR_MOTOR_SAMPLE_OUT_FRONT, ON, 300, OFF);
+                    //     state = SAMPLE_OUT_EVENT_SEND_FINISHED;
+                    // }
+                    // debug_printf(LOG_TAG, "Executing sample out front alittle...\n");
+                    motor_movement_ctrl(&motor_sample_out, DIR_MOTOR_SAMPLE_OUT_FRONT, ON, 300, OFF);
+                    state = SAMPLE_OUT_EVENT_SEND_FINISHED;
                 }
                 break;
             }
