@@ -134,19 +134,19 @@ void process_thread_entry(void *parameter)
             {
                 if (!motor_horizontal.state_run)
                 {
-                    if (sensor_state_check(SENSOR_CROSS_RIGHT) != SENSOR_MOTOR_HORIZONTAL_RIGHT_CHECK)
-                    {
-                        debug_printf(LOG_TAG, "Executing horizontal motor moves right error...\n");
-                        SEND_REPLY_BUG(0x19);
-                        process_state = PROCESS_NO_RUN;
-                    }
-                    else
-                    {
+                    // if (sensor_state_check(SENSOR_CROSS_RIGHT) != SENSOR_MOTOR_HORIZONTAL_RIGHT_CHECK)
+                    // {
+                    //     debug_printf(LOG_TAG, "Executing horizontal motor moves right error...\n");
+                    //     SEND_REPLY_BUG(0x19);
+                    //     process_state = PROCESS_NO_RUN;
+                    // }
+                    // else
+                    // {
                         // debug_printf(LOG_TAG, "Executing sample in front - horizontal motor on the right...\n");
                         rt_event_send(motor_position_control_event, MOTOR_EVENT_SAMPLE_IN_FRONT);
                         time_cnt = 0;
                         state = SAMPLE_IN_EVENT_SAMPLE_IN_FRONT_ALITTLE;
-                    }
+                    // }
                 }
                 else if (time_cnt > 1000)
                 {
