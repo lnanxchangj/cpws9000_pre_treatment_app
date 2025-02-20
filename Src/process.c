@@ -317,6 +317,7 @@ void process_thread_entry(void *parameter)
             {
                 if (!motor_horizontal.state_run)
                 {
+                    debug_printf(LOG_TAG, "Executing sample out push tube rack...\n");
                     // if (sensor_state_check(SENSOR_CROSS_LEFT) != SENSOR_MOTOR_HORIZONTAL_LEFT_CHECK)
                     // {
                     //     debug_printf(LOG_TAG, "Executing horizontal motor moves error1...\n");
@@ -330,7 +331,7 @@ void process_thread_entry(void *parameter)
                     //     time_cnt = 0;
                     //     state = SAMPLE_OUT_EVENT_HORIZONTAL_RESET;
                     // }
-                    // debug_printf(LOG_TAG, "Executing sample out push tube rack...\n");
+                    debug_printf(LOG_TAG, "Executing sample out push tube rack...\n");
                     rt_event_send(motor_position_control_event, MOTOR_EVENT_SAMPLE_OUT_BEHIND);
                     time_cnt = 0;
                     state = SAMPLE_OUT_EVENT_HORIZONTAL_RESET;
@@ -368,6 +369,7 @@ void process_thread_entry(void *parameter)
             {
                 if (!motor_horizontal.state_run)
                 {
+                    debug_printf(LOG_TAG, "Executing sample out front...\n");
                     // if (sensor_state_check(SENSOR_CROSS_RIGHT) != SENSOR_MOTOR_HORIZONTAL_RIGHT_CHECK)
                     // {
                     //     debug_printf(LOG_TAG, "Executing horizontal motor moves error3...\n");
@@ -400,6 +402,7 @@ void process_thread_entry(void *parameter)
             {
                 if (!motor_sample_out.state_run)
                 {
+                    debug_printf(LOG_TAG, "Executing sample out front alittle...\n");
                     // if (sensor_state_check(SENSOR_SAMPLE_OUT_FRONT) != SENSOR_MOTOR_SAMPLE_IN_FRONT_CHECK)
                     // {
                     //     debug_printf(LOG_TAG, "Executing sample_out motor moves error4...\n");
