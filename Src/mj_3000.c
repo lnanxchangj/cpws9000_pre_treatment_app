@@ -205,6 +205,8 @@ static void camera_thread_entry(void *arg)
             }
             if ((tube_time_num * CAMERA_EVENT_WAIT_TIME) > CAMERA_SCAN_TIME_OUT)
             {
+                char a[7]="NULL  ";
+                memcpy(scan_code_buff, a, 7);
                 debug_warning(LOG_TAG, "tube scan time out\n");
                 CAMERA_CLOSE();
                 camera_finish = 0;
