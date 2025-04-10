@@ -65,14 +65,14 @@ extern "C"
 
 /* USER CODE BEGIN Private defines */
 
-#define USE_SHAKE_FRONT_SENSOR 0
+#define USE_SHAKE_FRONT_SENSOR 1
 
 #define debug_error(file, fmt, ...) rt_kprintf(file fmt, ##__VA_ARGS__)
 #define debug_warning(file, fmt, ...) rt_kprintf(file fmt, ##__VA_ARGS__)
 #define debug_printf(file, fmt, ...) rt_kprintf(file fmt, ##__VA_ARGS__)
 
 #define HARDWART_VERSION 2404
-#define SOFTWARE_VERSION "1.1.0.1"
+#define SOFTWARE_VERSION "1.1.0.3"
 
 #define FLASH_APP1_ADDR         0x08020000
 #define FLASH_APP2_ADDR         0x08040000
@@ -91,8 +91,8 @@ extern "C"
 
   typedef enum
   {
-    CCW = 0, // 逆时针旋转
-    CW = 1,  // 顺时针旋转
+    CCW = 0, 
+    CW = 1,  
   } DIR;
 
   typedef enum

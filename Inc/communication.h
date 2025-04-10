@@ -39,6 +39,9 @@ typedef enum
     T_RESET_SUCCESS,    // 询问预处理复位是否成功
     T_CAN_UPDATE,       // 进入Bootloader程序
     T_SLEEP,            // 停止
+    T_SHAKE_SENSOR_SCAN,
+    T_SHAKE_SENSOR_SCAN_ALL,
+
 
     P_SCAN_HEAD_GET,         // 获取头部扫码位置
     P_SCAN_TAIL_GET,         // 获取尾部扫码位置
@@ -90,7 +93,8 @@ struct communication_obj
     rt_mutex_t communication_send_mutex;                   // Send lock
     communication_instruction communication_instruction_t; // Command state machine flag
 };
-
+void send_tube_state(uint8_t tube_state);
+void send_tube_state_all(uint8_t *tube_state);
 int send_can_message(struct communication_obj *communication_obj_send, uint8_t *pData, uint16_t Size);
 void send_can_frame(const rt_uint8_t *uart_buffer);
 void reply_master_control(uint8_t num3, uint8_t num4, uint8_t num5, uint8_t num6, uint8_t num7, uint8_t num8);

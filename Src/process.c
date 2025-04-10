@@ -97,6 +97,13 @@ void process_thread_entry(void *parameter)
                 all_motor_stop();
                 process_state = PROCESS_NO_RUN;
             }
+            else if (recv_event & PROCESS_EVENT_SHAKE_SENSOR_SCAN)
+            {
+                debug_printf(LOG_TAG, "The current task is changed to PROCESS_EVENT_SHAKE_SENSOR_SCAN\n");
+                time_cnt = 0;
+                process_state = PROCESS_SHAKE_SENSOR_SCAN;
+                state = SHAKE_SENSOR_SCAN_EVENT_STOP_MOTOR;
+            }
             else if (recv_event & PROCESS_EVENT_SHAKE_SENSOR_SCAN_ALL)
             {
                 debug_printf(LOG_TAG, "The current task is changed to PROCESS_EVENT_SHAKE_SENSOR_SCAN_ALL\n");
@@ -142,10 +149,10 @@ void process_thread_entry(void *parameter)
                     // }
                     // else
                     // {
-                        // debug_printf(LOG_TAG, "Executing sample in front - horizontal motor on the right...\n");
-                        rt_event_send(motor_position_control_event, MOTOR_EVENT_SAMPLE_IN_FRONT);
-                        time_cnt = 0;
-                        state = SAMPLE_IN_EVENT_SAMPLE_IN_FRONT_ALITTLE;
+                    // debug_printf(LOG_TAG, "Executing sample in front - horizontal motor on the right...\n");
+                    rt_event_send(motor_position_control_event, MOTOR_EVENT_SAMPLE_IN_FRONT);
+                    time_cnt = 0;
+                    state = SAMPLE_IN_EVENT_SAMPLE_IN_FRONT_ALITTLE;
                     // }
                 }
                 else if (time_cnt > 1000)
@@ -1479,6 +1486,171 @@ void process_thread_entry(void *parameter)
             }
             break;
         }
+        case PROCESS_SHAKE_SENSOR_SCAN:
+        {
+            switch (state)
+            {
+            case SHAKE_SENSOR_SCAN_EVENT_STOP_MOTOR:
+            {
+                motor_movement_ctrl(&motor_scan_cam, CCW, OFF, 0, OFF);
+                motor_movement_ctrl(&motor_scan_rotation, CCW, OFF, 0, OFF);
+                motor_movement_ctrl(&motor_horizontal, CCW, OFF, 0, OFF);
+                state = SHAKE_SENSOR_SCAN_EVENT_HORIZONTAL_SHAKE;
+                break;
+            }
+            case SHAKE_SENSOR_SCAN_EVENT_HORIZONTAL_SHAKE:
+            {
+                rt_event_send(motor_position_control_event, MOTOR_EVENT_HORIZONTAL_SHAKE);
+                time_cnt = 0;
+                state = SHAKE_SENSOR_SCAN_EVENT_SENSOR_TUBE;
+                break;
+            }
+
+            case SHAKE_SENSOR_SCAN_EVENT_SENSOR_TUBE:
+            {
+                if (!motor_horizontal.state_run)
+                {
+                    horizontal_par.encoder.current_position = __HAL_TIM_GET_COUNTER(&htim8) + (horizontal_par.encoder.overflow_count * (int32_t)65536);
+                    if (abs(horizontal_par.shake_count - horizontal_par.encoder.current_position + abs((horizontal_par.current_tube_num - 1) * ENCODER_TUBE_PITCH * 95.25f)) > 50)
+                    {
+                        debug_printf(LOG_TAG, "Executing horizontal motor moves error...\n");
+                        SEND_REPLY_BUG(0x19);
+                        process_state = PROCESS_NO_RUN;
+                    }
+                    else
+                    {
+                        horizontal_par.tube_exist[horizontal_par.current_tube_num - 1] = sensor_state_check(SENSOR_SHAKE_TUBETEST);
+                        if (horizontal_par.tube_exist[horizontal_par.current_tube_num - 1] == SENSOR_MOTOR_SHAKE_TUBETEST_CHECK)
+                        {
+                            time_cnt = 0;
+                            state = SHAKE_SENSOR_SCAN_EVENT_SEND_CODE;
+                        }
+                        else
+                        {
+                            time_cnt = 0;
+                            rt_event_send(motor_position_control_event, MOTOR_EVENT_HORIZONTAL_SCAN);
+                            state = SHAKE_SENSOR_SCAN_EVENT_HORIZONTAL_SCANCODE;
+                        }
+                    }
+                }
+                else if (time_cnt > 1000)
+                {
+                    debug_printf(LOG_TAG, "Executing horizontal motor moves error...\n");
+                    SEND_REPLY_BUG(0x19);
+                    process_state = PROCESS_NO_RUN;
+                }
+                break;
+            }
+
+            case SHAKE_SENSOR_SCAN_EVENT_HORIZONTAL_SCANCODE:
+            {
+                if (!motor_horizontal.state_run)
+                {
+                    horizontal_par.encoder.current_position = __HAL_TIM_GET_COUNTER(&htim8) + (horizontal_par.encoder.overflow_count * (int32_t)65536);
+                    if (abs(horizontal_par.scan_count - horizontal_par.encoder.current_position + abs((horizontal_par.current_tube_num - 1) * ENCODER_TUBE_PITCH * 95.25f)) > 50)
+                    {
+                        debug_printf(LOG_TAG, "Executing horizontal motor moves error...\n");
+                        SEND_REPLY_BUG(0x19);
+                        process_state = PROCESS_NO_RUN;
+                    }
+                    else
+                    {
+                        rt_event_send(motor_position_control_event, MOTOR_EVENT_SCAN_CAM_FRONT);
+                        time_cnt = 0;
+                        state = SHAKE_SENSOR_SCAN_EVENT_CAM_FRONT;
+                    }
+                }
+                break;
+            }
+
+            case SHAKE_SENSOR_SCAN_EVENT_CAM_FRONT:
+            {
+                if (motor_scan_cam.state_run == HOLD)
+                {
+                    if (sensor_state_check(SENSOR_SCANCODE) == SENSOR_MOTOR_SCAN_CAM_CHECK)
+                    {
+                        debug_printf(LOG_TAG, "Executing scan_cam motor moves error...\n");
+                        SEND_REPLY_BUG(0x12);
+                        process_state = PROCESS_NO_RUN;
+                    }
+                    else
+                    {
+                        motor_movement_ctrl(&motor_scan_rotation, CCW, ON, 0.5f * SPR, OFF);
+                        time_cnt = 0;
+                        state = SHAKE_SENSOR_SCAN_EVENT_ROTATION_START;
+                    }
+                }
+                else if (time_cnt > 1000)
+                {
+                    debug_printf(LOG_TAG, "Executing scan_cam motor moves error...\n");
+                    SEND_REPLY_BUG(0x12);
+                    process_state = PROCESS_NO_RUN;
+                }
+                break;
+            }
+
+            case SHAKE_SENSOR_SCAN_EVENT_ROTATION_START:
+            {
+                if (!motor_scan_rotation.state_run)
+                {
+                    rt_event_send(motor_position_control_event, MOTOR_EVENT_SCAN_CAM_BEHIND);
+                    rt_event_send(motor_position_control_event, MOTOR_EVENT_HORIZONTAL_SHAKE);
+                    time_cnt = 0;
+                    state = SHAKE_SENSOR_SCAN_EVENT_HORIZONTAL_SHAKE_AGAIN;
+                }
+                break;
+            }
+            case SHAKE_SENSOR_SCAN_EVENT_HORIZONTAL_SHAKE_AGAIN:
+            {
+                if (!motor_horizontal.state_run)
+                {
+                    horizontal_par.encoder.current_position = __HAL_TIM_GET_COUNTER(&htim8) + (horizontal_par.encoder.overflow_count * (int32_t)65536);
+                    if (abs(horizontal_par.shake_count - horizontal_par.encoder.current_position + abs((horizontal_par.current_tube_num - 1) * ENCODER_TUBE_PITCH * 95.25f)) > 50)
+                    {
+                        debug_printf(LOG_TAG, "Executing horizontal motor moves error...\n");
+                        SEND_REPLY_BUG(0x19);
+                        process_state = PROCESS_NO_RUN;
+                    }
+                    else
+                    {
+                        if (horizontal_par.tube_exist[horizontal_par.current_tube_num - 1] != sensor_state_check(SENSOR_SHAKE_TUBETEST))
+                        {
+                            horizontal_par.tube_exist[horizontal_par.current_tube_num - 1] = 1;
+                            time_cnt = 0;
+                            state = SHAKE_SENSOR_SCAN_EVENT_SEND_CODE;
+                        }
+                        else
+                        {
+                            horizontal_par.tube_exist[horizontal_par.current_tube_num - 1] = 0;
+                            time_cnt = 0;
+                            state = SHAKE_SENSOR_SCAN_EVENT_SEND_CODE;
+                        }
+                    }
+                }
+                else if (time_cnt > 1000)
+                {
+                    debug_printf(LOG_TAG, "Executing horizontal motor moves error...\n");
+                    SEND_REPLY_BUG(0x19);
+                    process_state = PROCESS_NO_RUN;
+                }
+                break;
+            }
+            case SHAKE_SENSOR_SCAN_EVENT_SEND_CODE:
+            {
+                send_tube_state(horizontal_par.tube_exist[horizontal_par.current_tube_num - 1]);
+                process_state = PROCESS_NO_RUN;
+                break;
+            }
+
+            default:
+            {
+                process_state = PROCESS_NO_RUN;
+                debug_printf(LOG_TAG, "Scan code process completed or unknown state.\n");
+                break;
+            }
+            }
+            break;
+        }
 
         case PROCESS_SHAKE_SENSOR_SCAN_ALL:
         {
@@ -1497,7 +1669,8 @@ void process_thread_entry(void *parameter)
                     else
                     {
                         horizontal_par.current_tube_num = 1;
-                        debug_printf(LOG_TAG, "%d %d %d %d %d %d %d %d\n", horizontal_par.tube_exist[0], horizontal_par.tube_exist[1], horizontal_par.tube_exist[2], horizontal_par.tube_exist[3], horizontal_par.tube_exist[4], horizontal_par.tube_exist[5], horizontal_par.tube_exist[6], horizontal_par.tube_exist[7]);
+                        // debug_printf(LOG_TAG, "%d %d %d %d %d %d %d %d\n", horizontal_par.tube_exist[0], horizontal_par.tube_exist[1], horizontal_par.tube_exist[2], horizontal_par.tube_exist[3], horizontal_par.tube_exist[4], horizontal_par.tube_exist[5], horizontal_par.tube_exist[6], horizontal_par.tube_exist[7]);
+                        send_tube_state_all(horizontal_par.tube_exist);
                         process_state = PROCESS_NO_RUN;
                     }
                 }

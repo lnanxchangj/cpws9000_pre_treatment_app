@@ -133,6 +133,31 @@ void send_can_frame(const rt_uint8_t *uart_buffer)
     }
 }
 /**********************************************************************************
+ * @brief     send shanke sensor scan result
+ * @author    xx
+ * @date      2025-04-10
+ * @param     tube_state
+ * @param     mode 0 - one tube, 1 - all tubes
+ *********************************************************************************/
+void send_tube_state(uint8_t tube_state)
+{
+    uint8_t data[8] = {0x04, 0x01, 0x62, 0x6A, horizontal_par.current_tube_num, horizontal_par.tube_exist[horizontal_par.current_tube_num - 1], 0x00, 0xFF};
+    send_can_message(&communication_obj_t, data, sizeof(data));
+}
+void send_tube_state_all(uint8_t *tube_state)
+{
+    uint8_t data[8] = {0x04, 0x01, 0x62, 0x6B, 0x00, 0x00, 0x00, 0xFF};
+    uint8_t tube_num = 0;
+    for (int i = 0; i < 4; i++)
+    {
+        data[4] = i + 1;
+        data[5] = horizontal_par.current_tube_num, horizontal_par.tube_exist[tube_num];
+        data[6] = horizontal_par.current_tube_num, horizontal_par.tube_exist[tube_num + 1];
+        tube_num += 2;
+        send_can_message(&communication_obj_t, data, sizeof(data));
+    }
+}
+/**********************************************************************************
  * @brief     Parsing message data
  * @author    xx
  * @date      2024-10-08
@@ -549,6 +574,19 @@ static void communication_rx_message_decode(struct communication_obj *communicat
             communication_obj_rx_decode->communication_instruction_t = A_RESET_HORIZONTAL;
             break;
         }
+        case 0x6A:
+        {
+            horizontal_par.current_tube_num = communication_buffer[4];
+            SEND_REPLY_IMMEDIATELY(0x6A, 0x00, 0x00, 0x00, 0xFF);
+            communication_obj_rx_decode->communication_instruction_t = T_SHAKE_SENSOR_SCAN;
+            break;
+        }
+        case 0x6B:
+        {
+            SEND_REPLY_IMMEDIATELY(0x6B, 0x00, 0x00, 0x00, 0xFF);
+            communication_obj_rx_decode->communication_instruction_t = T_SHAKE_SENSOR_SCAN_ALL;
+            break;
+        }
         default:
         {
             communication_obj_rx_decode->communication_instruction_t = T_NO_INSTRUCTION;
@@ -778,6 +816,20 @@ static void communication_assignment(struct communication_obj *communication_obj
         break;
     }
 
+    case T_SHAKE_SENSOR_SCAN:
+    {
+        debug_printf(LOG_TAG, "order is T_SHAKE_SENSOR_SCAN\n");
+        rt_event_send(process_event, PROCESS_EVENT_SHAKE_SENSOR_SCAN);
+        break;
+    }
+
+    case T_SHAKE_SENSOR_SCAN_ALL:
+    {
+        debug_printf(LOG_TAG, "order is T_SHAKE_SENSOR_SCAN_ALL\n");
+        rt_event_send(process_event, PROCESS_EVENT_SHAKE_SENSOR_SCAN_ALL);
+        break;
+    }
+
     case P_SCAN_HEAD_GET:
     {
         debug_printf(LOG_TAG, "order is P_SCAN_HEAD_GET\n");
@@ -828,7 +880,7 @@ static void communication_assignment(struct communication_obj *communication_obj
         }
         communication_motor_ctrl_buff[MOTOR_SAMPLE_IN] <<= 9;
         communication_motor_ctrl_buff[MOTOR_SAMPLE_IN] >>= 9;
-        motor_movement_ctrl(&motor_sample_in, dir, ON, communication_motor_ctrl_buff[MOTOR_SAMPLE_IN],OFF);
+        motor_movement_ctrl(&motor_sample_in, dir, ON, communication_motor_ctrl_buff[MOTOR_SAMPLE_IN], OFF);
         SEND_REPLY_FINISH(0x50, 0x00, 0x00, 0x00, 0xFF);
         break;
     }
@@ -847,7 +899,7 @@ static void communication_assignment(struct communication_obj *communication_obj
         }
         communication_motor_ctrl_buff[MOTOR_HORIZONTAL] <<= 9;
         communication_motor_ctrl_buff[MOTOR_HORIZONTAL] >>= 9;
-        motor_movement_ctrl(&motor_horizontal, dir, ON, communication_motor_ctrl_buff[MOTOR_HORIZONTAL],OFF);
+        motor_movement_ctrl(&motor_horizontal, dir, ON, communication_motor_ctrl_buff[MOTOR_HORIZONTAL], OFF);
         SEND_REPLY_FINISH(0x51, 0x00, 0x00, 0x00, 0xFF);
         break;
     }
@@ -866,7 +918,7 @@ static void communication_assignment(struct communication_obj *communication_obj
         }
         communication_motor_ctrl_buff[MOTOR_SCAN_CAM] <<= 9;
         communication_motor_ctrl_buff[MOTOR_SCAN_CAM] >>= 9;
-        motor_movement_ctrl(&motor_scan_cam, dir, ON, communication_motor_ctrl_buff[MOTOR_SCAN_CAM],OFF);
+        motor_movement_ctrl(&motor_scan_cam, dir, ON, communication_motor_ctrl_buff[MOTOR_SCAN_CAM], OFF);
         SEND_REPLY_FINISH(0x52, 0x00, 0x00, 0x00, 0xFF);
         break;
     }
@@ -885,7 +937,7 @@ static void communication_assignment(struct communication_obj *communication_obj
         }
         communication_motor_ctrl_buff[MOTOR_SCAN_ROTATION] <<= 9;
         communication_motor_ctrl_buff[MOTOR_SCAN_ROTATION] >>= 9;
-        motor_movement_ctrl(&motor_scan_rotation, dir, ON, communication_motor_ctrl_buff[MOTOR_SCAN_ROTATION],OFF);
+        motor_movement_ctrl(&motor_scan_rotation, dir, ON, communication_motor_ctrl_buff[MOTOR_SCAN_ROTATION], OFF);
         SEND_REPLY_FINISH(0x53, 0x00, 0x00, 0x00, 0xFF);
         break;
     }
@@ -904,7 +956,7 @@ static void communication_assignment(struct communication_obj *communication_obj
         }
         communication_motor_ctrl_buff[MOTOR_SHAKE_FRONT_BEHIND] <<= 9;
         communication_motor_ctrl_buff[MOTOR_SHAKE_FRONT_BEHIND] >>= 9;
-        motor_movement_ctrl(&motor_shake_front_behind, dir, ON, communication_motor_ctrl_buff[MOTOR_SHAKE_FRONT_BEHIND],OFF);
+        motor_movement_ctrl(&motor_shake_front_behind, dir, ON, communication_motor_ctrl_buff[MOTOR_SHAKE_FRONT_BEHIND], OFF);
         SEND_REPLY_FINISH(0x54, 0x00, 0x00, 0x00, 0xFF);
         break;
     }
@@ -923,7 +975,7 @@ static void communication_assignment(struct communication_obj *communication_obj
         }
         communication_motor_ctrl_buff[MOTOR_SHAKE_LIFT] <<= 9;
         communication_motor_ctrl_buff[MOTOR_SHAKE_LIFT] >>= 9;
-        motor_movement_ctrl(&motor_shake_lift, dir, ON, communication_motor_ctrl_buff[MOTOR_SHAKE_LIFT],OFF);
+        motor_movement_ctrl(&motor_shake_lift, dir, ON, communication_motor_ctrl_buff[MOTOR_SHAKE_LIFT], OFF);
         SEND_REPLY_FINISH(0x55, 0x00, 0x00, 0x00, 0xFF);
         break;
     }
@@ -942,7 +994,7 @@ static void communication_assignment(struct communication_obj *communication_obj
         }
         communication_motor_ctrl_buff[MOTOR_CAP_FRONT_BEHIND] <<= 9;
         communication_motor_ctrl_buff[MOTOR_CAP_FRONT_BEHIND] >>= 9;
-        motor_movement_ctrl(&motor_cap_front_behind, dir, ON, communication_motor_ctrl_buff[MOTOR_CAP_FRONT_BEHIND],OFF);
+        motor_movement_ctrl(&motor_cap_front_behind, dir, ON, communication_motor_ctrl_buff[MOTOR_CAP_FRONT_BEHIND], OFF);
         SEND_REPLY_FINISH(0x56, 0x00, 0x00, 0x00, 0xFF);
         break;
     }
@@ -961,7 +1013,7 @@ static void communication_assignment(struct communication_obj *communication_obj
         }
         communication_motor_ctrl_buff[MOTOR_CAP_LIFT] <<= 9;
         communication_motor_ctrl_buff[MOTOR_CAP_LIFT] >>= 9;
-        motor_movement_ctrl(&motor_cap_lift, dir, ON, communication_motor_ctrl_buff[MOTOR_CAP_LIFT],OFF);
+        motor_movement_ctrl(&motor_cap_lift, dir, ON, communication_motor_ctrl_buff[MOTOR_CAP_LIFT], OFF);
         SEND_REPLY_FINISH(0x57, 0x00, 0x00, 0x00, 0xFF);
         break;
     }
@@ -980,7 +1032,7 @@ static void communication_assignment(struct communication_obj *communication_obj
         }
         communication_motor_ctrl_buff[MOTOR_CAP_GRIPPER] <<= 9;
         communication_motor_ctrl_buff[MOTOR_CAP_GRIPPER] >>= 9;
-        motor_movement_ctrl(&motor_cap_gripper, dir, ON, communication_motor_ctrl_buff[MOTOR_CAP_GRIPPER],OFF);
+        motor_movement_ctrl(&motor_cap_gripper, dir, ON, communication_motor_ctrl_buff[MOTOR_CAP_GRIPPER], OFF);
         SEND_REPLY_FINISH(0x58, 0x00, 0x00, 0x00, 0xFF);
         break;
     }
@@ -999,7 +1051,7 @@ static void communication_assignment(struct communication_obj *communication_obj
         }
         communication_motor_ctrl_buff[MOTOR_SAMPLE_OUT] <<= 9;
         communication_motor_ctrl_buff[MOTOR_SAMPLE_OUT] >>= 9;
-        motor_movement_ctrl(&motor_sample_out, dir, ON, communication_motor_ctrl_buff[MOTOR_SAMPLE_OUT],OFF);
+        motor_movement_ctrl(&motor_sample_out, dir, ON, communication_motor_ctrl_buff[MOTOR_SAMPLE_OUT], OFF);
         SEND_REPLY_FINISH(0x59, 0x00, 0x00, 0x00, 0xFF);
         break;
     }
@@ -1030,7 +1082,7 @@ static void communication_assignment(struct communication_obj *communication_obj
     case A_RESET_SCAN_ROTATION:
     {
         debug_printf(LOG_TAG, "order is A_RESET_SCAN_ROTATION\n");
-        motor_movement_ctrl(&motor_scan_rotation, CCW, ON, SPR,OFF);
+        motor_movement_ctrl(&motor_scan_rotation, CCW, ON, SPR, OFF);
         rt_thread_mdelay(1500);
         SEND_REPLY_FINISH(0x62, 0x00, 0x00, 0x00, 0xFF);
         break;
@@ -1068,7 +1120,7 @@ static void communication_assignment(struct communication_obj *communication_obj
     {
         debug_printf(LOG_TAG, "order is A_RESET_CAP_GRIPPER\n");
         rt_event_send(motor_reset_event, MOTOR_EVENT_RESET_CAP_GRIPPER);
-        break; 
+        break;
     }
 
     case A_RESET_EXTRACTION:
