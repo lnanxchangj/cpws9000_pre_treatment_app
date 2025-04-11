@@ -151,8 +151,8 @@ void send_tube_state_all(uint8_t *tube_state)
     for (int i = 0; i < 4; i++)
     {
         data[4] = i + 1;
-        data[5] = horizontal_par.current_tube_num, horizontal_par.tube_exist[tube_num];
-        data[6] = horizontal_par.current_tube_num, horizontal_par.tube_exist[tube_num + 1];
+        data[5] =tube_state[tube_num] ;
+        data[6] =tube_state[tube_num+1] ;
         tube_num += 2;
         send_can_message(&communication_obj_t, data, sizeof(data));
     }
@@ -577,7 +577,7 @@ static void communication_rx_message_decode(struct communication_obj *communicat
         case 0x6A:
         {
             horizontal_par.current_tube_num = communication_buffer[4];
-            SEND_REPLY_IMMEDIATELY(0x6A, 0x00, 0x00, 0x00, 0xFF);
+            SEND_REPLY_IMMEDIATELY(0x6A, communication_buffer[4], 0x00, 0x00, 0xFF);
             communication_obj_rx_decode->communication_instruction_t = T_SHAKE_SENSOR_SCAN;
             break;
         }
