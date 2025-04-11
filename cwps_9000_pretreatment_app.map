@@ -3009,343 +3009,343 @@ Image Symbol Table
     motor_init                               0x08027c3d   Thumb Code   102  motor.o(i.motor_init)
     i.motor_movement_ctrl                    0x08027cb8   Section        0  motor.o(i.motor_movement_ctrl)
     i.motor_position_control_thread_entry    0x08027d3c   Section        0  motor.o(i.motor_position_control_thread_entry)
-    i.motor_reset_thread_entry               0x080289b8   Section        0  motor.o(i.motor_reset_thread_entry)
-    i.motor_sample                           0x0802959c   Section        0  motor.o(i.motor_sample)
-    motor_sample                             0x0802959d   Thumb Code   110  motor.o(i.motor_sample)
-    i.motor_thread_init                      0x08029614   Section        0  motor.o(i.motor_thread_init)
-    motor_thread_init                        0x08029615   Thumb Code   102  motor.o(i.motor_thread_init)
-    i.motor_timer_ctrl                       0x080296f0   Section        0  motor.o(i.motor_timer_ctrl)
-    motor_timer_ctrl                         0x080296f1   Thumb Code    58  motor.o(i.motor_timer_ctrl)
-    i.msh_auto_complete                      0x0802972c   Section        0  msh.o(i.msh_auto_complete)
-    i.msh_exec                               0x080297d8   Section        0  msh.o(i.msh_exec)
-    i.msh_help                               0x0802983c   Section        0  msh.o(i.msh_help)
-    i.msh_is_used                            0x080298b4   Section        0  msh.o(i.msh_is_used)
-    i.msh_split                              0x080298b8   Section        0  msh.o(i.msh_split)
-    msh_split                                0x080298b9   Thumb Code   172  msh.o(i.msh_split)
-    i.object_split                           0x08029988   Section        0  cmd.o(i.object_split)
-    object_split                             0x08029989   Thumb Code    18  cmd.o(i.object_split)
-    i.plug_holes                             0x080299a0   Section        0  mem.o(i.plug_holes)
-    plug_holes                               0x080299a1   Thumb Code    80  mem.o(i.plug_holes)
-    i.print_number                           0x080299f4   Section        0  kservice.o(i.print_number)
-    print_number                             0x080299f5   Thumb Code   300  kservice.o(i.print_number)
-    i.process_sample                         0x08029b24   Section        0  process.o(i.process_sample)
-    process_sample                           0x08029b25   Thumb Code   104  process.o(i.process_sample)
-    i.process_thread_entry                   0x08029b98   Section        0  process.o(i.process_thread_entry)
-    i.process_thread_init                    0x0802b88c   Section        0  process.o(i.process_thread_init)
-    process_thread_init                      0x0802b88d   Thumb Code    68  process.o(i.process_thread_init)
-    i.reboot                                 0x0802b934   Section        0  main.o(i.reboot)
-    reboot                                   0x0802b935   Thumb Code     8  main.o(i.reboot)
-    i.reply_master_control                   0x0802b944   Section        0  communication.o(i.reply_master_control)
-    i.rt_application_init                    0x0802b988   Section        0  components.o(i.rt_application_init)
-    i.rt_calloc                              0x0802b9b4   Section        0  mem.o(i.rt_calloc)
-    i.rt_components_board_init               0x0802b9d0   Section        0  components.o(i.rt_components_board_init)
-    i.rt_components_init                     0x0802b9ec   Section        0  components.o(i.rt_components_init)
-    i.rt_console_get_device                  0x0802ba08   Section        0  kservice.o(i.rt_console_get_device)
-    i.rt_device_close                        0x0802ba14   Section        0  device.o(i.rt_device_close)
-    i.rt_device_find                         0x0802ba44   Section        0  device.o(i.rt_device_find)
-    i.rt_device_open                         0x0802ba4c   Section        0  device.o(i.rt_device_open)
-    i.rt_device_read                         0x0802baf4   Section        0  device.o(i.rt_device_read)
-    i.rt_device_set_rx_indicate              0x0802bb18   Section        0  device.o(i.rt_device_set_rx_indicate)
-    i.rt_device_write                        0x0802bb1e   Section        0  device.o(i.rt_device_write)
-    i.rt_enter_critical                      0x0802bb44   Section        0  scheduler.o(i.rt_enter_critical)
-    i.rt_event_create                        0x0802bb60   Section        0  ipc.o(i.rt_event_create)
-    i.rt_event_recv                          0x0802bb80   Section        0  ipc.o(i.rt_event_recv)
-    i.rt_event_send                          0x0802bc50   Section        0  ipc.o(i.rt_event_send)
-    i.rt_exit_critical                       0x0802bce4   Section        0  scheduler.o(i.rt_exit_critical)
-    i.rt_free                                0x0802bd1c   Section        0  mem.o(i.rt_free)
-    i.rt_heap_begin_get                      0x0802bde0   Section        0  board.o(i.rt_heap_begin_get)
-    i.rt_heap_end_get                        0x0802bde8   Section        0  board.o(i.rt_heap_end_get)
-    i.rt_hw_board_init                       0x0802bdf0   Section        0  board.o(i.rt_hw_board_init)
-    i.rt_hw_console_getchar                  0x0802be28   Section        0  board.o(i.rt_hw_console_getchar)
-    i.rt_hw_console_output                   0x0802be50   Section        0  board.o(i.rt_hw_console_output)
-    i.rt_hw_hard_fault_exception             0x0802be98   Section        0  cpuport.o(i.rt_hw_hard_fault_exception)
-    i.rt_hw_stack_init                       0x0802c0b0   Section        0  cpuport.o(i.rt_hw_stack_init)
-    i.rt_interrupt_enter                     0x0802c0ec   Section        0  irq.o(i.rt_interrupt_enter)
-    i.rt_interrupt_get_nest                  0x0802c108   Section        0  irq.o(i.rt_interrupt_get_nest)
-    i.rt_interrupt_leave                     0x0802c120   Section        0  irq.o(i.rt_interrupt_leave)
-    i.rt_ipc_list_resume                     0x0802c13c   Section        0  ipc.o(i.rt_ipc_list_resume)
-    rt_ipc_list_resume                       0x0802c13d   Thumb Code    14  ipc.o(i.rt_ipc_list_resume)
-    i.rt_ipc_list_suspend                    0x0802c14c   Section        0  ipc.o(i.rt_ipc_list_suspend)
-    rt_ipc_list_suspend                      0x0802c14d   Thumb Code    82  ipc.o(i.rt_ipc_list_suspend)
-    i.rt_kprintf                             0x0802c1a0   Section        0  kservice.o(i.rt_kprintf)
-    i.rt_list_insert_after                   0x0802c1e8   Section        0  object.o(i.rt_list_insert_after)
-    rt_list_insert_after                     0x0802c1e9   Thumb Code    14  object.o(i.rt_list_insert_after)
-    i.rt_list_insert_after                   0x0802c1f6   Section        0  thread.o(i.rt_list_insert_after)
-    rt_list_insert_after                     0x0802c1f7   Thumb Code    14  thread.o(i.rt_list_insert_after)
-    i.rt_list_insert_after                   0x0802c204   Section        0  timer.o(i.rt_list_insert_after)
-    rt_list_insert_after                     0x0802c205   Thumb Code    14  timer.o(i.rt_list_insert_after)
-    i.rt_list_insert_before                  0x0802c212   Section        0  ipc.o(i.rt_list_insert_before)
-    rt_list_insert_before                    0x0802c213   Thumb Code    14  ipc.o(i.rt_list_insert_before)
-    i.rt_list_len                            0x0802c220   Section        0  cmd.o(i.rt_list_len)
-    rt_list_len                              0x0802c221   Thumb Code    18  cmd.o(i.rt_list_len)
-    i.rt_list_remove                         0x0802c232   Section        0  object.o(i.rt_list_remove)
-    rt_list_remove                           0x0802c233   Thumb Code    18  object.o(i.rt_list_remove)
-    i.rt_list_remove                         0x0802c244   Section        0  thread.o(i.rt_list_remove)
-    rt_list_remove                           0x0802c245   Thumb Code    18  thread.o(i.rt_list_remove)
-    i.rt_list_remove                         0x0802c256   Section        0  timer.o(i.rt_list_remove)
-    rt_list_remove                           0x0802c257   Thumb Code    18  timer.o(i.rt_list_remove)
-    i.rt_malloc                              0x0802c268   Section        0  mem.o(i.rt_malloc)
-    i.rt_memcpy                              0x0802c358   Section        0  kservice.o(i.rt_memcpy)
-    i.rt_memmove                             0x0802c38c   Section        0  kservice.o(i.rt_memmove)
-    i.rt_memset                              0x0802c3be   Section        0  kservice.o(i.rt_memset)
-    i.rt_mq_create                           0x0802c3d0   Section        0  ipc.o(i.rt_mq_create)
-    i.rt_mq_recv                             0x0802c448   Section        0  ipc.o(i.rt_mq_recv)
-    i.rt_mq_send                             0x0802c55a   Section        0  ipc.o(i.rt_mq_send)
-    i.rt_mq_send_wait                        0x0802c560   Section        0  ipc.o(i.rt_mq_send_wait)
-    i.rt_mutex_create                        0x0802c678   Section        0  ipc.o(i.rt_mutex_create)
-    i.rt_mutex_release                       0x0802c6a2   Section        0  ipc.o(i.rt_mutex_release)
-    i.rt_mutex_take                          0x0802c746   Section        0  ipc.o(i.rt_mutex_take)
-    i.rt_object_allocate                     0x0802c802   Section        0  object.o(i.rt_object_allocate)
-    i.rt_object_delete                       0x0802c852   Section        0  object.o(i.rt_object_delete)
-    i.rt_object_detach                       0x0802c878   Section        0  object.o(i.rt_object_detach)
-    i.rt_object_find                         0x0802c898   Section        0  object.o(i.rt_object_find)
-    i.rt_object_get_information              0x0802c8e0   Section        0  object.o(i.rt_object_get_information)
-    i.rt_object_init                         0x0802c904   Section        0  object.o(i.rt_object_init)
-    i.rt_object_is_systemobject              0x0802c954   Section        0  object.o(i.rt_object_is_systemobject)
-    i.rt_schedule                            0x0802c964   Section        0  scheduler.o(i.rt_schedule)
-    i.rt_schedule_insert_thread              0x0802c9bc   Section        0  scheduler.o(i.rt_schedule_insert_thread)
-    i.rt_schedule_remove_thread              0x0802ca0c   Section        0  scheduler.o(i.rt_schedule_remove_thread)
-    i.rt_sem_create                          0x0802ca54   Section        0  ipc.o(i.rt_sem_create)
-    i.rt_sem_init                            0x0802ca74   Section        0  ipc.o(i.rt_sem_init)
-    i.rt_sem_release                         0x0802ca98   Section        0  ipc.o(i.rt_sem_release)
-    i.rt_sem_take                            0x0802cae0   Section        0  ipc.o(i.rt_sem_take)
-    i.rt_set_errno                           0x0802cb50   Section        0  kservice.o(i.rt_set_errno)
-    i.rt_show_version                        0x0802cb70   Section        0  kservice.o(i.rt_show_version)
-    i.rt_strlen                              0x0802cc20   Section        0  kservice.o(i.rt_strlen)
-    i.rt_strncmp                             0x0802cc30   Section        0  kservice.o(i.rt_strncmp)
-    i.rt_strncpy                             0x0802cc50   Section        0  kservice.o(i.rt_strncpy)
-    i.rt_system_heap_init                    0x0802cc78   Section        0  mem.o(i.rt_system_heap_init)
-    i.rt_system_scheduler_init               0x0802cd24   Section        0  scheduler.o(i.rt_system_scheduler_init)
-    i.rt_system_scheduler_start              0x0802cd58   Section        0  scheduler.o(i.rt_system_scheduler_start)
-    i.rt_system_timer_init                   0x0802cd80   Section        0  timer.o(i.rt_system_timer_init)
-    i.rt_system_timer_thread_init            0x0802cd8c   Section        0  timer.o(i.rt_system_timer_thread_init)
-    i.rt_thread_control                      0x0802cd8e   Section        0  thread.o(i.rt_thread_control)
-    i.rt_thread_create                       0x0802ce04   Section        0  thread.o(i.rt_thread_create)
-    i.rt_thread_delay                        0x0802ce4c   Section        0  thread.o(i.rt_thread_delay)
-    i.rt_thread_delete                       0x0802ce50   Section        0  thread.o(i.rt_thread_delete)
-    i.rt_thread_detach                       0x0802ce9c   Section        0  thread.o(i.rt_thread_detach)
-    i.rt_thread_exit                         0x0802cefc   Section        0  thread.o(i.rt_thread_exit)
-    i.rt_thread_idle_entry                   0x0802cf58   Section        0  idle.o(i.rt_thread_idle_entry)
-    rt_thread_idle_entry                     0x0802cf59   Thumb Code     6  idle.o(i.rt_thread_idle_entry)
-    i.rt_thread_idle_excute                  0x0802cf60   Section        0  idle.o(i.rt_thread_idle_excute)
-    i.rt_thread_idle_init                    0x0802cfac   Section        0  idle.o(i.rt_thread_idle_init)
-    i.rt_thread_init                         0x0802cfe4   Section        0  thread.o(i.rt_thread_init)
-    i.rt_thread_mdelay                       0x0802d014   Section        0  thread.o(i.rt_thread_mdelay)
-    i.rt_thread_resume                       0x0802d022   Section        0  thread.o(i.rt_thread_resume)
-    i.rt_thread_self                         0x0802d060   Section        0  thread.o(i.rt_thread_self)
-    i.rt_thread_sleep                        0x0802d06c   Section        0  thread.o(i.rt_thread_sleep)
-    i.rt_thread_startup                      0x0802d0ac   Section        0  thread.o(i.rt_thread_startup)
-    i.rt_thread_suspend                      0x0802d0d8   Section        0  thread.o(i.rt_thread_suspend)
-    i.rt_thread_timeout                      0x0802d11a   Section        0  thread.o(i.rt_thread_timeout)
-    i.rt_thread_yield                        0x0802d13c   Section        0  thread.o(i.rt_thread_yield)
-    i.rt_tick_from_millisecond               0x0802d19c   Section        0  clock.o(i.rt_tick_from_millisecond)
-    i.rt_tick_get                            0x0802d1d0   Section        0  clock.o(i.rt_tick_get)
-    i.rt_tick_increase                       0x0802d1dc   Section        0  clock.o(i.rt_tick_increase)
-    i.rt_timer_check                         0x0802d208   Section        0  timer.o(i.rt_timer_check)
-    i.rt_timer_control                       0x0802d294   Section        0  timer.o(i.rt_timer_control)
-    i.rt_timer_detach                        0x0802d2dc   Section        0  timer.o(i.rt_timer_detach)
-    i.rt_timer_init                          0x0802d304   Section        0  timer.o(i.rt_timer_init)
-    i.rt_timer_start                         0x0802d32c   Section        0  timer.o(i.rt_timer_start)
-    i.rt_timer_stop                          0x0802d3b0   Section        0  timer.o(i.rt_timer_stop)
-    i.rt_vsnprintf                           0x0802d3e0   Section        0  kservice.o(i.rt_vsnprintf)
-    i.rti_board_end                          0x0802d664   Section        0  components.o(i.rti_board_end)
-    rti_board_end                            0x0802d665   Thumb Code     4  components.o(i.rti_board_end)
-    i.rti_board_start                        0x0802d668   Section        0  components.o(i.rti_board_start)
-    rti_board_start                          0x0802d669   Thumb Code     4  components.o(i.rti_board_start)
-    i.rti_end                                0x0802d66c   Section        0  components.o(i.rti_end)
-    rti_end                                  0x0802d66d   Thumb Code     4  components.o(i.rti_end)
-    i.rti_start                              0x0802d670   Section        0  components.o(i.rti_start)
-    rti_start                                0x0802d671   Thumb Code     4  components.o(i.rti_start)
-    i.rtthread_startup                       0x0802d674   Section        0  components.o(i.rtthread_startup)
-    i.send_can_frame                         0x0802d6a0   Section        0  communication.o(i.send_can_frame)
-    i.send_can_message                       0x0802d7d0   Section        0  communication.o(i.send_can_message)
-    i.send_tube_state                        0x0802d828   Section        0  communication.o(i.send_tube_state)
-    i.send_tube_state_all                    0x0802d864   Section        0  communication.o(i.send_tube_state_all)
-    i.sensor_state_check                     0x0802d8ac   Section        0  sensor.o(i.sensor_state_check)
-    i.show_wait_queue                        0x0802d948   Section        0  cmd.o(i.show_wait_queue)
-    show_wait_queue                          0x0802d949   Thumb Code    38  cmd.o(i.show_wait_queue)
-    i.skip_atoi                              0x0802d978   Section        0  kservice.o(i.skip_atoi)
-    skip_atoi                                0x0802d979   Thumb Code    40  kservice.o(i.skip_atoi)
-    i.stmflash_get_flash_sector              0x0802d9a0   Section        0  stmflash.o(i.stmflash_get_flash_sector)
-    i.stmflash_read_word                     0x0802da40   Section        0  stmflash.o(i.stmflash_read_word)
-    i.stmflash_write                         0x0802da44   Section        0  stmflash.o(i.stmflash_write)
-    i.test_write                             0x0802daf8   Section        0  stmflash.o(i.test_write)
-    i.uart_init                              0x0802db04   Section        0  board.o(i.uart_init)
-    uart_init                                0x0802db05   Thumb Code    42  board.o(i.uart_init)
-    i.update_success_todo                    0x0802db38   Section        0  main.o(i.update_success_todo)
-    update_success_todo                      0x0802db39   Thumb Code   112  main.o(i.update_success_todo)
-    i.usage_fault_track                      0x0802dc38   Section        0  cpuport.o(i.usage_fault_track)
-    usage_fault_track                        0x0802dc39   Thumb Code   100  cpuport.o(i.usage_fault_track)
-    i.version                                0x0802dd08   Section        0  cmd.o(i.version)
-    locale$$code                             0x0802dd14   Section       44  lc_ctype_c.o(locale$$code)
-    x$fpl$ddiv                               0x0802dd40   Section      688  ddiv.o(x$fpl$ddiv)
-    $v0                                      0x0802dd40   Number         0  ddiv.o(x$fpl$ddiv)
-    ddiv_entry                               0x0802dd47   Thumb Code     0  ddiv.o(x$fpl$ddiv)
-    x$fpl$dfix                               0x0802dff0   Section       94  dfix.o(x$fpl$dfix)
-    $v0                                      0x0802dff0   Number         0  dfix.o(x$fpl$dfix)
-    x$fpl$dmul                               0x0802e050   Section      340  dmul.o(x$fpl$dmul)
-    $v0                                      0x0802e050   Number         0  dmul.o(x$fpl$dmul)
-    x$fpl$dnaninf                            0x0802e1a4   Section      156  dnaninf.o(x$fpl$dnaninf)
-    $v0                                      0x0802e1a4   Number         0  dnaninf.o(x$fpl$dnaninf)
-    x$fpl$dretinf                            0x0802e240   Section       12  dretinf.o(x$fpl$dretinf)
-    $v0                                      0x0802e240   Number         0  dretinf.o(x$fpl$dretinf)
-    x$fpl$dsqrt                              0x0802e24c   Section      408  dsqrt_umaal.o(x$fpl$dsqrt)
-    $v0                                      0x0802e24c   Number         0  dsqrt_umaal.o(x$fpl$dsqrt)
-    x$fpl$f2d                                0x0802e3e4   Section       86  f2d.o(x$fpl$f2d)
-    $v0                                      0x0802e3e4   Number         0  f2d.o(x$fpl$f2d)
-    x$fpl$fnaninf                            0x0802e43a   Section      140  fnaninf.o(x$fpl$fnaninf)
-    $v0                                      0x0802e43a   Number         0  fnaninf.o(x$fpl$fnaninf)
-    x$fpl$fpinit                             0x0802e4c6   Section       10  fpinit.o(x$fpl$fpinit)
-    $v0                                      0x0802e4c6   Number         0  fpinit.o(x$fpl$fpinit)
-    .constdata                               0x0802e4d0   Section       16  system_stm32f4xx.o(.constdata)
-    x$fpl$usenofp                            0x0802e4d0   Section        0  usenofp.o(x$fpl$usenofp)
-    .constdata                               0x0802e4e0   Section        8  system_stm32f4xx.o(.constdata)
-    .constdata                               0x0802e4e8   Section      290  kservice.o(.constdata)
-    small_digits                             0x0802e5e8   Data          17  kservice.o(.constdata)
-    large_digits                             0x0802e5f9   Data          17  kservice.o(.constdata)
-    .constdata                               0x0802e60c   Section       88  cmd.o(.constdata)
-    device_type_str                          0x0802e60c   Data          88  cmd.o(.constdata)
-    .conststring                             0x0802e664   Section      381  cmd.o(.conststring)
-    .conststring                             0x0802e7e4   Section      485  process.o(.conststring)
-    .rodata.name                             0x0802e9c9   Section       13  main.o(.rodata.name)
-    .rodata.name                             0x0802e9d6   Section       14  main.o(.rodata.name)
-    .rodata.name                             0x0802e9e4   Section        9  mem.o(.rodata.name)
-    .rodata.name                             0x0802e9ed   Section       30  mem.o(.rodata.name)
-    .rodata.name                             0x0802ea0b   Section        6  cmd.o(.rodata.name)
-    .rodata.name                             0x0802ea11   Section       16  cmd.o(.rodata.name)
-    .rodata.name                             0x0802ea21   Section        8  cmd.o(.rodata.name)
-    .rodata.name                             0x0802ea29   Section       35  cmd.o(.rodata.name)
-    .rodata.name                             0x0802ea4c   Section       14  cmd.o(.rodata.name)
-    .rodata.name                             0x0802ea5a   Section       35  cmd.o(.rodata.name)
-    .rodata.name                             0x0802ea7d   Section       12  cmd.o(.rodata.name)
-    .rodata.name                             0x0802ea89   Section       12  cmd.o(.rodata.name)
-    .rodata.name                             0x0802ea95   Section       18  cmd.o(.rodata.name)
-    .rodata.name                             0x0802eaa7   Section       12  cmd.o(.rodata.name)
-    .rodata.name                             0x0802eab3   Section        9  cmd.o(.rodata.name)
-    .rodata.name                             0x0802eabc   Section       25  cmd.o(.rodata.name)
-    .rodata.name                             0x0802ead5   Section       15  cmd.o(.rodata.name)
-    .rodata.name                             0x0802eae4   Section       25  cmd.o(.rodata.name)
-    .rodata.name                             0x0802eafd   Section       11  cmd.o(.rodata.name)
-    .rodata.name                             0x0802eb08   Section       21  cmd.o(.rodata.name)
-    .rodata.name                             0x0802eb1d   Section       17  cmd.o(.rodata.name)
-    .rodata.name                             0x0802eb2e   Section       21  cmd.o(.rodata.name)
-    .rodata.name                             0x0802eb43   Section       11  cmd.o(.rodata.name)
-    .rodata.name                             0x0802eb4e   Section       21  cmd.o(.rodata.name)
-    .rodata.name                             0x0802eb63   Section       17  cmd.o(.rodata.name)
-    .rodata.name                             0x0802eb74   Section       21  cmd.o(.rodata.name)
-    .rodata.name                             0x0802eb89   Section       13  cmd.o(.rodata.name)
-    .rodata.name                             0x0802eb96   Section       24  cmd.o(.rodata.name)
-    .rodata.name                             0x0802ebae   Section       19  cmd.o(.rodata.name)
-    .rodata.name                             0x0802ebc1   Section       24  cmd.o(.rodata.name)
-    .rodata.name                             0x0802ebd9   Section       14  cmd.o(.rodata.name)
-    .rodata.name                             0x0802ebe7   Section       29  cmd.o(.rodata.name)
-    .rodata.name                             0x0802ec04   Section       20  cmd.o(.rodata.name)
-    .rodata.name                             0x0802ec18   Section       29  cmd.o(.rodata.name)
-    .rodata.name                             0x0802ec35   Section       13  cmd.o(.rodata.name)
-    .rodata.name                             0x0802ec42   Section       27  cmd.o(.rodata.name)
-    .rodata.name                             0x0802ec5d   Section       19  cmd.o(.rodata.name)
-    .rodata.name                             0x0802ec70   Section       27  cmd.o(.rodata.name)
-    .rodata.name                             0x0802ec8b   Section       11  cmd.o(.rodata.name)
-    .rodata.name                             0x0802ec96   Section       21  cmd.o(.rodata.name)
-    .rodata.name                             0x0802ecab   Section       17  cmd.o(.rodata.name)
-    .rodata.name                             0x0802ecbc   Section       21  cmd.o(.rodata.name)
-    .rodata.name                             0x0802ecd1   Section       12  cmd.o(.rodata.name)
-    .rodata.name                             0x0802ecdd   Section       22  cmd.o(.rodata.name)
-    .rodata.name                             0x0802ecf3   Section       18  cmd.o(.rodata.name)
-    .rodata.name                             0x0802ed05   Section       22  cmd.o(.rodata.name)
-    .rodata.name                             0x0802ed1b   Section        5  cmd.o(.rodata.name)
-    .rodata.name                             0x0802ed20   Section       26  cmd.o(.rodata.name)
-    .rodata.name                             0x0802ed3a   Section       11  msh.o(.rodata.name)
-    .rodata.name                             0x0802ed45   Section       22  msh.o(.rodata.name)
-    .rodata.name                             0x0802ed5b   Section        9  msh.o(.rodata.name)
-    .rodata.name                             0x0802ed64   Section       28  msh.o(.rodata.name)
-    .rodata.name                             0x0802ed80   Section       11  msh.o(.rodata.name)
-    .rodata.name                             0x0802ed8b   Section       37  msh.o(.rodata.name)
-    .rodata.name                             0x0802edb0   Section       18  beep.o(.rodata.name)
-    .rodata.name                             0x0802edc2   Section       23  beep.o(.rodata.name)
-    .rodata.name                             0x0802edd9   Section       19  motor.o(.rodata.name)
-    .rodata.name                             0x0802edec   Section       21  motor.o(.rodata.name)
-    .rodata.name                             0x0802ee01   Section       13  mj_3000.o(.rodata.name)
-    .rodata.name                             0x0802ee0e   Section       21  mj_3000.o(.rodata.name)
-    .rodata.name                             0x0802ee23   Section       21  process.o(.rodata.name)
-    .rodata.name                             0x0802ee38   Section        2  process.o(.rodata.name)
-    .rti_fn.0                                0x0802ee3c   Section        4  components.o(.rti_fn.0)
-    __tagsym$$used                           0x0802ee3c   Number         0  components.o(.rti_fn.0)
-    .rti_fn.0.end                            0x0802ee40   Section        4  components.o(.rti_fn.0.end)
-    __tagsym$$used                           0x0802ee40   Number         0  components.o(.rti_fn.0.end)
-    .rti_fn.1                                0x0802ee44   Section        4  main.o(.rti_fn.1)
-    __tagsym$$used                           0x0802ee44   Number         0  main.o(.rti_fn.1)
-    .rti_fn.1                                0x0802ee48   Section        4  board.o(.rti_fn.1)
-    __tagsym$$used                           0x0802ee48   Number         0  board.o(.rti_fn.1)
-    .rti_fn.1.end                            0x0802ee4c   Section        4  components.o(.rti_fn.1.end)
-    __tagsym$$used                           0x0802ee4c   Number         0  components.o(.rti_fn.1.end)
-    .rti_fn.3                                0x0802ee50   Section        4  main.o(.rti_fn.3)
-    __tagsym$$used                           0x0802ee50   Number         0  main.o(.rti_fn.3)
-    .rti_fn.3                                0x0802ee54   Section        4  can_init.o(.rti_fn.3)
-    __tagsym$$used                           0x0802ee54   Number         0  can_init.o(.rti_fn.3)
-    .rti_fn.3                                0x0802ee58   Section        4  motor.o(.rti_fn.3)
-    __tagsym$$used                           0x0802ee58   Number         0  motor.o(.rti_fn.3)
-    .rti_fn.3                                0x0802ee5c   Section        4  mj_3000.o(.rti_fn.3)
-    __tagsym$$used                           0x0802ee5c   Number         0  mj_3000.o(.rti_fn.3)
-    .rti_fn.3                                0x0802ee60   Section        4  communication.o(.rti_fn.3)
-    __tagsym$$used                           0x0802ee60   Number         0  communication.o(.rti_fn.3)
-    .rti_fn.6                                0x0802ee64   Section        4  shell.o(.rti_fn.6)
-    __tagsym$$used                           0x0802ee64   Number         0  shell.o(.rti_fn.6)
-    .rti_fn.6                                0x0802ee68   Section        4  beep.o(.rti_fn.6)
-    __tagsym$$used                           0x0802ee68   Number         0  beep.o(.rti_fn.6)
-    .rti_fn.6                                0x0802ee6c   Section        4  motor.o(.rti_fn.6)
-    __tagsym$$used                           0x0802ee6c   Number         0  motor.o(.rti_fn.6)
-    .rti_fn.6                                0x0802ee70   Section        4  mj_3000.o(.rti_fn.6)
-    __tagsym$$used                           0x0802ee70   Number         0  mj_3000.o(.rti_fn.6)
-    .rti_fn.6                                0x0802ee74   Section        4  communication.o(.rti_fn.6)
-    __tagsym$$used                           0x0802ee74   Number         0  communication.o(.rti_fn.6)
-    .rti_fn.6                                0x0802ee78   Section        4  process.o(.rti_fn.6)
-    __tagsym$$used                           0x0802ee78   Number         0  process.o(.rti_fn.6)
-    .rti_fn.6.end                            0x0802ee7c   Section        4  components.o(.rti_fn.6.end)
-    __tagsym$$used                           0x0802ee7c   Number         0  components.o(.rti_fn.6.end)
-    FSymTab                                  0x0802ee80   Section       12  main.o(FSymTab)
-    __tagsym$$used                           0x0802ee80   Number         0  main.o(FSymTab)
-    FSymTab                                  0x0802ee8c   Section       12  mem.o(FSymTab)
-    __tagsym$$used                           0x0802ee8c   Number         0  mem.o(FSymTab)
-    FSymTab                                  0x0802ee98   Section      264  cmd.o(FSymTab)
-    __tagsym$$used                           0x0802ee98   Number         0  cmd.o(FSymTab)
-    __tagsym$$used                           0x0802eea4   Number         0  cmd.o(FSymTab)
-    __tagsym$$used                           0x0802eeb0   Number         0  cmd.o(FSymTab)
-    __tagsym$$used                           0x0802eebc   Number         0  cmd.o(FSymTab)
-    __tagsym$$used                           0x0802eec8   Number         0  cmd.o(FSymTab)
-    __tagsym$$used                           0x0802eed4   Number         0  cmd.o(FSymTab)
-    __tagsym$$used                           0x0802eee0   Number         0  cmd.o(FSymTab)
-    __tagsym$$used                           0x0802eeec   Number         0  cmd.o(FSymTab)
-    __tagsym$$used                           0x0802eef8   Number         0  cmd.o(FSymTab)
-    __tagsym$$used                           0x0802ef04   Number         0  cmd.o(FSymTab)
-    __tagsym$$used                           0x0802ef10   Number         0  cmd.o(FSymTab)
-    __tagsym$$used                           0x0802ef1c   Number         0  cmd.o(FSymTab)
-    __tagsym$$used                           0x0802ef28   Number         0  cmd.o(FSymTab)
-    __tagsym$$used                           0x0802ef34   Number         0  cmd.o(FSymTab)
-    __tagsym$$used                           0x0802ef40   Number         0  cmd.o(FSymTab)
-    __tagsym$$used                           0x0802ef4c   Number         0  cmd.o(FSymTab)
-    __tagsym$$used                           0x0802ef58   Number         0  cmd.o(FSymTab)
-    __tagsym$$used                           0x0802ef64   Number         0  cmd.o(FSymTab)
-    __tagsym$$used                           0x0802ef70   Number         0  cmd.o(FSymTab)
-    __tagsym$$used                           0x0802ef7c   Number         0  cmd.o(FSymTab)
-    __tagsym$$used                           0x0802ef88   Number         0  cmd.o(FSymTab)
-    __tagsym$$used                           0x0802ef94   Number         0  cmd.o(FSymTab)
-    FSymTab                                  0x0802efa0   Section       36  msh.o(FSymTab)
-    __tagsym$$used                           0x0802efa0   Number         0  msh.o(FSymTab)
-    __tagsym$$used                           0x0802efac   Number         0  msh.o(FSymTab)
-    __tagsym$$used                           0x0802efb8   Number         0  msh.o(FSymTab)
-    FSymTab                                  0x0802efc4   Section       12  beep.o(FSymTab)
-    __tagsym$$used                           0x0802efc4   Number         0  beep.o(FSymTab)
-    FSymTab                                  0x0802efd0   Section       12  motor.o(FSymTab)
-    __tagsym$$used                           0x0802efd0   Number         0  motor.o(FSymTab)
-    FSymTab                                  0x0802efdc   Section       12  mj_3000.o(FSymTab)
-    __tagsym$$used                           0x0802efdc   Number         0  mj_3000.o(FSymTab)
-    FSymTab                                  0x0802efe8   Section       12  process.o(FSymTab)
-    __tagsym$$used                           0x0802efe8   Number         0  process.o(FSymTab)
-    locale$$data                             0x0802f014   Section      272  lc_ctype_c.o(locale$$data)
-    __lcctype_c_name                         0x0802f018   Data           2  lc_ctype_c.o(locale$$data)
-    __lcctype_c_start                        0x0802f020   Data           0  lc_ctype_c.o(locale$$data)
-    __lcctype_c_end                          0x0802f124   Data           0  lc_ctype_c.o(locale$$data)
+    i.motor_reset_thread_entry               0x08028938   Section        0  motor.o(i.motor_reset_thread_entry)
+    i.motor_sample                           0x0802951c   Section        0  motor.o(i.motor_sample)
+    motor_sample                             0x0802951d   Thumb Code   110  motor.o(i.motor_sample)
+    i.motor_thread_init                      0x08029594   Section        0  motor.o(i.motor_thread_init)
+    motor_thread_init                        0x08029595   Thumb Code   102  motor.o(i.motor_thread_init)
+    i.motor_timer_ctrl                       0x08029670   Section        0  motor.o(i.motor_timer_ctrl)
+    motor_timer_ctrl                         0x08029671   Thumb Code    58  motor.o(i.motor_timer_ctrl)
+    i.msh_auto_complete                      0x080296ac   Section        0  msh.o(i.msh_auto_complete)
+    i.msh_exec                               0x08029758   Section        0  msh.o(i.msh_exec)
+    i.msh_help                               0x080297bc   Section        0  msh.o(i.msh_help)
+    i.msh_is_used                            0x08029834   Section        0  msh.o(i.msh_is_used)
+    i.msh_split                              0x08029838   Section        0  msh.o(i.msh_split)
+    msh_split                                0x08029839   Thumb Code   172  msh.o(i.msh_split)
+    i.object_split                           0x08029908   Section        0  cmd.o(i.object_split)
+    object_split                             0x08029909   Thumb Code    18  cmd.o(i.object_split)
+    i.plug_holes                             0x08029920   Section        0  mem.o(i.plug_holes)
+    plug_holes                               0x08029921   Thumb Code    80  mem.o(i.plug_holes)
+    i.print_number                           0x08029974   Section        0  kservice.o(i.print_number)
+    print_number                             0x08029975   Thumb Code   300  kservice.o(i.print_number)
+    i.process_sample                         0x08029aa4   Section        0  process.o(i.process_sample)
+    process_sample                           0x08029aa5   Thumb Code   104  process.o(i.process_sample)
+    i.process_thread_entry                   0x08029b18   Section        0  process.o(i.process_thread_entry)
+    i.process_thread_init                    0x0802b810   Section        0  process.o(i.process_thread_init)
+    process_thread_init                      0x0802b811   Thumb Code    68  process.o(i.process_thread_init)
+    i.reboot                                 0x0802b8b8   Section        0  main.o(i.reboot)
+    reboot                                   0x0802b8b9   Thumb Code     8  main.o(i.reboot)
+    i.reply_master_control                   0x0802b8c8   Section        0  communication.o(i.reply_master_control)
+    i.rt_application_init                    0x0802b90c   Section        0  components.o(i.rt_application_init)
+    i.rt_calloc                              0x0802b938   Section        0  mem.o(i.rt_calloc)
+    i.rt_components_board_init               0x0802b954   Section        0  components.o(i.rt_components_board_init)
+    i.rt_components_init                     0x0802b970   Section        0  components.o(i.rt_components_init)
+    i.rt_console_get_device                  0x0802b98c   Section        0  kservice.o(i.rt_console_get_device)
+    i.rt_device_close                        0x0802b998   Section        0  device.o(i.rt_device_close)
+    i.rt_device_find                         0x0802b9c8   Section        0  device.o(i.rt_device_find)
+    i.rt_device_open                         0x0802b9d0   Section        0  device.o(i.rt_device_open)
+    i.rt_device_read                         0x0802ba78   Section        0  device.o(i.rt_device_read)
+    i.rt_device_set_rx_indicate              0x0802ba9c   Section        0  device.o(i.rt_device_set_rx_indicate)
+    i.rt_device_write                        0x0802baa2   Section        0  device.o(i.rt_device_write)
+    i.rt_enter_critical                      0x0802bac8   Section        0  scheduler.o(i.rt_enter_critical)
+    i.rt_event_create                        0x0802bae4   Section        0  ipc.o(i.rt_event_create)
+    i.rt_event_recv                          0x0802bb04   Section        0  ipc.o(i.rt_event_recv)
+    i.rt_event_send                          0x0802bbd4   Section        0  ipc.o(i.rt_event_send)
+    i.rt_exit_critical                       0x0802bc68   Section        0  scheduler.o(i.rt_exit_critical)
+    i.rt_free                                0x0802bca0   Section        0  mem.o(i.rt_free)
+    i.rt_heap_begin_get                      0x0802bd64   Section        0  board.o(i.rt_heap_begin_get)
+    i.rt_heap_end_get                        0x0802bd6c   Section        0  board.o(i.rt_heap_end_get)
+    i.rt_hw_board_init                       0x0802bd74   Section        0  board.o(i.rt_hw_board_init)
+    i.rt_hw_console_getchar                  0x0802bdac   Section        0  board.o(i.rt_hw_console_getchar)
+    i.rt_hw_console_output                   0x0802bdd4   Section        0  board.o(i.rt_hw_console_output)
+    i.rt_hw_hard_fault_exception             0x0802be1c   Section        0  cpuport.o(i.rt_hw_hard_fault_exception)
+    i.rt_hw_stack_init                       0x0802c034   Section        0  cpuport.o(i.rt_hw_stack_init)
+    i.rt_interrupt_enter                     0x0802c070   Section        0  irq.o(i.rt_interrupt_enter)
+    i.rt_interrupt_get_nest                  0x0802c08c   Section        0  irq.o(i.rt_interrupt_get_nest)
+    i.rt_interrupt_leave                     0x0802c0a4   Section        0  irq.o(i.rt_interrupt_leave)
+    i.rt_ipc_list_resume                     0x0802c0c0   Section        0  ipc.o(i.rt_ipc_list_resume)
+    rt_ipc_list_resume                       0x0802c0c1   Thumb Code    14  ipc.o(i.rt_ipc_list_resume)
+    i.rt_ipc_list_suspend                    0x0802c0d0   Section        0  ipc.o(i.rt_ipc_list_suspend)
+    rt_ipc_list_suspend                      0x0802c0d1   Thumb Code    82  ipc.o(i.rt_ipc_list_suspend)
+    i.rt_kprintf                             0x0802c124   Section        0  kservice.o(i.rt_kprintf)
+    i.rt_list_insert_after                   0x0802c16c   Section        0  object.o(i.rt_list_insert_after)
+    rt_list_insert_after                     0x0802c16d   Thumb Code    14  object.o(i.rt_list_insert_after)
+    i.rt_list_insert_after                   0x0802c17a   Section        0  thread.o(i.rt_list_insert_after)
+    rt_list_insert_after                     0x0802c17b   Thumb Code    14  thread.o(i.rt_list_insert_after)
+    i.rt_list_insert_after                   0x0802c188   Section        0  timer.o(i.rt_list_insert_after)
+    rt_list_insert_after                     0x0802c189   Thumb Code    14  timer.o(i.rt_list_insert_after)
+    i.rt_list_insert_before                  0x0802c196   Section        0  ipc.o(i.rt_list_insert_before)
+    rt_list_insert_before                    0x0802c197   Thumb Code    14  ipc.o(i.rt_list_insert_before)
+    i.rt_list_len                            0x0802c1a4   Section        0  cmd.o(i.rt_list_len)
+    rt_list_len                              0x0802c1a5   Thumb Code    18  cmd.o(i.rt_list_len)
+    i.rt_list_remove                         0x0802c1b6   Section        0  object.o(i.rt_list_remove)
+    rt_list_remove                           0x0802c1b7   Thumb Code    18  object.o(i.rt_list_remove)
+    i.rt_list_remove                         0x0802c1c8   Section        0  thread.o(i.rt_list_remove)
+    rt_list_remove                           0x0802c1c9   Thumb Code    18  thread.o(i.rt_list_remove)
+    i.rt_list_remove                         0x0802c1da   Section        0  timer.o(i.rt_list_remove)
+    rt_list_remove                           0x0802c1db   Thumb Code    18  timer.o(i.rt_list_remove)
+    i.rt_malloc                              0x0802c1ec   Section        0  mem.o(i.rt_malloc)
+    i.rt_memcpy                              0x0802c2dc   Section        0  kservice.o(i.rt_memcpy)
+    i.rt_memmove                             0x0802c310   Section        0  kservice.o(i.rt_memmove)
+    i.rt_memset                              0x0802c342   Section        0  kservice.o(i.rt_memset)
+    i.rt_mq_create                           0x0802c354   Section        0  ipc.o(i.rt_mq_create)
+    i.rt_mq_recv                             0x0802c3cc   Section        0  ipc.o(i.rt_mq_recv)
+    i.rt_mq_send                             0x0802c4de   Section        0  ipc.o(i.rt_mq_send)
+    i.rt_mq_send_wait                        0x0802c4e4   Section        0  ipc.o(i.rt_mq_send_wait)
+    i.rt_mutex_create                        0x0802c5fc   Section        0  ipc.o(i.rt_mutex_create)
+    i.rt_mutex_release                       0x0802c626   Section        0  ipc.o(i.rt_mutex_release)
+    i.rt_mutex_take                          0x0802c6ca   Section        0  ipc.o(i.rt_mutex_take)
+    i.rt_object_allocate                     0x0802c786   Section        0  object.o(i.rt_object_allocate)
+    i.rt_object_delete                       0x0802c7d6   Section        0  object.o(i.rt_object_delete)
+    i.rt_object_detach                       0x0802c7fc   Section        0  object.o(i.rt_object_detach)
+    i.rt_object_find                         0x0802c81c   Section        0  object.o(i.rt_object_find)
+    i.rt_object_get_information              0x0802c864   Section        0  object.o(i.rt_object_get_information)
+    i.rt_object_init                         0x0802c888   Section        0  object.o(i.rt_object_init)
+    i.rt_object_is_systemobject              0x0802c8d8   Section        0  object.o(i.rt_object_is_systemobject)
+    i.rt_schedule                            0x0802c8e8   Section        0  scheduler.o(i.rt_schedule)
+    i.rt_schedule_insert_thread              0x0802c940   Section        0  scheduler.o(i.rt_schedule_insert_thread)
+    i.rt_schedule_remove_thread              0x0802c990   Section        0  scheduler.o(i.rt_schedule_remove_thread)
+    i.rt_sem_create                          0x0802c9d8   Section        0  ipc.o(i.rt_sem_create)
+    i.rt_sem_init                            0x0802c9f8   Section        0  ipc.o(i.rt_sem_init)
+    i.rt_sem_release                         0x0802ca1c   Section        0  ipc.o(i.rt_sem_release)
+    i.rt_sem_take                            0x0802ca64   Section        0  ipc.o(i.rt_sem_take)
+    i.rt_set_errno                           0x0802cad4   Section        0  kservice.o(i.rt_set_errno)
+    i.rt_show_version                        0x0802caf4   Section        0  kservice.o(i.rt_show_version)
+    i.rt_strlen                              0x0802cba4   Section        0  kservice.o(i.rt_strlen)
+    i.rt_strncmp                             0x0802cbb4   Section        0  kservice.o(i.rt_strncmp)
+    i.rt_strncpy                             0x0802cbd4   Section        0  kservice.o(i.rt_strncpy)
+    i.rt_system_heap_init                    0x0802cbfc   Section        0  mem.o(i.rt_system_heap_init)
+    i.rt_system_scheduler_init               0x0802cca8   Section        0  scheduler.o(i.rt_system_scheduler_init)
+    i.rt_system_scheduler_start              0x0802ccdc   Section        0  scheduler.o(i.rt_system_scheduler_start)
+    i.rt_system_timer_init                   0x0802cd04   Section        0  timer.o(i.rt_system_timer_init)
+    i.rt_system_timer_thread_init            0x0802cd10   Section        0  timer.o(i.rt_system_timer_thread_init)
+    i.rt_thread_control                      0x0802cd12   Section        0  thread.o(i.rt_thread_control)
+    i.rt_thread_create                       0x0802cd88   Section        0  thread.o(i.rt_thread_create)
+    i.rt_thread_delay                        0x0802cdd0   Section        0  thread.o(i.rt_thread_delay)
+    i.rt_thread_delete                       0x0802cdd4   Section        0  thread.o(i.rt_thread_delete)
+    i.rt_thread_detach                       0x0802ce20   Section        0  thread.o(i.rt_thread_detach)
+    i.rt_thread_exit                         0x0802ce80   Section        0  thread.o(i.rt_thread_exit)
+    i.rt_thread_idle_entry                   0x0802cedc   Section        0  idle.o(i.rt_thread_idle_entry)
+    rt_thread_idle_entry                     0x0802cedd   Thumb Code     6  idle.o(i.rt_thread_idle_entry)
+    i.rt_thread_idle_excute                  0x0802cee4   Section        0  idle.o(i.rt_thread_idle_excute)
+    i.rt_thread_idle_init                    0x0802cf30   Section        0  idle.o(i.rt_thread_idle_init)
+    i.rt_thread_init                         0x0802cf68   Section        0  thread.o(i.rt_thread_init)
+    i.rt_thread_mdelay                       0x0802cf98   Section        0  thread.o(i.rt_thread_mdelay)
+    i.rt_thread_resume                       0x0802cfa6   Section        0  thread.o(i.rt_thread_resume)
+    i.rt_thread_self                         0x0802cfe4   Section        0  thread.o(i.rt_thread_self)
+    i.rt_thread_sleep                        0x0802cff0   Section        0  thread.o(i.rt_thread_sleep)
+    i.rt_thread_startup                      0x0802d030   Section        0  thread.o(i.rt_thread_startup)
+    i.rt_thread_suspend                      0x0802d05c   Section        0  thread.o(i.rt_thread_suspend)
+    i.rt_thread_timeout                      0x0802d09e   Section        0  thread.o(i.rt_thread_timeout)
+    i.rt_thread_yield                        0x0802d0c0   Section        0  thread.o(i.rt_thread_yield)
+    i.rt_tick_from_millisecond               0x0802d120   Section        0  clock.o(i.rt_tick_from_millisecond)
+    i.rt_tick_get                            0x0802d154   Section        0  clock.o(i.rt_tick_get)
+    i.rt_tick_increase                       0x0802d160   Section        0  clock.o(i.rt_tick_increase)
+    i.rt_timer_check                         0x0802d18c   Section        0  timer.o(i.rt_timer_check)
+    i.rt_timer_control                       0x0802d218   Section        0  timer.o(i.rt_timer_control)
+    i.rt_timer_detach                        0x0802d260   Section        0  timer.o(i.rt_timer_detach)
+    i.rt_timer_init                          0x0802d288   Section        0  timer.o(i.rt_timer_init)
+    i.rt_timer_start                         0x0802d2b0   Section        0  timer.o(i.rt_timer_start)
+    i.rt_timer_stop                          0x0802d334   Section        0  timer.o(i.rt_timer_stop)
+    i.rt_vsnprintf                           0x0802d364   Section        0  kservice.o(i.rt_vsnprintf)
+    i.rti_board_end                          0x0802d5e8   Section        0  components.o(i.rti_board_end)
+    rti_board_end                            0x0802d5e9   Thumb Code     4  components.o(i.rti_board_end)
+    i.rti_board_start                        0x0802d5ec   Section        0  components.o(i.rti_board_start)
+    rti_board_start                          0x0802d5ed   Thumb Code     4  components.o(i.rti_board_start)
+    i.rti_end                                0x0802d5f0   Section        0  components.o(i.rti_end)
+    rti_end                                  0x0802d5f1   Thumb Code     4  components.o(i.rti_end)
+    i.rti_start                              0x0802d5f4   Section        0  components.o(i.rti_start)
+    rti_start                                0x0802d5f5   Thumb Code     4  components.o(i.rti_start)
+    i.rtthread_startup                       0x0802d5f8   Section        0  components.o(i.rtthread_startup)
+    i.send_can_frame                         0x0802d624   Section        0  communication.o(i.send_can_frame)
+    i.send_can_message                       0x0802d754   Section        0  communication.o(i.send_can_message)
+    i.send_tube_state                        0x0802d7ac   Section        0  communication.o(i.send_tube_state)
+    i.send_tube_state_all                    0x0802d7e8   Section        0  communication.o(i.send_tube_state_all)
+    i.sensor_state_check                     0x0802d830   Section        0  sensor.o(i.sensor_state_check)
+    i.show_wait_queue                        0x0802d8cc   Section        0  cmd.o(i.show_wait_queue)
+    show_wait_queue                          0x0802d8cd   Thumb Code    38  cmd.o(i.show_wait_queue)
+    i.skip_atoi                              0x0802d8fc   Section        0  kservice.o(i.skip_atoi)
+    skip_atoi                                0x0802d8fd   Thumb Code    40  kservice.o(i.skip_atoi)
+    i.stmflash_get_flash_sector              0x0802d924   Section        0  stmflash.o(i.stmflash_get_flash_sector)
+    i.stmflash_read_word                     0x0802d9c4   Section        0  stmflash.o(i.stmflash_read_word)
+    i.stmflash_write                         0x0802d9c8   Section        0  stmflash.o(i.stmflash_write)
+    i.test_write                             0x0802da7c   Section        0  stmflash.o(i.test_write)
+    i.uart_init                              0x0802da88   Section        0  board.o(i.uart_init)
+    uart_init                                0x0802da89   Thumb Code    42  board.o(i.uart_init)
+    i.update_success_todo                    0x0802dabc   Section        0  main.o(i.update_success_todo)
+    update_success_todo                      0x0802dabd   Thumb Code   112  main.o(i.update_success_todo)
+    i.usage_fault_track                      0x0802dbbc   Section        0  cpuport.o(i.usage_fault_track)
+    usage_fault_track                        0x0802dbbd   Thumb Code   100  cpuport.o(i.usage_fault_track)
+    i.version                                0x0802dc8c   Section        0  cmd.o(i.version)
+    locale$$code                             0x0802dc98   Section       44  lc_ctype_c.o(locale$$code)
+    x$fpl$ddiv                               0x0802dcc4   Section      688  ddiv.o(x$fpl$ddiv)
+    $v0                                      0x0802dcc4   Number         0  ddiv.o(x$fpl$ddiv)
+    ddiv_entry                               0x0802dccb   Thumb Code     0  ddiv.o(x$fpl$ddiv)
+    x$fpl$dfix                               0x0802df74   Section       94  dfix.o(x$fpl$dfix)
+    $v0                                      0x0802df74   Number         0  dfix.o(x$fpl$dfix)
+    x$fpl$dmul                               0x0802dfd4   Section      340  dmul.o(x$fpl$dmul)
+    $v0                                      0x0802dfd4   Number         0  dmul.o(x$fpl$dmul)
+    x$fpl$dnaninf                            0x0802e128   Section      156  dnaninf.o(x$fpl$dnaninf)
+    $v0                                      0x0802e128   Number         0  dnaninf.o(x$fpl$dnaninf)
+    x$fpl$dretinf                            0x0802e1c4   Section       12  dretinf.o(x$fpl$dretinf)
+    $v0                                      0x0802e1c4   Number         0  dretinf.o(x$fpl$dretinf)
+    x$fpl$dsqrt                              0x0802e1d0   Section      408  dsqrt_umaal.o(x$fpl$dsqrt)
+    $v0                                      0x0802e1d0   Number         0  dsqrt_umaal.o(x$fpl$dsqrt)
+    x$fpl$f2d                                0x0802e368   Section       86  f2d.o(x$fpl$f2d)
+    $v0                                      0x0802e368   Number         0  f2d.o(x$fpl$f2d)
+    x$fpl$fnaninf                            0x0802e3be   Section      140  fnaninf.o(x$fpl$fnaninf)
+    $v0                                      0x0802e3be   Number         0  fnaninf.o(x$fpl$fnaninf)
+    x$fpl$fpinit                             0x0802e44a   Section       10  fpinit.o(x$fpl$fpinit)
+    $v0                                      0x0802e44a   Number         0  fpinit.o(x$fpl$fpinit)
+    .constdata                               0x0802e454   Section       16  system_stm32f4xx.o(.constdata)
+    x$fpl$usenofp                            0x0802e454   Section        0  usenofp.o(x$fpl$usenofp)
+    .constdata                               0x0802e464   Section        8  system_stm32f4xx.o(.constdata)
+    .constdata                               0x0802e46c   Section      290  kservice.o(.constdata)
+    small_digits                             0x0802e56c   Data          17  kservice.o(.constdata)
+    large_digits                             0x0802e57d   Data          17  kservice.o(.constdata)
+    .constdata                               0x0802e590   Section       88  cmd.o(.constdata)
+    device_type_str                          0x0802e590   Data          88  cmd.o(.constdata)
+    .conststring                             0x0802e5e8   Section      381  cmd.o(.conststring)
+    .conststring                             0x0802e768   Section      485  process.o(.conststring)
+    .rodata.name                             0x0802e94d   Section       13  main.o(.rodata.name)
+    .rodata.name                             0x0802e95a   Section       14  main.o(.rodata.name)
+    .rodata.name                             0x0802e968   Section        9  mem.o(.rodata.name)
+    .rodata.name                             0x0802e971   Section       30  mem.o(.rodata.name)
+    .rodata.name                             0x0802e98f   Section        6  cmd.o(.rodata.name)
+    .rodata.name                             0x0802e995   Section       16  cmd.o(.rodata.name)
+    .rodata.name                             0x0802e9a5   Section        8  cmd.o(.rodata.name)
+    .rodata.name                             0x0802e9ad   Section       35  cmd.o(.rodata.name)
+    .rodata.name                             0x0802e9d0   Section       14  cmd.o(.rodata.name)
+    .rodata.name                             0x0802e9de   Section       35  cmd.o(.rodata.name)
+    .rodata.name                             0x0802ea01   Section       12  cmd.o(.rodata.name)
+    .rodata.name                             0x0802ea0d   Section       12  cmd.o(.rodata.name)
+    .rodata.name                             0x0802ea19   Section       18  cmd.o(.rodata.name)
+    .rodata.name                             0x0802ea2b   Section       12  cmd.o(.rodata.name)
+    .rodata.name                             0x0802ea37   Section        9  cmd.o(.rodata.name)
+    .rodata.name                             0x0802ea40   Section       25  cmd.o(.rodata.name)
+    .rodata.name                             0x0802ea59   Section       15  cmd.o(.rodata.name)
+    .rodata.name                             0x0802ea68   Section       25  cmd.o(.rodata.name)
+    .rodata.name                             0x0802ea81   Section       11  cmd.o(.rodata.name)
+    .rodata.name                             0x0802ea8c   Section       21  cmd.o(.rodata.name)
+    .rodata.name                             0x0802eaa1   Section       17  cmd.o(.rodata.name)
+    .rodata.name                             0x0802eab2   Section       21  cmd.o(.rodata.name)
+    .rodata.name                             0x0802eac7   Section       11  cmd.o(.rodata.name)
+    .rodata.name                             0x0802ead2   Section       21  cmd.o(.rodata.name)
+    .rodata.name                             0x0802eae7   Section       17  cmd.o(.rodata.name)
+    .rodata.name                             0x0802eaf8   Section       21  cmd.o(.rodata.name)
+    .rodata.name                             0x0802eb0d   Section       13  cmd.o(.rodata.name)
+    .rodata.name                             0x0802eb1a   Section       24  cmd.o(.rodata.name)
+    .rodata.name                             0x0802eb32   Section       19  cmd.o(.rodata.name)
+    .rodata.name                             0x0802eb45   Section       24  cmd.o(.rodata.name)
+    .rodata.name                             0x0802eb5d   Section       14  cmd.o(.rodata.name)
+    .rodata.name                             0x0802eb6b   Section       29  cmd.o(.rodata.name)
+    .rodata.name                             0x0802eb88   Section       20  cmd.o(.rodata.name)
+    .rodata.name                             0x0802eb9c   Section       29  cmd.o(.rodata.name)
+    .rodata.name                             0x0802ebb9   Section       13  cmd.o(.rodata.name)
+    .rodata.name                             0x0802ebc6   Section       27  cmd.o(.rodata.name)
+    .rodata.name                             0x0802ebe1   Section       19  cmd.o(.rodata.name)
+    .rodata.name                             0x0802ebf4   Section       27  cmd.o(.rodata.name)
+    .rodata.name                             0x0802ec0f   Section       11  cmd.o(.rodata.name)
+    .rodata.name                             0x0802ec1a   Section       21  cmd.o(.rodata.name)
+    .rodata.name                             0x0802ec2f   Section       17  cmd.o(.rodata.name)
+    .rodata.name                             0x0802ec40   Section       21  cmd.o(.rodata.name)
+    .rodata.name                             0x0802ec55   Section       12  cmd.o(.rodata.name)
+    .rodata.name                             0x0802ec61   Section       22  cmd.o(.rodata.name)
+    .rodata.name                             0x0802ec77   Section       18  cmd.o(.rodata.name)
+    .rodata.name                             0x0802ec89   Section       22  cmd.o(.rodata.name)
+    .rodata.name                             0x0802ec9f   Section        5  cmd.o(.rodata.name)
+    .rodata.name                             0x0802eca4   Section       26  cmd.o(.rodata.name)
+    .rodata.name                             0x0802ecbe   Section       11  msh.o(.rodata.name)
+    .rodata.name                             0x0802ecc9   Section       22  msh.o(.rodata.name)
+    .rodata.name                             0x0802ecdf   Section        9  msh.o(.rodata.name)
+    .rodata.name                             0x0802ece8   Section       28  msh.o(.rodata.name)
+    .rodata.name                             0x0802ed04   Section       11  msh.o(.rodata.name)
+    .rodata.name                             0x0802ed0f   Section       37  msh.o(.rodata.name)
+    .rodata.name                             0x0802ed34   Section       18  beep.o(.rodata.name)
+    .rodata.name                             0x0802ed46   Section       23  beep.o(.rodata.name)
+    .rodata.name                             0x0802ed5d   Section       19  motor.o(.rodata.name)
+    .rodata.name                             0x0802ed70   Section       21  motor.o(.rodata.name)
+    .rodata.name                             0x0802ed85   Section       13  mj_3000.o(.rodata.name)
+    .rodata.name                             0x0802ed92   Section       21  mj_3000.o(.rodata.name)
+    .rodata.name                             0x0802eda7   Section       21  process.o(.rodata.name)
+    .rodata.name                             0x0802edbc   Section        2  process.o(.rodata.name)
+    .rti_fn.0                                0x0802edc0   Section        4  components.o(.rti_fn.0)
+    __tagsym$$used                           0x0802edc0   Number         0  components.o(.rti_fn.0)
+    .rti_fn.0.end                            0x0802edc4   Section        4  components.o(.rti_fn.0.end)
+    __tagsym$$used                           0x0802edc4   Number         0  components.o(.rti_fn.0.end)
+    .rti_fn.1                                0x0802edc8   Section        4  main.o(.rti_fn.1)
+    __tagsym$$used                           0x0802edc8   Number         0  main.o(.rti_fn.1)
+    .rti_fn.1                                0x0802edcc   Section        4  board.o(.rti_fn.1)
+    __tagsym$$used                           0x0802edcc   Number         0  board.o(.rti_fn.1)
+    .rti_fn.1.end                            0x0802edd0   Section        4  components.o(.rti_fn.1.end)
+    __tagsym$$used                           0x0802edd0   Number         0  components.o(.rti_fn.1.end)
+    .rti_fn.3                                0x0802edd4   Section        4  main.o(.rti_fn.3)
+    __tagsym$$used                           0x0802edd4   Number         0  main.o(.rti_fn.3)
+    .rti_fn.3                                0x0802edd8   Section        4  can_init.o(.rti_fn.3)
+    __tagsym$$used                           0x0802edd8   Number         0  can_init.o(.rti_fn.3)
+    .rti_fn.3                                0x0802eddc   Section        4  motor.o(.rti_fn.3)
+    __tagsym$$used                           0x0802eddc   Number         0  motor.o(.rti_fn.3)
+    .rti_fn.3                                0x0802ede0   Section        4  mj_3000.o(.rti_fn.3)
+    __tagsym$$used                           0x0802ede0   Number         0  mj_3000.o(.rti_fn.3)
+    .rti_fn.3                                0x0802ede4   Section        4  communication.o(.rti_fn.3)
+    __tagsym$$used                           0x0802ede4   Number         0  communication.o(.rti_fn.3)
+    .rti_fn.6                                0x0802ede8   Section        4  shell.o(.rti_fn.6)
+    __tagsym$$used                           0x0802ede8   Number         0  shell.o(.rti_fn.6)
+    .rti_fn.6                                0x0802edec   Section        4  beep.o(.rti_fn.6)
+    __tagsym$$used                           0x0802edec   Number         0  beep.o(.rti_fn.6)
+    .rti_fn.6                                0x0802edf0   Section        4  motor.o(.rti_fn.6)
+    __tagsym$$used                           0x0802edf0   Number         0  motor.o(.rti_fn.6)
+    .rti_fn.6                                0x0802edf4   Section        4  mj_3000.o(.rti_fn.6)
+    __tagsym$$used                           0x0802edf4   Number         0  mj_3000.o(.rti_fn.6)
+    .rti_fn.6                                0x0802edf8   Section        4  communication.o(.rti_fn.6)
+    __tagsym$$used                           0x0802edf8   Number         0  communication.o(.rti_fn.6)
+    .rti_fn.6                                0x0802edfc   Section        4  process.o(.rti_fn.6)
+    __tagsym$$used                           0x0802edfc   Number         0  process.o(.rti_fn.6)
+    .rti_fn.6.end                            0x0802ee00   Section        4  components.o(.rti_fn.6.end)
+    __tagsym$$used                           0x0802ee00   Number         0  components.o(.rti_fn.6.end)
+    FSymTab                                  0x0802ee04   Section       12  main.o(FSymTab)
+    __tagsym$$used                           0x0802ee04   Number         0  main.o(FSymTab)
+    FSymTab                                  0x0802ee10   Section       12  mem.o(FSymTab)
+    __tagsym$$used                           0x0802ee10   Number         0  mem.o(FSymTab)
+    FSymTab                                  0x0802ee1c   Section      264  cmd.o(FSymTab)
+    __tagsym$$used                           0x0802ee1c   Number         0  cmd.o(FSymTab)
+    __tagsym$$used                           0x0802ee28   Number         0  cmd.o(FSymTab)
+    __tagsym$$used                           0x0802ee34   Number         0  cmd.o(FSymTab)
+    __tagsym$$used                           0x0802ee40   Number         0  cmd.o(FSymTab)
+    __tagsym$$used                           0x0802ee4c   Number         0  cmd.o(FSymTab)
+    __tagsym$$used                           0x0802ee58   Number         0  cmd.o(FSymTab)
+    __tagsym$$used                           0x0802ee64   Number         0  cmd.o(FSymTab)
+    __tagsym$$used                           0x0802ee70   Number         0  cmd.o(FSymTab)
+    __tagsym$$used                           0x0802ee7c   Number         0  cmd.o(FSymTab)
+    __tagsym$$used                           0x0802ee88   Number         0  cmd.o(FSymTab)
+    __tagsym$$used                           0x0802ee94   Number         0  cmd.o(FSymTab)
+    __tagsym$$used                           0x0802eea0   Number         0  cmd.o(FSymTab)
+    __tagsym$$used                           0x0802eeac   Number         0  cmd.o(FSymTab)
+    __tagsym$$used                           0x0802eeb8   Number         0  cmd.o(FSymTab)
+    __tagsym$$used                           0x0802eec4   Number         0  cmd.o(FSymTab)
+    __tagsym$$used                           0x0802eed0   Number         0  cmd.o(FSymTab)
+    __tagsym$$used                           0x0802eedc   Number         0  cmd.o(FSymTab)
+    __tagsym$$used                           0x0802eee8   Number         0  cmd.o(FSymTab)
+    __tagsym$$used                           0x0802eef4   Number         0  cmd.o(FSymTab)
+    __tagsym$$used                           0x0802ef00   Number         0  cmd.o(FSymTab)
+    __tagsym$$used                           0x0802ef0c   Number         0  cmd.o(FSymTab)
+    __tagsym$$used                           0x0802ef18   Number         0  cmd.o(FSymTab)
+    FSymTab                                  0x0802ef24   Section       36  msh.o(FSymTab)
+    __tagsym$$used                           0x0802ef24   Number         0  msh.o(FSymTab)
+    __tagsym$$used                           0x0802ef30   Number         0  msh.o(FSymTab)
+    __tagsym$$used                           0x0802ef3c   Number         0  msh.o(FSymTab)
+    FSymTab                                  0x0802ef48   Section       12  beep.o(FSymTab)
+    __tagsym$$used                           0x0802ef48   Number         0  beep.o(FSymTab)
+    FSymTab                                  0x0802ef54   Section       12  motor.o(FSymTab)
+    __tagsym$$used                           0x0802ef54   Number         0  motor.o(FSymTab)
+    FSymTab                                  0x0802ef60   Section       12  mj_3000.o(FSymTab)
+    __tagsym$$used                           0x0802ef60   Number         0  mj_3000.o(FSymTab)
+    FSymTab                                  0x0802ef6c   Section       12  process.o(FSymTab)
+    __tagsym$$used                           0x0802ef6c   Number         0  process.o(FSymTab)
+    locale$$data                             0x0802ef98   Section      272  lc_ctype_c.o(locale$$data)
+    __lcctype_c_name                         0x0802ef9c   Data           2  lc_ctype_c.o(locale$$data)
+    __lcctype_c_start                        0x0802efa4   Data           0  lc_ctype_c.o(locale$$data)
+    __lcctype_c_end                          0x0802f0a8   Data           0  lc_ctype_c.o(locale$$data)
     .data                                    0x20000000   Section       12  stm32f4xx_hal.o(.data)
     .data                                    0x2000000c   Section        4  system_stm32f4xx.o(.data)
     .data                                    0x20000010   Section        4  clock.o(.data)
@@ -3803,250 +3803,250 @@ Image Symbol Table
     $Super$$main                             0x08027ad1   Thumb Code    12  main.o(i.main)
     main_thread_entry                        0x08027add   Thumb Code    14  components.o(i.main_thread_entry)
     motor_movement_ctrl                      0x08027cb9   Thumb Code   132  motor.o(i.motor_movement_ctrl)
-    motor_position_control_thread_entry      0x08027d3d   Thumb Code  3178  motor.o(i.motor_position_control_thread_entry)
-    motor_reset_thread_entry                 0x080289b9   Thumb Code  3028  motor.o(i.motor_reset_thread_entry)
-    msh_auto_complete                        0x0802972d   Thumb Code   150  msh.o(i.msh_auto_complete)
-    msh_exec                                 0x080297d9   Thumb Code    74  msh.o(i.msh_exec)
-    msh_help                                 0x0802983d   Thumb Code    58  msh.o(i.msh_help)
-    msh_is_used                              0x080298b5   Thumb Code     4  msh.o(i.msh_is_used)
-    process_thread_entry                     0x08029b99   Thumb Code  7342  process.o(i.process_thread_entry)
-    reply_master_control                     0x0802b945   Thumb Code    56  communication.o(i.reply_master_control)
-    rt_application_init                      0x0802b989   Thumb Code    32  components.o(i.rt_application_init)
-    rt_calloc                                0x0802b9b5   Thumb Code    26  mem.o(i.rt_calloc)
-    rt_components_board_init                 0x0802b9d1   Thumb Code    20  components.o(i.rt_components_board_init)
-    rt_components_init                       0x0802b9ed   Thumb Code    20  components.o(i.rt_components_init)
-    rt_console_get_device                    0x0802ba09   Thumb Code     6  kservice.o(i.rt_console_get_device)
-    rt_device_close                          0x0802ba15   Thumb Code    48  device.o(i.rt_device_close)
-    rt_device_find                           0x0802ba45   Thumb Code     6  device.o(i.rt_device_find)
-    rt_device_open                           0x0802ba4d   Thumb Code   110  device.o(i.rt_device_open)
-    rt_device_read                           0x0802baf5   Thumb Code    36  device.o(i.rt_device_read)
-    rt_device_set_rx_indicate                0x0802bb19   Thumb Code     6  device.o(i.rt_device_set_rx_indicate)
-    rt_device_write                          0x0802bb1f   Thumb Code    36  device.o(i.rt_device_write)
-    rt_enter_critical                        0x0802bb45   Thumb Code    22  scheduler.o(i.rt_enter_critical)
-    rt_event_create                          0x0802bb61   Thumb Code    32  ipc.o(i.rt_event_create)
-    rt_event_recv                            0x0802bb81   Thumb Code   208  ipc.o(i.rt_event_recv)
-    rt_event_send                            0x0802bc51   Thumb Code   146  ipc.o(i.rt_event_send)
-    rt_exit_critical                         0x0802bce5   Thumb Code    52  scheduler.o(i.rt_exit_critical)
-    rt_free                                  0x0802bd1d   Thumb Code   112  mem.o(i.rt_free)
-    rt_heap_begin_get                        0x0802bde1   Thumb Code     4  board.o(i.rt_heap_begin_get)
-    rt_heap_end_get                          0x0802bde9   Thumb Code     4  board.o(i.rt_heap_end_get)
-    rt_hw_board_init                         0x0802bdf1   Thumb Code    54  board.o(i.rt_hw_board_init)
-    rt_hw_console_getchar                    0x0802be29   Thumb Code    34  board.o(i.rt_hw_console_getchar)
-    rt_hw_console_output                     0x0802be51   Thumb Code    66  board.o(i.rt_hw_console_output)
-    rt_hw_hard_fault_exception               0x0802be99   Thumb Code   198  cpuport.o(i.rt_hw_hard_fault_exception)
-    rt_hw_stack_init                         0x0802c0b1   Thumb Code    54  cpuport.o(i.rt_hw_stack_init)
-    rt_interrupt_enter                       0x0802c0ed   Thumb Code    22  irq.o(i.rt_interrupt_enter)
-    rt_interrupt_get_nest                    0x0802c109   Thumb Code    18  irq.o(i.rt_interrupt_get_nest)
-    rt_interrupt_leave                       0x0802c121   Thumb Code    22  irq.o(i.rt_interrupt_leave)
-    rt_kprintf                               0x0802c1a1   Thumb Code    64  kservice.o(i.rt_kprintf)
-    rt_malloc                                0x0802c269   Thumb Code   232  mem.o(i.rt_malloc)
-    rt_memcpy                                0x0802c359   Thumb Code    50  kservice.o(i.rt_memcpy)
-    rt_memmove                               0x0802c38d   Thumb Code    50  kservice.o(i.rt_memmove)
-    rt_memset                                0x0802c3bf   Thumb Code    18  kservice.o(i.rt_memset)
-    rt_mq_create                             0x0802c3d1   Thumb Code   120  ipc.o(i.rt_mq_create)
-    rt_mq_recv                               0x0802c449   Thumb Code   274  ipc.o(i.rt_mq_recv)
-    rt_mq_send                               0x0802c55b   Thumb Code     6  ipc.o(i.rt_mq_send)
-    rt_mq_send_wait                          0x0802c561   Thumb Code   280  ipc.o(i.rt_mq_send_wait)
-    rt_mutex_create                          0x0802c679   Thumb Code    42  ipc.o(i.rt_mutex_create)
-    rt_mutex_release                         0x0802c6a3   Thumb Code   164  ipc.o(i.rt_mutex_release)
-    rt_mutex_take                            0x0802c747   Thumb Code   188  ipc.o(i.rt_mutex_take)
-    rt_object_allocate                       0x0802c803   Thumb Code    80  object.o(i.rt_object_allocate)
-    rt_object_delete                         0x0802c853   Thumb Code    38  object.o(i.rt_object_delete)
-    rt_object_detach                         0x0802c879   Thumb Code    32  object.o(i.rt_object_detach)
-    rt_object_find                           0x0802c899   Thumb Code    72  object.o(i.rt_object_find)
-    rt_object_get_information                0x0802c8e1   Thumb Code    30  object.o(i.rt_object_get_information)
-    rt_object_init                           0x0802c905   Thumb Code    80  object.o(i.rt_object_init)
-    rt_object_is_systemobject                0x0802c955   Thumb Code    14  object.o(i.rt_object_is_systemobject)
-    rt_schedule                              0x0802c965   Thumb Code    76  scheduler.o(i.rt_schedule)
-    rt_schedule_insert_thread                0x0802c9bd   Thumb Code    70  scheduler.o(i.rt_schedule_insert_thread)
-    rt_schedule_remove_thread                0x0802ca0d   Thumb Code    64  scheduler.o(i.rt_schedule_remove_thread)
-    rt_sem_create                            0x0802ca55   Thumb Code    32  ipc.o(i.rt_sem_create)
-    rt_sem_init                              0x0802ca75   Thumb Code    36  ipc.o(i.rt_sem_init)
-    rt_sem_release                           0x0802ca99   Thumb Code    72  ipc.o(i.rt_sem_release)
-    rt_sem_take                              0x0802cae1   Thumb Code   110  ipc.o(i.rt_sem_take)
-    rt_set_errno                             0x0802cb51   Thumb Code    26  kservice.o(i.rt_set_errno)
-    rt_show_version                          0x0802cb71   Thumb Code    40  kservice.o(i.rt_show_version)
-    rt_strlen                                0x0802cc21   Thumb Code    16  kservice.o(i.rt_strlen)
-    rt_strncmp                               0x0802cc31   Thumb Code    32  kservice.o(i.rt_strncmp)
-    rt_strncpy                               0x0802cc51   Thumb Code    38  kservice.o(i.rt_strncpy)
-    rt_system_heap_init                      0x0802cc79   Thumb Code    96  mem.o(i.rt_system_heap_init)
-    rt_system_scheduler_init                 0x0802cd25   Thumb Code    44  scheduler.o(i.rt_system_scheduler_init)
-    rt_system_scheduler_start                0x0802cd59   Thumb Code    32  scheduler.o(i.rt_system_scheduler_start)
-    rt_system_timer_init                     0x0802cd81   Thumb Code     8  timer.o(i.rt_system_timer_init)
-    rt_system_timer_thread_init              0x0802cd8d   Thumb Code     2  timer.o(i.rt_system_timer_thread_init)
-    rt_thread_control                        0x0802cd8f   Thumb Code   118  thread.o(i.rt_thread_control)
-    rt_thread_create                         0x0802ce05   Thumb Code    72  thread.o(i.rt_thread_create)
-    rt_thread_delay                          0x0802ce4d   Thumb Code     4  thread.o(i.rt_thread_delay)
-    rt_thread_delete                         0x0802ce51   Thumb Code    72  thread.o(i.rt_thread_delete)
-    rt_thread_detach                         0x0802ce9d   Thumb Code    90  thread.o(i.rt_thread_detach)
-    rt_thread_exit                           0x0802cefd   Thumb Code    82  thread.o(i.rt_thread_exit)
-    rt_thread_idle_excute                    0x0802cf61   Thumb Code    70  idle.o(i.rt_thread_idle_excute)
-    rt_thread_idle_init                      0x0802cfad   Thumb Code    40  idle.o(i.rt_thread_idle_init)
-    rt_thread_init                           0x0802cfe5   Thumb Code    48  thread.o(i.rt_thread_init)
-    rt_thread_mdelay                         0x0802d015   Thumb Code    14  thread.o(i.rt_thread_mdelay)
-    rt_thread_resume                         0x0802d023   Thumb Code    60  thread.o(i.rt_thread_resume)
-    rt_thread_self                           0x0802d061   Thumb Code     6  thread.o(i.rt_thread_self)
-    rt_thread_sleep                          0x0802d06d   Thumb Code    60  thread.o(i.rt_thread_sleep)
-    rt_thread_startup                        0x0802d0ad   Thumb Code    40  thread.o(i.rt_thread_startup)
-    rt_thread_suspend                        0x0802d0d9   Thumb Code    66  thread.o(i.rt_thread_suspend)
-    rt_thread_timeout                        0x0802d11b   Thumb Code    32  thread.o(i.rt_thread_timeout)
-    rt_thread_yield                          0x0802d13d   Thumb Code    86  thread.o(i.rt_thread_yield)
-    rt_tick_from_millisecond                 0x0802d19d   Thumb Code    50  clock.o(i.rt_tick_from_millisecond)
-    rt_tick_get                              0x0802d1d1   Thumb Code     6  clock.o(i.rt_tick_get)
-    rt_tick_increase                         0x0802d1dd   Thumb Code    38  clock.o(i.rt_tick_increase)
-    rt_timer_check                           0x0802d209   Thumb Code   136  timer.o(i.rt_timer_check)
-    rt_timer_control                         0x0802d295   Thumb Code    72  timer.o(i.rt_timer_control)
-    rt_timer_detach                          0x0802d2dd   Thumb Code    40  timer.o(i.rt_timer_detach)
-    rt_timer_init                            0x0802d305   Thumb Code    40  timer.o(i.rt_timer_init)
-    rt_timer_start                           0x0802d32d   Thumb Code   126  timer.o(i.rt_timer_start)
-    rt_timer_stop                            0x0802d3b1   Thumb Code    46  timer.o(i.rt_timer_stop)
-    rt_vsnprintf                             0x0802d3e1   Thumb Code   634  kservice.o(i.rt_vsnprintf)
-    rtthread_startup                         0x0802d675   Thumb Code    42  components.o(i.rtthread_startup)
-    send_can_frame                           0x0802d6a1   Thumb Code   252  communication.o(i.send_can_frame)
-    send_can_message                         0x0802d7d1   Thumb Code    82  communication.o(i.send_can_message)
-    send_tube_state                          0x0802d829   Thumb Code    44  communication.o(i.send_tube_state)
-    send_tube_state_all                      0x0802d865   Thumb Code    60  communication.o(i.send_tube_state_all)
-    sensor_state_check                       0x0802d8ad   Thumb Code   146  sensor.o(i.sensor_state_check)
-    stmflash_get_flash_sector                0x0802d9a1   Thumb Code   114  stmflash.o(i.stmflash_get_flash_sector)
-    stmflash_read_word                       0x0802da41   Thumb Code     4  stmflash.o(i.stmflash_read_word)
-    stmflash_write                           0x0802da45   Thumb Code   176  stmflash.o(i.stmflash_write)
-    test_write                               0x0802daf9   Thumb Code    12  stmflash.o(i.test_write)
-    version                                  0x0802dd09   Thumb Code    10  cmd.o(i.version)
-    _get_lc_ctype                            0x0802dd15   Thumb Code    44  lc_ctype_c.o(locale$$code)
-    __aeabi_ddiv                             0x0802dd41   Thumb Code     0  ddiv.o(x$fpl$ddiv)
-    _ddiv                                    0x0802dd41   Thumb Code   552  ddiv.o(x$fpl$ddiv)
-    __aeabi_d2iz                             0x0802dff1   Thumb Code     0  dfix.o(x$fpl$dfix)
-    _dfix                                    0x0802dff1   Thumb Code    94  dfix.o(x$fpl$dfix)
-    __aeabi_dmul                             0x0802e051   Thumb Code     0  dmul.o(x$fpl$dmul)
-    _dmul                                    0x0802e051   Thumb Code   332  dmul.o(x$fpl$dmul)
-    __fpl_dnaninf                            0x0802e1a5   Thumb Code   156  dnaninf.o(x$fpl$dnaninf)
-    __fpl_dretinf                            0x0802e241   Thumb Code    12  dretinf.o(x$fpl$dretinf)
-    _dsqrt                                   0x0802e24d   Thumb Code   404  dsqrt_umaal.o(x$fpl$dsqrt)
-    __aeabi_f2d                              0x0802e3e5   Thumb Code     0  f2d.o(x$fpl$f2d)
-    _f2d                                     0x0802e3e5   Thumb Code    86  f2d.o(x$fpl$f2d)
-    __fpl_fnaninf                            0x0802e43b   Thumb Code   140  fnaninf.o(x$fpl$fnaninf)
-    _fp_init                                 0x0802e4c7   Thumb Code    10  fpinit.o(x$fpl$fpinit)
-    __fplib_config_fpu_vfp                   0x0802e4cf   Thumb Code     0  fpinit.o(x$fpl$fpinit)
-    __fplib_config_pureend_doubles           0x0802e4cf   Thumb Code     0  fpinit.o(x$fpl$fpinit)
-    AHBPrescTable                            0x0802e4d0   Data          16  system_stm32f4xx.o(.constdata)
-    __I$use$fp                               0x0802e4d0   Number         0  usenofp.o(x$fpl$usenofp)
-    APBPrescTable                            0x0802e4e0   Data           8  system_stm32f4xx.o(.constdata)
-    __lowest_bit_bitmap                      0x0802e4e8   Data         256  kservice.o(.constdata)
-    __fsym___cmd_reboot_name                 0x0802e9c9   Data          13  main.o(.rodata.name)
-    __fsym___cmd_reboot_desc                 0x0802e9d6   Data          14  main.o(.rodata.name)
-    __fsym_list_mem_name                     0x0802e9e4   Data           9  mem.o(.rodata.name)
-    __fsym_list_mem_desc                     0x0802e9ed   Data          30  mem.o(.rodata.name)
-    __fsym_hello_name                        0x0802ea0b   Data           6  cmd.o(.rodata.name)
-    __fsym_hello_desc                        0x0802ea11   Data          16  cmd.o(.rodata.name)
-    __fsym_version_name                      0x0802ea21   Data           8  cmd.o(.rodata.name)
-    __fsym_version_desc                      0x0802ea29   Data          35  cmd.o(.rodata.name)
-    __fsym___cmd_version_name                0x0802ea4c   Data          14  cmd.o(.rodata.name)
-    __fsym___cmd_version_desc                0x0802ea5a   Data          35  cmd.o(.rodata.name)
-    __fsym_list_thread_name                  0x0802ea7d   Data          12  cmd.o(.rodata.name)
-    __fsym_list_thread_desc                  0x0802ea89   Data          12  cmd.o(.rodata.name)
-    __fsym___cmd_list_thread_name            0x0802ea95   Data          18  cmd.o(.rodata.name)
-    __fsym___cmd_list_thread_desc            0x0802eaa7   Data          12  cmd.o(.rodata.name)
-    __fsym_list_sem_name                     0x0802eab3   Data           9  cmd.o(.rodata.name)
-    __fsym_list_sem_desc                     0x0802eabc   Data          25  cmd.o(.rodata.name)
-    __fsym___cmd_list_sem_name               0x0802ead5   Data          15  cmd.o(.rodata.name)
-    __fsym___cmd_list_sem_desc               0x0802eae4   Data          25  cmd.o(.rodata.name)
-    __fsym_list_event_name                   0x0802eafd   Data          11  cmd.o(.rodata.name)
-    __fsym_list_event_desc                   0x0802eb08   Data          21  cmd.o(.rodata.name)
-    __fsym___cmd_list_event_name             0x0802eb1d   Data          17  cmd.o(.rodata.name)
-    __fsym___cmd_list_event_desc             0x0802eb2e   Data          21  cmd.o(.rodata.name)
-    __fsym_list_mutex_name                   0x0802eb43   Data          11  cmd.o(.rodata.name)
-    __fsym_list_mutex_desc                   0x0802eb4e   Data          21  cmd.o(.rodata.name)
-    __fsym___cmd_list_mutex_name             0x0802eb63   Data          17  cmd.o(.rodata.name)
-    __fsym___cmd_list_mutex_desc             0x0802eb74   Data          21  cmd.o(.rodata.name)
-    __fsym_list_mailbox_name                 0x0802eb89   Data          13  cmd.o(.rodata.name)
-    __fsym_list_mailbox_desc                 0x0802eb96   Data          24  cmd.o(.rodata.name)
-    __fsym___cmd_list_mailbox_name           0x0802ebae   Data          19  cmd.o(.rodata.name)
-    __fsym___cmd_list_mailbox_desc           0x0802ebc1   Data          24  cmd.o(.rodata.name)
-    __fsym_list_msgqueue_name                0x0802ebd9   Data          14  cmd.o(.rodata.name)
-    __fsym_list_msgqueue_desc                0x0802ebe7   Data          29  cmd.o(.rodata.name)
-    __fsym___cmd_list_msgqueue_name          0x0802ec04   Data          20  cmd.o(.rodata.name)
-    __fsym___cmd_list_msgqueue_desc          0x0802ec18   Data          29  cmd.o(.rodata.name)
-    __fsym_list_mempool_name                 0x0802ec35   Data          13  cmd.o(.rodata.name)
-    __fsym_list_mempool_desc                 0x0802ec42   Data          27  cmd.o(.rodata.name)
-    __fsym___cmd_list_mempool_name           0x0802ec5d   Data          19  cmd.o(.rodata.name)
-    __fsym___cmd_list_mempool_desc           0x0802ec70   Data          27  cmd.o(.rodata.name)
-    __fsym_list_timer_name                   0x0802ec8b   Data          11  cmd.o(.rodata.name)
-    __fsym_list_timer_desc                   0x0802ec96   Data          21  cmd.o(.rodata.name)
-    __fsym___cmd_list_timer_name             0x0802ecab   Data          17  cmd.o(.rodata.name)
-    __fsym___cmd_list_timer_desc             0x0802ecbc   Data          21  cmd.o(.rodata.name)
-    __fsym_list_device_name                  0x0802ecd1   Data          12  cmd.o(.rodata.name)
-    __fsym_list_device_desc                  0x0802ecdd   Data          22  cmd.o(.rodata.name)
-    __fsym___cmd_list_device_name            0x0802ecf3   Data          18  cmd.o(.rodata.name)
-    __fsym___cmd_list_device_desc            0x0802ed05   Data          22  cmd.o(.rodata.name)
-    __fsym_list_name                         0x0802ed1b   Data           5  cmd.o(.rodata.name)
-    __fsym_list_desc                         0x0802ed20   Data          26  cmd.o(.rodata.name)
-    __fsym___cmd_help_name                   0x0802ed3a   Data          11  msh.o(.rodata.name)
-    __fsym___cmd_help_desc                   0x0802ed45   Data          22  msh.o(.rodata.name)
-    __fsym___cmd_ps_name                     0x0802ed5b   Data           9  msh.o(.rodata.name)
-    __fsym___cmd_ps_desc                     0x0802ed64   Data          28  msh.o(.rodata.name)
-    __fsym___cmd_free_name                   0x0802ed80   Data          11  msh.o(.rodata.name)
-    __fsym___cmd_free_desc                   0x0802ed8b   Data          37  msh.o(.rodata.name)
-    __fsym___cmd_beep_sample_name            0x0802edb0   Data          18  beep.o(.rodata.name)
-    __fsym___cmd_beep_sample_desc            0x0802edc2   Data          23  beep.o(.rodata.name)
-    __fsym___cmd_motor_sample_name           0x0802edd9   Data          19  motor.o(.rodata.name)
-    __fsym___cmd_motor_sample_desc           0x0802edec   Data          21  motor.o(.rodata.name)
-    __fsym___cmd_camera_name                 0x0802ee01   Data          13  mj_3000.o(.rodata.name)
-    __fsym___cmd_camera_desc                 0x0802ee0e   Data          21  mj_3000.o(.rodata.name)
-    __fsym___cmd_process_sample_name         0x0802ee23   Data          21  process.o(.rodata.name)
-    __fsym___cmd_process_sample_desc         0x0802ee38   Data           2  process.o(.rodata.name)
-    __rt_init_rti_start                      0x0802ee3c   Data           4  components.o(.rti_fn.0)
-    __rt_init_rti_board_start                0x0802ee40   Data           4  components.o(.rti_fn.0.end)
-    __rt_init_cubemx_board_init              0x0802ee44   Data           4  main.o(.rti_fn.1)
-    __rt_init_uart_init                      0x0802ee48   Data           4  board.o(.rti_fn.1)
-    __rt_init_rti_board_end                  0x0802ee4c   Data           4  components.o(.rti_fn.1.end)
-    __rt_init_update_success_todo            0x0802ee50   Data           4  main.o(.rti_fn.3)
-    __rt_init_BSP_CAN_Init                   0x0802ee54   Data           4  can_init.o(.rti_fn.3)
-    __rt_init_motor_init                     0x0802ee58   Data           4  motor.o(.rti_fn.3)
-    __rt_init_bsp_camera_init                0x0802ee5c   Data           4  mj_3000.o(.rti_fn.3)
-    __rt_init_bsp_communication_init         0x0802ee60   Data           4  communication.o(.rti_fn.3)
-    __rt_init_finsh_system_init              0x0802ee64   Data           4  shell.o(.rti_fn.6)
-    __rt_init_beep_thread_init               0x0802ee68   Data           4  beep.o(.rti_fn.6)
-    __rt_init_motor_thread_init              0x0802ee6c   Data           4  motor.o(.rti_fn.6)
-    __rt_init_camera_thread_init             0x0802ee70   Data           4  mj_3000.o(.rti_fn.6)
-    __rt_init_communication_thread_init      0x0802ee74   Data           4  communication.o(.rti_fn.6)
-    __rt_init_process_thread_init            0x0802ee78   Data           4  process.o(.rti_fn.6)
-    __rt_init_rti_end                        0x0802ee7c   Data           4  components.o(.rti_fn.6.end)
-    FSymTab$$Base                            0x0802ee80   Number         0  main.o(FSymTab)
-    __fsym___cmd_reboot                      0x0802ee80   Data          12  main.o(FSymTab)
-    __fsym_list_mem                          0x0802ee8c   Data          12  mem.o(FSymTab)
-    __fsym_hello                             0x0802ee98   Data          12  cmd.o(FSymTab)
-    __fsym_version                           0x0802eea4   Data          12  cmd.o(FSymTab)
-    __fsym___cmd_version                     0x0802eeb0   Data          12  cmd.o(FSymTab)
-    __fsym_list_thread                       0x0802eebc   Data          12  cmd.o(FSymTab)
-    __fsym___cmd_list_thread                 0x0802eec8   Data          12  cmd.o(FSymTab)
-    __fsym_list_sem                          0x0802eed4   Data          12  cmd.o(FSymTab)
-    __fsym___cmd_list_sem                    0x0802eee0   Data          12  cmd.o(FSymTab)
-    __fsym_list_event                        0x0802eeec   Data          12  cmd.o(FSymTab)
-    __fsym___cmd_list_event                  0x0802eef8   Data          12  cmd.o(FSymTab)
-    __fsym_list_mutex                        0x0802ef04   Data          12  cmd.o(FSymTab)
-    __fsym___cmd_list_mutex                  0x0802ef10   Data          12  cmd.o(FSymTab)
-    __fsym_list_mailbox                      0x0802ef1c   Data          12  cmd.o(FSymTab)
-    __fsym___cmd_list_mailbox                0x0802ef28   Data          12  cmd.o(FSymTab)
-    __fsym_list_msgqueue                     0x0802ef34   Data          12  cmd.o(FSymTab)
-    __fsym___cmd_list_msgqueue               0x0802ef40   Data          12  cmd.o(FSymTab)
-    __fsym_list_mempool                      0x0802ef4c   Data          12  cmd.o(FSymTab)
-    __fsym___cmd_list_mempool                0x0802ef58   Data          12  cmd.o(FSymTab)
-    __fsym_list_timer                        0x0802ef64   Data          12  cmd.o(FSymTab)
-    __fsym___cmd_list_timer                  0x0802ef70   Data          12  cmd.o(FSymTab)
-    __fsym_list_device                       0x0802ef7c   Data          12  cmd.o(FSymTab)
-    __fsym___cmd_list_device                 0x0802ef88   Data          12  cmd.o(FSymTab)
-    __fsym_list                              0x0802ef94   Data          12  cmd.o(FSymTab)
-    __fsym___cmd_help                        0x0802efa0   Data          12  msh.o(FSymTab)
-    __fsym___cmd_ps                          0x0802efac   Data          12  msh.o(FSymTab)
-    __fsym___cmd_free                        0x0802efb8   Data          12  msh.o(FSymTab)
-    __fsym___cmd_beep_sample                 0x0802efc4   Data          12  beep.o(FSymTab)
-    __fsym___cmd_motor_sample                0x0802efd0   Data          12  motor.o(FSymTab)
-    __fsym___cmd_camera                      0x0802efdc   Data          12  mj_3000.o(FSymTab)
-    __fsym___cmd_process_sample              0x0802efe8   Data          12  process.o(FSymTab)
-    FSymTab$$Limit                           0x0802eff4   Number         0  process.o(FSymTab)
-    Region$$Table$$Base                      0x0802eff4   Number         0  anon$$obj.o(Region$$Table)
-    Region$$Table$$Limit                     0x0802f014   Number         0  anon$$obj.o(Region$$Table)
-    __ctype                                  0x0802f021   Data           0  lc_ctype_c.o(locale$$data)
+    motor_position_control_thread_entry      0x08027d3d   Thumb Code  3052  motor.o(i.motor_position_control_thread_entry)
+    motor_reset_thread_entry                 0x08028939   Thumb Code  3028  motor.o(i.motor_reset_thread_entry)
+    msh_auto_complete                        0x080296ad   Thumb Code   150  msh.o(i.msh_auto_complete)
+    msh_exec                                 0x08029759   Thumb Code    74  msh.o(i.msh_exec)
+    msh_help                                 0x080297bd   Thumb Code    58  msh.o(i.msh_help)
+    msh_is_used                              0x08029835   Thumb Code     4  msh.o(i.msh_is_used)
+    process_thread_entry                     0x08029b19   Thumb Code  7346  process.o(i.process_thread_entry)
+    reply_master_control                     0x0802b8c9   Thumb Code    56  communication.o(i.reply_master_control)
+    rt_application_init                      0x0802b90d   Thumb Code    32  components.o(i.rt_application_init)
+    rt_calloc                                0x0802b939   Thumb Code    26  mem.o(i.rt_calloc)
+    rt_components_board_init                 0x0802b955   Thumb Code    20  components.o(i.rt_components_board_init)
+    rt_components_init                       0x0802b971   Thumb Code    20  components.o(i.rt_components_init)
+    rt_console_get_device                    0x0802b98d   Thumb Code     6  kservice.o(i.rt_console_get_device)
+    rt_device_close                          0x0802b999   Thumb Code    48  device.o(i.rt_device_close)
+    rt_device_find                           0x0802b9c9   Thumb Code     6  device.o(i.rt_device_find)
+    rt_device_open                           0x0802b9d1   Thumb Code   110  device.o(i.rt_device_open)
+    rt_device_read                           0x0802ba79   Thumb Code    36  device.o(i.rt_device_read)
+    rt_device_set_rx_indicate                0x0802ba9d   Thumb Code     6  device.o(i.rt_device_set_rx_indicate)
+    rt_device_write                          0x0802baa3   Thumb Code    36  device.o(i.rt_device_write)
+    rt_enter_critical                        0x0802bac9   Thumb Code    22  scheduler.o(i.rt_enter_critical)
+    rt_event_create                          0x0802bae5   Thumb Code    32  ipc.o(i.rt_event_create)
+    rt_event_recv                            0x0802bb05   Thumb Code   208  ipc.o(i.rt_event_recv)
+    rt_event_send                            0x0802bbd5   Thumb Code   146  ipc.o(i.rt_event_send)
+    rt_exit_critical                         0x0802bc69   Thumb Code    52  scheduler.o(i.rt_exit_critical)
+    rt_free                                  0x0802bca1   Thumb Code   112  mem.o(i.rt_free)
+    rt_heap_begin_get                        0x0802bd65   Thumb Code     4  board.o(i.rt_heap_begin_get)
+    rt_heap_end_get                          0x0802bd6d   Thumb Code     4  board.o(i.rt_heap_end_get)
+    rt_hw_board_init                         0x0802bd75   Thumb Code    54  board.o(i.rt_hw_board_init)
+    rt_hw_console_getchar                    0x0802bdad   Thumb Code    34  board.o(i.rt_hw_console_getchar)
+    rt_hw_console_output                     0x0802bdd5   Thumb Code    66  board.o(i.rt_hw_console_output)
+    rt_hw_hard_fault_exception               0x0802be1d   Thumb Code   198  cpuport.o(i.rt_hw_hard_fault_exception)
+    rt_hw_stack_init                         0x0802c035   Thumb Code    54  cpuport.o(i.rt_hw_stack_init)
+    rt_interrupt_enter                       0x0802c071   Thumb Code    22  irq.o(i.rt_interrupt_enter)
+    rt_interrupt_get_nest                    0x0802c08d   Thumb Code    18  irq.o(i.rt_interrupt_get_nest)
+    rt_interrupt_leave                       0x0802c0a5   Thumb Code    22  irq.o(i.rt_interrupt_leave)
+    rt_kprintf                               0x0802c125   Thumb Code    64  kservice.o(i.rt_kprintf)
+    rt_malloc                                0x0802c1ed   Thumb Code   232  mem.o(i.rt_malloc)
+    rt_memcpy                                0x0802c2dd   Thumb Code    50  kservice.o(i.rt_memcpy)
+    rt_memmove                               0x0802c311   Thumb Code    50  kservice.o(i.rt_memmove)
+    rt_memset                                0x0802c343   Thumb Code    18  kservice.o(i.rt_memset)
+    rt_mq_create                             0x0802c355   Thumb Code   120  ipc.o(i.rt_mq_create)
+    rt_mq_recv                               0x0802c3cd   Thumb Code   274  ipc.o(i.rt_mq_recv)
+    rt_mq_send                               0x0802c4df   Thumb Code     6  ipc.o(i.rt_mq_send)
+    rt_mq_send_wait                          0x0802c4e5   Thumb Code   280  ipc.o(i.rt_mq_send_wait)
+    rt_mutex_create                          0x0802c5fd   Thumb Code    42  ipc.o(i.rt_mutex_create)
+    rt_mutex_release                         0x0802c627   Thumb Code   164  ipc.o(i.rt_mutex_release)
+    rt_mutex_take                            0x0802c6cb   Thumb Code   188  ipc.o(i.rt_mutex_take)
+    rt_object_allocate                       0x0802c787   Thumb Code    80  object.o(i.rt_object_allocate)
+    rt_object_delete                         0x0802c7d7   Thumb Code    38  object.o(i.rt_object_delete)
+    rt_object_detach                         0x0802c7fd   Thumb Code    32  object.o(i.rt_object_detach)
+    rt_object_find                           0x0802c81d   Thumb Code    72  object.o(i.rt_object_find)
+    rt_object_get_information                0x0802c865   Thumb Code    30  object.o(i.rt_object_get_information)
+    rt_object_init                           0x0802c889   Thumb Code    80  object.o(i.rt_object_init)
+    rt_object_is_systemobject                0x0802c8d9   Thumb Code    14  object.o(i.rt_object_is_systemobject)
+    rt_schedule                              0x0802c8e9   Thumb Code    76  scheduler.o(i.rt_schedule)
+    rt_schedule_insert_thread                0x0802c941   Thumb Code    70  scheduler.o(i.rt_schedule_insert_thread)
+    rt_schedule_remove_thread                0x0802c991   Thumb Code    64  scheduler.o(i.rt_schedule_remove_thread)
+    rt_sem_create                            0x0802c9d9   Thumb Code    32  ipc.o(i.rt_sem_create)
+    rt_sem_init                              0x0802c9f9   Thumb Code    36  ipc.o(i.rt_sem_init)
+    rt_sem_release                           0x0802ca1d   Thumb Code    72  ipc.o(i.rt_sem_release)
+    rt_sem_take                              0x0802ca65   Thumb Code   110  ipc.o(i.rt_sem_take)
+    rt_set_errno                             0x0802cad5   Thumb Code    26  kservice.o(i.rt_set_errno)
+    rt_show_version                          0x0802caf5   Thumb Code    40  kservice.o(i.rt_show_version)
+    rt_strlen                                0x0802cba5   Thumb Code    16  kservice.o(i.rt_strlen)
+    rt_strncmp                               0x0802cbb5   Thumb Code    32  kservice.o(i.rt_strncmp)
+    rt_strncpy                               0x0802cbd5   Thumb Code    38  kservice.o(i.rt_strncpy)
+    rt_system_heap_init                      0x0802cbfd   Thumb Code    96  mem.o(i.rt_system_heap_init)
+    rt_system_scheduler_init                 0x0802cca9   Thumb Code    44  scheduler.o(i.rt_system_scheduler_init)
+    rt_system_scheduler_start                0x0802ccdd   Thumb Code    32  scheduler.o(i.rt_system_scheduler_start)
+    rt_system_timer_init                     0x0802cd05   Thumb Code     8  timer.o(i.rt_system_timer_init)
+    rt_system_timer_thread_init              0x0802cd11   Thumb Code     2  timer.o(i.rt_system_timer_thread_init)
+    rt_thread_control                        0x0802cd13   Thumb Code   118  thread.o(i.rt_thread_control)
+    rt_thread_create                         0x0802cd89   Thumb Code    72  thread.o(i.rt_thread_create)
+    rt_thread_delay                          0x0802cdd1   Thumb Code     4  thread.o(i.rt_thread_delay)
+    rt_thread_delete                         0x0802cdd5   Thumb Code    72  thread.o(i.rt_thread_delete)
+    rt_thread_detach                         0x0802ce21   Thumb Code    90  thread.o(i.rt_thread_detach)
+    rt_thread_exit                           0x0802ce81   Thumb Code    82  thread.o(i.rt_thread_exit)
+    rt_thread_idle_excute                    0x0802cee5   Thumb Code    70  idle.o(i.rt_thread_idle_excute)
+    rt_thread_idle_init                      0x0802cf31   Thumb Code    40  idle.o(i.rt_thread_idle_init)
+    rt_thread_init                           0x0802cf69   Thumb Code    48  thread.o(i.rt_thread_init)
+    rt_thread_mdelay                         0x0802cf99   Thumb Code    14  thread.o(i.rt_thread_mdelay)
+    rt_thread_resume                         0x0802cfa7   Thumb Code    60  thread.o(i.rt_thread_resume)
+    rt_thread_self                           0x0802cfe5   Thumb Code     6  thread.o(i.rt_thread_self)
+    rt_thread_sleep                          0x0802cff1   Thumb Code    60  thread.o(i.rt_thread_sleep)
+    rt_thread_startup                        0x0802d031   Thumb Code    40  thread.o(i.rt_thread_startup)
+    rt_thread_suspend                        0x0802d05d   Thumb Code    66  thread.o(i.rt_thread_suspend)
+    rt_thread_timeout                        0x0802d09f   Thumb Code    32  thread.o(i.rt_thread_timeout)
+    rt_thread_yield                          0x0802d0c1   Thumb Code    86  thread.o(i.rt_thread_yield)
+    rt_tick_from_millisecond                 0x0802d121   Thumb Code    50  clock.o(i.rt_tick_from_millisecond)
+    rt_tick_get                              0x0802d155   Thumb Code     6  clock.o(i.rt_tick_get)
+    rt_tick_increase                         0x0802d161   Thumb Code    38  clock.o(i.rt_tick_increase)
+    rt_timer_check                           0x0802d18d   Thumb Code   136  timer.o(i.rt_timer_check)
+    rt_timer_control                         0x0802d219   Thumb Code    72  timer.o(i.rt_timer_control)
+    rt_timer_detach                          0x0802d261   Thumb Code    40  timer.o(i.rt_timer_detach)
+    rt_timer_init                            0x0802d289   Thumb Code    40  timer.o(i.rt_timer_init)
+    rt_timer_start                           0x0802d2b1   Thumb Code   126  timer.o(i.rt_timer_start)
+    rt_timer_stop                            0x0802d335   Thumb Code    46  timer.o(i.rt_timer_stop)
+    rt_vsnprintf                             0x0802d365   Thumb Code   634  kservice.o(i.rt_vsnprintf)
+    rtthread_startup                         0x0802d5f9   Thumb Code    42  components.o(i.rtthread_startup)
+    send_can_frame                           0x0802d625   Thumb Code   252  communication.o(i.send_can_frame)
+    send_can_message                         0x0802d755   Thumb Code    82  communication.o(i.send_can_message)
+    send_tube_state                          0x0802d7ad   Thumb Code    44  communication.o(i.send_tube_state)
+    send_tube_state_all                      0x0802d7e9   Thumb Code    60  communication.o(i.send_tube_state_all)
+    sensor_state_check                       0x0802d831   Thumb Code   146  sensor.o(i.sensor_state_check)
+    stmflash_get_flash_sector                0x0802d925   Thumb Code   114  stmflash.o(i.stmflash_get_flash_sector)
+    stmflash_read_word                       0x0802d9c5   Thumb Code     4  stmflash.o(i.stmflash_read_word)
+    stmflash_write                           0x0802d9c9   Thumb Code   176  stmflash.o(i.stmflash_write)
+    test_write                               0x0802da7d   Thumb Code    12  stmflash.o(i.test_write)
+    version                                  0x0802dc8d   Thumb Code    10  cmd.o(i.version)
+    _get_lc_ctype                            0x0802dc99   Thumb Code    44  lc_ctype_c.o(locale$$code)
+    __aeabi_ddiv                             0x0802dcc5   Thumb Code     0  ddiv.o(x$fpl$ddiv)
+    _ddiv                                    0x0802dcc5   Thumb Code   552  ddiv.o(x$fpl$ddiv)
+    __aeabi_d2iz                             0x0802df75   Thumb Code     0  dfix.o(x$fpl$dfix)
+    _dfix                                    0x0802df75   Thumb Code    94  dfix.o(x$fpl$dfix)
+    __aeabi_dmul                             0x0802dfd5   Thumb Code     0  dmul.o(x$fpl$dmul)
+    _dmul                                    0x0802dfd5   Thumb Code   332  dmul.o(x$fpl$dmul)
+    __fpl_dnaninf                            0x0802e129   Thumb Code   156  dnaninf.o(x$fpl$dnaninf)
+    __fpl_dretinf                            0x0802e1c5   Thumb Code    12  dretinf.o(x$fpl$dretinf)
+    _dsqrt                                   0x0802e1d1   Thumb Code   404  dsqrt_umaal.o(x$fpl$dsqrt)
+    __aeabi_f2d                              0x0802e369   Thumb Code     0  f2d.o(x$fpl$f2d)
+    _f2d                                     0x0802e369   Thumb Code    86  f2d.o(x$fpl$f2d)
+    __fpl_fnaninf                            0x0802e3bf   Thumb Code   140  fnaninf.o(x$fpl$fnaninf)
+    _fp_init                                 0x0802e44b   Thumb Code    10  fpinit.o(x$fpl$fpinit)
+    __fplib_config_fpu_vfp                   0x0802e453   Thumb Code     0  fpinit.o(x$fpl$fpinit)
+    __fplib_config_pureend_doubles           0x0802e453   Thumb Code     0  fpinit.o(x$fpl$fpinit)
+    AHBPrescTable                            0x0802e454   Data          16  system_stm32f4xx.o(.constdata)
+    __I$use$fp                               0x0802e454   Number         0  usenofp.o(x$fpl$usenofp)
+    APBPrescTable                            0x0802e464   Data           8  system_stm32f4xx.o(.constdata)
+    __lowest_bit_bitmap                      0x0802e46c   Data         256  kservice.o(.constdata)
+    __fsym___cmd_reboot_name                 0x0802e94d   Data          13  main.o(.rodata.name)
+    __fsym___cmd_reboot_desc                 0x0802e95a   Data          14  main.o(.rodata.name)
+    __fsym_list_mem_name                     0x0802e968   Data           9  mem.o(.rodata.name)
+    __fsym_list_mem_desc                     0x0802e971   Data          30  mem.o(.rodata.name)
+    __fsym_hello_name                        0x0802e98f   Data           6  cmd.o(.rodata.name)
+    __fsym_hello_desc                        0x0802e995   Data          16  cmd.o(.rodata.name)
+    __fsym_version_name                      0x0802e9a5   Data           8  cmd.o(.rodata.name)
+    __fsym_version_desc                      0x0802e9ad   Data          35  cmd.o(.rodata.name)
+    __fsym___cmd_version_name                0x0802e9d0   Data          14  cmd.o(.rodata.name)
+    __fsym___cmd_version_desc                0x0802e9de   Data          35  cmd.o(.rodata.name)
+    __fsym_list_thread_name                  0x0802ea01   Data          12  cmd.o(.rodata.name)
+    __fsym_list_thread_desc                  0x0802ea0d   Data          12  cmd.o(.rodata.name)
+    __fsym___cmd_list_thread_name            0x0802ea19   Data          18  cmd.o(.rodata.name)
+    __fsym___cmd_list_thread_desc            0x0802ea2b   Data          12  cmd.o(.rodata.name)
+    __fsym_list_sem_name                     0x0802ea37   Data           9  cmd.o(.rodata.name)
+    __fsym_list_sem_desc                     0x0802ea40   Data          25  cmd.o(.rodata.name)
+    __fsym___cmd_list_sem_name               0x0802ea59   Data          15  cmd.o(.rodata.name)
+    __fsym___cmd_list_sem_desc               0x0802ea68   Data          25  cmd.o(.rodata.name)
+    __fsym_list_event_name                   0x0802ea81   Data          11  cmd.o(.rodata.name)
+    __fsym_list_event_desc                   0x0802ea8c   Data          21  cmd.o(.rodata.name)
+    __fsym___cmd_list_event_name             0x0802eaa1   Data          17  cmd.o(.rodata.name)
+    __fsym___cmd_list_event_desc             0x0802eab2   Data          21  cmd.o(.rodata.name)
+    __fsym_list_mutex_name                   0x0802eac7   Data          11  cmd.o(.rodata.name)
+    __fsym_list_mutex_desc                   0x0802ead2   Data          21  cmd.o(.rodata.name)
+    __fsym___cmd_list_mutex_name             0x0802eae7   Data          17  cmd.o(.rodata.name)
+    __fsym___cmd_list_mutex_desc             0x0802eaf8   Data          21  cmd.o(.rodata.name)
+    __fsym_list_mailbox_name                 0x0802eb0d   Data          13  cmd.o(.rodata.name)
+    __fsym_list_mailbox_desc                 0x0802eb1a   Data          24  cmd.o(.rodata.name)
+    __fsym___cmd_list_mailbox_name           0x0802eb32   Data          19  cmd.o(.rodata.name)
+    __fsym___cmd_list_mailbox_desc           0x0802eb45   Data          24  cmd.o(.rodata.name)
+    __fsym_list_msgqueue_name                0x0802eb5d   Data          14  cmd.o(.rodata.name)
+    __fsym_list_msgqueue_desc                0x0802eb6b   Data          29  cmd.o(.rodata.name)
+    __fsym___cmd_list_msgqueue_name          0x0802eb88   Data          20  cmd.o(.rodata.name)
+    __fsym___cmd_list_msgqueue_desc          0x0802eb9c   Data          29  cmd.o(.rodata.name)
+    __fsym_list_mempool_name                 0x0802ebb9   Data          13  cmd.o(.rodata.name)
+    __fsym_list_mempool_desc                 0x0802ebc6   Data          27  cmd.o(.rodata.name)
+    __fsym___cmd_list_mempool_name           0x0802ebe1   Data          19  cmd.o(.rodata.name)
+    __fsym___cmd_list_mempool_desc           0x0802ebf4   Data          27  cmd.o(.rodata.name)
+    __fsym_list_timer_name                   0x0802ec0f   Data          11  cmd.o(.rodata.name)
+    __fsym_list_timer_desc                   0x0802ec1a   Data          21  cmd.o(.rodata.name)
+    __fsym___cmd_list_timer_name             0x0802ec2f   Data          17  cmd.o(.rodata.name)
+    __fsym___cmd_list_timer_desc             0x0802ec40   Data          21  cmd.o(.rodata.name)
+    __fsym_list_device_name                  0x0802ec55   Data          12  cmd.o(.rodata.name)
+    __fsym_list_device_desc                  0x0802ec61   Data          22  cmd.o(.rodata.name)
+    __fsym___cmd_list_device_name            0x0802ec77   Data          18  cmd.o(.rodata.name)
+    __fsym___cmd_list_device_desc            0x0802ec89   Data          22  cmd.o(.rodata.name)
+    __fsym_list_name                         0x0802ec9f   Data           5  cmd.o(.rodata.name)
+    __fsym_list_desc                         0x0802eca4   Data          26  cmd.o(.rodata.name)
+    __fsym___cmd_help_name                   0x0802ecbe   Data          11  msh.o(.rodata.name)
+    __fsym___cmd_help_desc                   0x0802ecc9   Data          22  msh.o(.rodata.name)
+    __fsym___cmd_ps_name                     0x0802ecdf   Data           9  msh.o(.rodata.name)
+    __fsym___cmd_ps_desc                     0x0802ece8   Data          28  msh.o(.rodata.name)
+    __fsym___cmd_free_name                   0x0802ed04   Data          11  msh.o(.rodata.name)
+    __fsym___cmd_free_desc                   0x0802ed0f   Data          37  msh.o(.rodata.name)
+    __fsym___cmd_beep_sample_name            0x0802ed34   Data          18  beep.o(.rodata.name)
+    __fsym___cmd_beep_sample_desc            0x0802ed46   Data          23  beep.o(.rodata.name)
+    __fsym___cmd_motor_sample_name           0x0802ed5d   Data          19  motor.o(.rodata.name)
+    __fsym___cmd_motor_sample_desc           0x0802ed70   Data          21  motor.o(.rodata.name)
+    __fsym___cmd_camera_name                 0x0802ed85   Data          13  mj_3000.o(.rodata.name)
+    __fsym___cmd_camera_desc                 0x0802ed92   Data          21  mj_3000.o(.rodata.name)
+    __fsym___cmd_process_sample_name         0x0802eda7   Data          21  process.o(.rodata.name)
+    __fsym___cmd_process_sample_desc         0x0802edbc   Data           2  process.o(.rodata.name)
+    __rt_init_rti_start                      0x0802edc0   Data           4  components.o(.rti_fn.0)
+    __rt_init_rti_board_start                0x0802edc4   Data           4  components.o(.rti_fn.0.end)
+    __rt_init_cubemx_board_init              0x0802edc8   Data           4  main.o(.rti_fn.1)
+    __rt_init_uart_init                      0x0802edcc   Data           4  board.o(.rti_fn.1)
+    __rt_init_rti_board_end                  0x0802edd0   Data           4  components.o(.rti_fn.1.end)
+    __rt_init_update_success_todo            0x0802edd4   Data           4  main.o(.rti_fn.3)
+    __rt_init_BSP_CAN_Init                   0x0802edd8   Data           4  can_init.o(.rti_fn.3)
+    __rt_init_motor_init                     0x0802eddc   Data           4  motor.o(.rti_fn.3)
+    __rt_init_bsp_camera_init                0x0802ede0   Data           4  mj_3000.o(.rti_fn.3)
+    __rt_init_bsp_communication_init         0x0802ede4   Data           4  communication.o(.rti_fn.3)
+    __rt_init_finsh_system_init              0x0802ede8   Data           4  shell.o(.rti_fn.6)
+    __rt_init_beep_thread_init               0x0802edec   Data           4  beep.o(.rti_fn.6)
+    __rt_init_motor_thread_init              0x0802edf0   Data           4  motor.o(.rti_fn.6)
+    __rt_init_camera_thread_init             0x0802edf4   Data           4  mj_3000.o(.rti_fn.6)
+    __rt_init_communication_thread_init      0x0802edf8   Data           4  communication.o(.rti_fn.6)
+    __rt_init_process_thread_init            0x0802edfc   Data           4  process.o(.rti_fn.6)
+    __rt_init_rti_end                        0x0802ee00   Data           4  components.o(.rti_fn.6.end)
+    FSymTab$$Base                            0x0802ee04   Number         0  main.o(FSymTab)
+    __fsym___cmd_reboot                      0x0802ee04   Data          12  main.o(FSymTab)
+    __fsym_list_mem                          0x0802ee10   Data          12  mem.o(FSymTab)
+    __fsym_hello                             0x0802ee1c   Data          12  cmd.o(FSymTab)
+    __fsym_version                           0x0802ee28   Data          12  cmd.o(FSymTab)
+    __fsym___cmd_version                     0x0802ee34   Data          12  cmd.o(FSymTab)
+    __fsym_list_thread                       0x0802ee40   Data          12  cmd.o(FSymTab)
+    __fsym___cmd_list_thread                 0x0802ee4c   Data          12  cmd.o(FSymTab)
+    __fsym_list_sem                          0x0802ee58   Data          12  cmd.o(FSymTab)
+    __fsym___cmd_list_sem                    0x0802ee64   Data          12  cmd.o(FSymTab)
+    __fsym_list_event                        0x0802ee70   Data          12  cmd.o(FSymTab)
+    __fsym___cmd_list_event                  0x0802ee7c   Data          12  cmd.o(FSymTab)
+    __fsym_list_mutex                        0x0802ee88   Data          12  cmd.o(FSymTab)
+    __fsym___cmd_list_mutex                  0x0802ee94   Data          12  cmd.o(FSymTab)
+    __fsym_list_mailbox                      0x0802eea0   Data          12  cmd.o(FSymTab)
+    __fsym___cmd_list_mailbox                0x0802eeac   Data          12  cmd.o(FSymTab)
+    __fsym_list_msgqueue                     0x0802eeb8   Data          12  cmd.o(FSymTab)
+    __fsym___cmd_list_msgqueue               0x0802eec4   Data          12  cmd.o(FSymTab)
+    __fsym_list_mempool                      0x0802eed0   Data          12  cmd.o(FSymTab)
+    __fsym___cmd_list_mempool                0x0802eedc   Data          12  cmd.o(FSymTab)
+    __fsym_list_timer                        0x0802eee8   Data          12  cmd.o(FSymTab)
+    __fsym___cmd_list_timer                  0x0802eef4   Data          12  cmd.o(FSymTab)
+    __fsym_list_device                       0x0802ef00   Data          12  cmd.o(FSymTab)
+    __fsym___cmd_list_device                 0x0802ef0c   Data          12  cmd.o(FSymTab)
+    __fsym_list                              0x0802ef18   Data          12  cmd.o(FSymTab)
+    __fsym___cmd_help                        0x0802ef24   Data          12  msh.o(FSymTab)
+    __fsym___cmd_ps                          0x0802ef30   Data          12  msh.o(FSymTab)
+    __fsym___cmd_free                        0x0802ef3c   Data          12  msh.o(FSymTab)
+    __fsym___cmd_beep_sample                 0x0802ef48   Data          12  beep.o(FSymTab)
+    __fsym___cmd_motor_sample                0x0802ef54   Data          12  motor.o(FSymTab)
+    __fsym___cmd_camera                      0x0802ef60   Data          12  mj_3000.o(FSymTab)
+    __fsym___cmd_process_sample              0x0802ef6c   Data          12  process.o(FSymTab)
+    FSymTab$$Limit                           0x0802ef78   Number         0  process.o(FSymTab)
+    Region$$Table$$Base                      0x0802ef78   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x0802ef98   Number         0  anon$$obj.o(Region$$Table)
+    __ctype                                  0x0802efa5   Data           0  lc_ctype_c.o(locale$$data)
     uwTickFreq                               0x20000000   Data           1  stm32f4xx_hal.o(.data)
     uwTickPrio                               0x20000004   Data           4  stm32f4xx_hal.o(.data)
     uwTick                                   0x20000008   Data           4  stm32f4xx_hal.o(.data)
@@ -4119,9 +4119,9 @@ Memory Map of the image
 
   Image Entry point : 0x08020189
 
-  Load Region LR_IROM1 (Base: 0x08020000, Size: 0x0000f770, Max: 0x00100000, ABSOLUTE, COMPRESSED[0x0000f2c8])
+  Load Region LR_IROM1 (Base: 0x08020000, Size: 0x0000f6f4, Max: 0x00100000, ABSOLUTE, COMPRESSED[0x0000f24c])
 
-    Execution Region ER_IROM1 (Exec base: 0x08020000, Load base: 0x08020000, Size: 0x0000f124, Max: 0x00100000, ABSOLUTE)
+    Execution Region ER_IROM1 (Exec base: 0x08020000, Load base: 0x08020000, Size: 0x0000f0a8, Max: 0x00100000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
@@ -4441,277 +4441,277 @@ Memory Map of the image
     0x08027c0c   0x08027c0c   0x00000030   Code   RO         5761    i.motor_en_ctrl     motor.o
     0x08027c3c   0x08027c3c   0x0000007c   Code   RO         5762    i.motor_init        motor.o
     0x08027cb8   0x08027cb8   0x00000084   Code   RO         5763    i.motor_movement_ctrl  motor.o
-    0x08027d3c   0x08027d3c   0x00000c7c   Code   RO         5764    i.motor_position_control_thread_entry  motor.o
-    0x080289b8   0x080289b8   0x00000be4   Code   RO         5765    i.motor_reset_thread_entry  motor.o
-    0x0802959c   0x0802959c   0x00000078   Code   RO         5766    i.motor_sample      motor.o
-    0x08029614   0x08029614   0x000000dc   Code   RO         5767    i.motor_thread_init  motor.o
-    0x080296f0   0x080296f0   0x0000003a   Code   RO         5768    i.motor_timer_ctrl  motor.o
-    0x0802972a   0x0802972a   0x00000002   PAD
-    0x0802972c   0x0802972c   0x000000ac   Code   RO         5406    i.msh_auto_complete  msh.o
-    0x080297d8   0x080297d8   0x00000064   Code   RO         5407    i.msh_exec          msh.o
-    0x0802983c   0x0802983c   0x00000078   Code   RO         5408    i.msh_help          msh.o
-    0x080298b4   0x080298b4   0x00000004   Code   RO         5409    i.msh_is_used       msh.o
-    0x080298b8   0x080298b8   0x000000d0   Code   RO         5410    i.msh_split         msh.o
-    0x08029988   0x08029988   0x00000018   Code   RO         5251    i.object_split      cmd.o
-    0x080299a0   0x080299a0   0x00000054   Code   RO         4604    i.plug_holes        mem.o
-    0x080299f4   0x080299f4   0x00000130   Code   RO         4418    i.print_number      kservice.o
-    0x08029b24   0x08029b24   0x00000074   Code   RO         6072    i.process_sample    process.o
-    0x08029b98   0x08029b98   0x00001cf4   Code   RO         6073    i.process_thread_entry  process.o
-    0x0802b88c   0x0802b88c   0x000000a8   Code   RO         6074    i.process_thread_init  process.o
-    0x0802b934   0x0802b934   0x00000010   Code   RO           18    i.reboot            main.o
-    0x0802b944   0x0802b944   0x00000044   Code   RO         5981    i.reply_master_control  communication.o
-    0x0802b988   0x0802b988   0x0000002c   Code   RO         4011    i.rt_application_init  components.o
-    0x0802b9b4   0x0802b9b4   0x0000001a   Code   RO         4605    i.rt_calloc         mem.o
+    0x08027d3c   0x08027d3c   0x00000bfc   Code   RO         5764    i.motor_position_control_thread_entry  motor.o
+    0x08028938   0x08028938   0x00000be4   Code   RO         5765    i.motor_reset_thread_entry  motor.o
+    0x0802951c   0x0802951c   0x00000078   Code   RO         5766    i.motor_sample      motor.o
+    0x08029594   0x08029594   0x000000dc   Code   RO         5767    i.motor_thread_init  motor.o
+    0x08029670   0x08029670   0x0000003a   Code   RO         5768    i.motor_timer_ctrl  motor.o
+    0x080296aa   0x080296aa   0x00000002   PAD
+    0x080296ac   0x080296ac   0x000000ac   Code   RO         5406    i.msh_auto_complete  msh.o
+    0x08029758   0x08029758   0x00000064   Code   RO         5407    i.msh_exec          msh.o
+    0x080297bc   0x080297bc   0x00000078   Code   RO         5408    i.msh_help          msh.o
+    0x08029834   0x08029834   0x00000004   Code   RO         5409    i.msh_is_used       msh.o
+    0x08029838   0x08029838   0x000000d0   Code   RO         5410    i.msh_split         msh.o
+    0x08029908   0x08029908   0x00000018   Code   RO         5251    i.object_split      cmd.o
+    0x08029920   0x08029920   0x00000054   Code   RO         4604    i.plug_holes        mem.o
+    0x08029974   0x08029974   0x00000130   Code   RO         4418    i.print_number      kservice.o
+    0x08029aa4   0x08029aa4   0x00000074   Code   RO         6072    i.process_sample    process.o
+    0x08029b18   0x08029b18   0x00001cf8   Code   RO         6073    i.process_thread_entry  process.o
+    0x0802b810   0x0802b810   0x000000a8   Code   RO         6074    i.process_thread_init  process.o
+    0x0802b8b8   0x0802b8b8   0x00000010   Code   RO           18    i.reboot            main.o
+    0x0802b8c8   0x0802b8c8   0x00000044   Code   RO         5981    i.reply_master_control  communication.o
+    0x0802b90c   0x0802b90c   0x0000002c   Code   RO         4011    i.rt_application_init  components.o
+    0x0802b938   0x0802b938   0x0000001a   Code   RO         4605    i.rt_calloc         mem.o
+    0x0802b952   0x0802b952   0x00000002   PAD
+    0x0802b954   0x0802b954   0x0000001c   Code   RO         4012    i.rt_components_board_init  components.o
+    0x0802b970   0x0802b970   0x0000001c   Code   RO         4013    i.rt_components_init  components.o
+    0x0802b98c   0x0802b98c   0x0000000c   Code   RO         4419    i.rt_console_get_device  kservice.o
+    0x0802b998   0x0802b998   0x00000030   Code   RO         5567    i.rt_device_close   device.o
+    0x0802b9c8   0x0802b9c8   0x00000006   Code   RO         5571    i.rt_device_find    device.o
     0x0802b9ce   0x0802b9ce   0x00000002   PAD
-    0x0802b9d0   0x0802b9d0   0x0000001c   Code   RO         4012    i.rt_components_board_init  components.o
-    0x0802b9ec   0x0802b9ec   0x0000001c   Code   RO         4013    i.rt_components_init  components.o
-    0x0802ba08   0x0802ba08   0x0000000c   Code   RO         4419    i.rt_console_get_device  kservice.o
-    0x0802ba14   0x0802ba14   0x00000030   Code   RO         5567    i.rt_device_close   device.o
-    0x0802ba44   0x0802ba44   0x00000006   Code   RO         5571    i.rt_device_find    device.o
-    0x0802ba4a   0x0802ba4a   0x00000002   PAD
-    0x0802ba4c   0x0802ba4c   0x000000a8   Code   RO         5574    i.rt_device_open    device.o
-    0x0802baf4   0x0802baf4   0x00000024   Code   RO         5575    i.rt_device_read    device.o
-    0x0802bb18   0x0802bb18   0x00000006   Code   RO         5577    i.rt_device_set_rx_indicate  device.o
-    0x0802bb1e   0x0802bb1e   0x00000024   Code   RO         5580    i.rt_device_write   device.o
-    0x0802bb42   0x0802bb42   0x00000002   PAD
-    0x0802bb44   0x0802bb44   0x0000001c   Code   RO         4819    i.rt_enter_critical  scheduler.o
-    0x0802bb60   0x0802bb60   0x00000020   Code   RO         4127    i.rt_event_create   ipc.o
-    0x0802bb80   0x0802bb80   0x000000d0   Code   RO         4131    i.rt_event_recv     ipc.o
-    0x0802bc50   0x0802bc50   0x00000092   Code   RO         4132    i.rt_event_send     ipc.o
-    0x0802bce2   0x0802bce2   0x00000002   PAD
-    0x0802bce4   0x0802bce4   0x00000038   Code   RO         4820    i.rt_exit_critical  scheduler.o
-    0x0802bd1c   0x0802bd1c   0x000000c4   Code   RO         4606    i.rt_free           mem.o
-    0x0802bde0   0x0802bde0   0x00000008   Code   RO         5179    i.rt_heap_begin_get  board.o
-    0x0802bde8   0x0802bde8   0x00000008   Code   RO         5180    i.rt_heap_end_get   board.o
-    0x0802bdf0   0x0802bdf0   0x00000036   Code   RO         5181    i.rt_hw_board_init  board.o
-    0x0802be26   0x0802be26   0x00000002   PAD
-    0x0802be28   0x0802be28   0x00000028   Code   RO         5182    i.rt_hw_console_getchar  board.o
-    0x0802be50   0x0802be50   0x00000048   Code   RO         5183    i.rt_hw_console_output  board.o
-    0x0802be98   0x0802be98   0x00000218   Code   RO         5119    i.rt_hw_hard_fault_exception  cpuport.o
-    0x0802c0b0   0x0802c0b0   0x0000003c   Code   RO         5120    i.rt_hw_stack_init  cpuport.o
-    0x0802c0ec   0x0802c0ec   0x0000001c   Code   RO         4389    i.rt_interrupt_enter  irq.o
-    0x0802c108   0x0802c108   0x00000018   Code   RO         4390    i.rt_interrupt_get_nest  irq.o
-    0x0802c120   0x0802c120   0x0000001c   Code   RO         4391    i.rt_interrupt_leave  irq.o
-    0x0802c13c   0x0802c13c   0x0000000e   Code   RO         4133    i.rt_ipc_list_resume  ipc.o
-    0x0802c14a   0x0802c14a   0x00000002   PAD
-    0x0802c14c   0x0802c14c   0x00000052   Code   RO         4135    i.rt_ipc_list_suspend  ipc.o
-    0x0802c19e   0x0802c19e   0x00000002   PAD
-    0x0802c1a0   0x0802c1a0   0x00000048   Code   RO         4424    i.rt_kprintf        kservice.o
-    0x0802c1e8   0x0802c1e8   0x0000000e   Code   RO         4731    i.rt_list_insert_after  object.o
-    0x0802c1f6   0x0802c1f6   0x0000000e   Code   RO         4888    i.rt_list_insert_after  thread.o
-    0x0802c204   0x0802c204   0x0000000e   Code   RO         5018    i.rt_list_insert_after  timer.o
-    0x0802c212   0x0802c212   0x0000000e   Code   RO         4136    i.rt_list_insert_before  ipc.o
-    0x0802c220   0x0802c220   0x00000012   Code   RO         5252    i.rt_list_len       cmd.o
-    0x0802c232   0x0802c232   0x00000012   Code   RO         4732    i.rt_list_remove    object.o
-    0x0802c244   0x0802c244   0x00000012   Code   RO         4889    i.rt_list_remove    thread.o
-    0x0802c256   0x0802c256   0x00000012   Code   RO         5019    i.rt_list_remove    timer.o
-    0x0802c268   0x0802c268   0x000000f0   Code   RO         4607    i.rt_malloc         mem.o
-    0x0802c358   0x0802c358   0x00000032   Code   RO         4428    i.rt_memcpy         kservice.o
-    0x0802c38a   0x0802c38a   0x00000002   PAD
-    0x0802c38c   0x0802c38c   0x00000032   Code   RO         4429    i.rt_memmove        kservice.o
-    0x0802c3be   0x0802c3be   0x00000012   Code   RO         4430    i.rt_memset         kservice.o
-    0x0802c3d0   0x0802c3d0   0x00000078   Code   RO         4146    i.rt_mq_create      ipc.o
-    0x0802c448   0x0802c448   0x00000112   Code   RO         4150    i.rt_mq_recv        ipc.o
-    0x0802c55a   0x0802c55a   0x00000006   Code   RO         4151    i.rt_mq_send        ipc.o
-    0x0802c560   0x0802c560   0x00000118   Code   RO         4152    i.rt_mq_send_wait   ipc.o
-    0x0802c678   0x0802c678   0x0000002a   Code   RO         4155    i.rt_mutex_create   ipc.o
-    0x0802c6a2   0x0802c6a2   0x000000a4   Code   RO         4159    i.rt_mutex_release  ipc.o
-    0x0802c746   0x0802c746   0x000000bc   Code   RO         4160    i.rt_mutex_take     ipc.o
-    0x0802c802   0x0802c802   0x00000050   Code   RO         4733    i.rt_object_allocate  object.o
-    0x0802c852   0x0802c852   0x00000026   Code   RO         4734    i.rt_object_delete  object.o
-    0x0802c878   0x0802c878   0x00000020   Code   RO         4735    i.rt_object_detach  object.o
-    0x0802c898   0x0802c898   0x00000048   Code   RO         4736    i.rt_object_find    object.o
-    0x0802c8e0   0x0802c8e0   0x00000024   Code   RO         4737    i.rt_object_get_information  object.o
-    0x0802c904   0x0802c904   0x00000050   Code   RO         4741    i.rt_object_init    object.o
-    0x0802c954   0x0802c954   0x0000000e   Code   RO         4742    i.rt_object_is_systemobject  object.o
-    0x0802c962   0x0802c962   0x00000002   PAD
-    0x0802c964   0x0802c964   0x00000058   Code   RO         4821    i.rt_schedule       scheduler.o
-    0x0802c9bc   0x0802c9bc   0x00000050   Code   RO         4822    i.rt_schedule_insert_thread  scheduler.o
-    0x0802ca0c   0x0802ca0c   0x00000048   Code   RO         4823    i.rt_schedule_remove_thread  scheduler.o
-    0x0802ca54   0x0802ca54   0x00000020   Code   RO         4162    i.rt_sem_create     ipc.o
-    0x0802ca74   0x0802ca74   0x00000024   Code   RO         4165    i.rt_sem_init       ipc.o
-    0x0802ca98   0x0802ca98   0x00000048   Code   RO         4166    i.rt_sem_release    ipc.o
-    0x0802cae0   0x0802cae0   0x0000006e   Code   RO         4167    i.rt_sem_take       ipc.o
-    0x0802cb4e   0x0802cb4e   0x00000002   PAD
-    0x0802cb50   0x0802cb50   0x00000020   Code   RO         4431    i.rt_set_errno      kservice.o
-    0x0802cb70   0x0802cb70   0x000000b0   Code   RO         4432    i.rt_show_version   kservice.o
-    0x0802cc20   0x0802cc20   0x00000010   Code   RO         4438    i.rt_strlen         kservice.o
-    0x0802cc30   0x0802cc30   0x00000020   Code   RO         4439    i.rt_strncmp        kservice.o
-    0x0802cc50   0x0802cc50   0x00000026   Code   RO         4440    i.rt_strncpy        kservice.o
-    0x0802cc76   0x0802cc76   0x00000002   PAD
-    0x0802cc78   0x0802cc78   0x000000ac   Code   RO         4610    i.rt_system_heap_init  mem.o
-    0x0802cd24   0x0802cd24   0x00000034   Code   RO         4824    i.rt_system_scheduler_init  scheduler.o
-    0x0802cd58   0x0802cd58   0x00000028   Code   RO         4825    i.rt_system_scheduler_start  scheduler.o
-    0x0802cd80   0x0802cd80   0x0000000c   Code   RO         5020    i.rt_system_timer_init  timer.o
-    0x0802cd8c   0x0802cd8c   0x00000002   Code   RO         5021    i.rt_system_timer_thread_init  timer.o
-    0x0802cd8e   0x0802cd8e   0x00000076   Code   RO         4890    i.rt_thread_control  thread.o
-    0x0802ce04   0x0802ce04   0x00000048   Code   RO         4891    i.rt_thread_create  thread.o
-    0x0802ce4c   0x0802ce4c   0x00000004   Code   RO         4892    i.rt_thread_delay   thread.o
-    0x0802ce50   0x0802ce50   0x0000004c   Code   RO         4894    i.rt_thread_delete  thread.o
-    0x0802ce9c   0x0802ce9c   0x00000060   Code   RO         4895    i.rt_thread_detach  thread.o
-    0x0802cefc   0x0802cefc   0x0000005c   Code   RO         4896    i.rt_thread_exit    thread.o
-    0x0802cf58   0x0802cf58   0x00000006   Code   RO         4091    i.rt_thread_idle_entry  idle.o
-    0x0802cf5e   0x0802cf5e   0x00000002   PAD
-    0x0802cf60   0x0802cf60   0x0000004c   Code   RO         4092    i.rt_thread_idle_excute  idle.o
-    0x0802cfac   0x0802cfac   0x00000038   Code   RO         4094    i.rt_thread_idle_init  idle.o
-    0x0802cfe4   0x0802cfe4   0x00000030   Code   RO         4898    i.rt_thread_init    thread.o
-    0x0802d014   0x0802d014   0x0000000e   Code   RO         4899    i.rt_thread_mdelay  thread.o
-    0x0802d022   0x0802d022   0x0000003c   Code   RO         4900    i.rt_thread_resume  thread.o
-    0x0802d05e   0x0802d05e   0x00000002   PAD
-    0x0802d060   0x0802d060   0x0000000c   Code   RO         4901    i.rt_thread_self    thread.o
-    0x0802d06c   0x0802d06c   0x00000040   Code   RO         4902    i.rt_thread_sleep   thread.o
-    0x0802d0ac   0x0802d0ac   0x0000002c   Code   RO         4903    i.rt_thread_startup  thread.o
-    0x0802d0d8   0x0802d0d8   0x00000042   Code   RO         4904    i.rt_thread_suspend  thread.o
-    0x0802d11a   0x0802d11a   0x00000020   Code   RO         4905    i.rt_thread_timeout  thread.o
-    0x0802d13a   0x0802d13a   0x00000002   PAD
-    0x0802d13c   0x0802d13c   0x00000060   Code   RO         4906    i.rt_thread_yield   thread.o
-    0x0802d19c   0x0802d19c   0x00000032   Code   RO         3966    i.rt_tick_from_millisecond  clock.o
-    0x0802d1ce   0x0802d1ce   0x00000002   PAD
-    0x0802d1d0   0x0802d1d0   0x0000000c   Code   RO         3967    i.rt_tick_get       clock.o
-    0x0802d1dc   0x0802d1dc   0x0000002c   Code   RO         3968    i.rt_tick_increase  clock.o
-    0x0802d208   0x0802d208   0x0000008c   Code   RO         5022    i.rt_timer_check    timer.o
-    0x0802d294   0x0802d294   0x00000048   Code   RO         5023    i.rt_timer_control  timer.o
-    0x0802d2dc   0x0802d2dc   0x00000028   Code   RO         5026    i.rt_timer_detach   timer.o
-    0x0802d304   0x0802d304   0x00000028   Code   RO         5027    i.rt_timer_init     timer.o
-    0x0802d32c   0x0802d32c   0x00000084   Code   RO         5029    i.rt_timer_start    timer.o
-    0x0802d3b0   0x0802d3b0   0x0000002e   Code   RO         5030    i.rt_timer_stop     timer.o
-    0x0802d3de   0x0802d3de   0x00000002   PAD
-    0x0802d3e0   0x0802d3e0   0x00000284   Code   RO         4443    i.rt_vsnprintf      kservice.o
-    0x0802d664   0x0802d664   0x00000004   Code   RO         4014    i.rti_board_end     components.o
-    0x0802d668   0x0802d668   0x00000004   Code   RO         4015    i.rti_board_start   components.o
-    0x0802d66c   0x0802d66c   0x00000004   Code   RO         4016    i.rti_end           components.o
-    0x0802d670   0x0802d670   0x00000004   Code   RO         4017    i.rti_start         components.o
-    0x0802d674   0x0802d674   0x0000002a   Code   RO         4018    i.rtthread_startup  components.o
-    0x0802d69e   0x0802d69e   0x00000002   PAD
-    0x0802d6a0   0x0802d6a0   0x00000130   Code   RO         5982    i.send_can_frame    communication.o
-    0x0802d7d0   0x0802d7d0   0x00000058   Code   RO         5983    i.send_can_message  communication.o
-    0x0802d828   0x0802d828   0x0000003c   Code   RO         5984    i.send_tube_state   communication.o
-    0x0802d864   0x0802d864   0x00000048   Code   RO         5985    i.send_tube_state_all  communication.o
-    0x0802d8ac   0x0802d8ac   0x0000009c   Code   RO         5866    i.sensor_state_check  sensor.o
-    0x0802d948   0x0802d948   0x00000030   Code   RO         5253    i.show_wait_queue   cmd.o
-    0x0802d978   0x0802d978   0x00000028   Code   RO         4445    i.skip_atoi         kservice.o
-    0x0802d9a0   0x0802d9a0   0x000000a0   Code   RO         6118    i.stmflash_get_flash_sector  stmflash.o
-    0x0802da40   0x0802da40   0x00000004   Code   RO         6120    i.stmflash_read_word  stmflash.o
-    0x0802da44   0x0802da44   0x000000b4   Code   RO         6121    i.stmflash_write    stmflash.o
-    0x0802daf8   0x0802daf8   0x0000000c   Code   RO         6122    i.test_write        stmflash.o
-    0x0802db04   0x0802db04   0x00000034   Code   RO         5184    i.uart_init         board.o
-    0x0802db38   0x0802db38   0x00000100   Code   RO           19    i.update_success_todo  main.o
-    0x0802dc38   0x0802dc38   0x000000d0   Code   RO         5121    i.usage_fault_track  cpuport.o
-    0x0802dd08   0x0802dd08   0x0000000a   Code   RO         5254    i.version           cmd.o
-    0x0802dd12   0x0802dd12   0x00000002   PAD
-    0x0802dd14   0x0802dd14   0x0000002c   Code   RO         6278    locale$$code        c_w.l(lc_ctype_c.o)
-    0x0802dd40   0x0802dd40   0x000002b0   Code   RO         6194    x$fpl$ddiv          fz_wm.l(ddiv.o)
-    0x0802dff0   0x0802dff0   0x0000005e   Code   RO         6197    x$fpl$dfix          fz_wm.l(dfix.o)
-    0x0802e04e   0x0802e04e   0x00000002   PAD
-    0x0802e050   0x0802e050   0x00000154   Code   RO         6201    x$fpl$dmul          fz_wm.l(dmul.o)
-    0x0802e1a4   0x0802e1a4   0x0000009c   Code   RO         6233    x$fpl$dnaninf       fz_wm.l(dnaninf.o)
-    0x0802e240   0x0802e240   0x0000000c   Code   RO         6235    x$fpl$dretinf       fz_wm.l(dretinf.o)
-    0x0802e24c   0x0802e24c   0x00000198   Code   RO         6237    x$fpl$dsqrt         fz_wm.l(dsqrt_umaal.o)
-    0x0802e3e4   0x0802e3e4   0x00000056   Code   RO         6203    x$fpl$f2d           fz_wm.l(f2d.o)
-    0x0802e43a   0x0802e43a   0x0000008c   Code   RO         6239    x$fpl$fnaninf       fz_wm.l(fnaninf.o)
-    0x0802e4c6   0x0802e4c6   0x0000000a   Code   RO         6362    x$fpl$fpinit        fz_wm.l(fpinit.o)
-    0x0802e4d0   0x0802e4d0   0x00000000   Code   RO         6241    x$fpl$usenofp       fz_wm.l(usenofp.o)
-    0x0802e4d0   0x0802e4d0   0x00000010   Data   RO         3928    .constdata          system_stm32f4xx.o
-    0x0802e4e0   0x0802e4e0   0x00000008   Data   RO         3929    .constdata          system_stm32f4xx.o
-    0x0802e4e8   0x0802e4e8   0x00000122   Data   RO         4447    .constdata          kservice.o
-    0x0802e60a   0x0802e60a   0x00000002   PAD
-    0x0802e60c   0x0802e60c   0x00000058   Data   RO         5255    .constdata          cmd.o
-    0x0802e664   0x0802e664   0x0000017d   Data   RO         5256    .conststring        cmd.o
-    0x0802e7e1   0x0802e7e1   0x00000003   PAD
-    0x0802e7e4   0x0802e7e4   0x000001e5   Data   RO         6075    .conststring        process.o
-    0x0802e9c9   0x0802e9c9   0x0000000d   Data   RO           20    .rodata.name        main.o
-    0x0802e9d6   0x0802e9d6   0x0000000e   Data   RO           21    .rodata.name        main.o
-    0x0802e9e4   0x0802e9e4   0x00000009   Data   RO         4613    .rodata.name        mem.o
-    0x0802e9ed   0x0802e9ed   0x0000001e   Data   RO         4614    .rodata.name        mem.o
-    0x0802ea0b   0x0802ea0b   0x00000006   Data   RO         5257    .rodata.name        cmd.o
-    0x0802ea11   0x0802ea11   0x00000010   Data   RO         5258    .rodata.name        cmd.o
-    0x0802ea21   0x0802ea21   0x00000008   Data   RO         5259    .rodata.name        cmd.o
-    0x0802ea29   0x0802ea29   0x00000023   Data   RO         5260    .rodata.name        cmd.o
-    0x0802ea4c   0x0802ea4c   0x0000000e   Data   RO         5261    .rodata.name        cmd.o
-    0x0802ea5a   0x0802ea5a   0x00000023   Data   RO         5262    .rodata.name        cmd.o
-    0x0802ea7d   0x0802ea7d   0x0000000c   Data   RO         5263    .rodata.name        cmd.o
-    0x0802ea89   0x0802ea89   0x0000000c   Data   RO         5264    .rodata.name        cmd.o
-    0x0802ea95   0x0802ea95   0x00000012   Data   RO         5265    .rodata.name        cmd.o
-    0x0802eaa7   0x0802eaa7   0x0000000c   Data   RO         5266    .rodata.name        cmd.o
-    0x0802eab3   0x0802eab3   0x00000009   Data   RO         5267    .rodata.name        cmd.o
-    0x0802eabc   0x0802eabc   0x00000019   Data   RO         5268    .rodata.name        cmd.o
-    0x0802ead5   0x0802ead5   0x0000000f   Data   RO         5269    .rodata.name        cmd.o
-    0x0802eae4   0x0802eae4   0x00000019   Data   RO         5270    .rodata.name        cmd.o
-    0x0802eafd   0x0802eafd   0x0000000b   Data   RO         5271    .rodata.name        cmd.o
-    0x0802eb08   0x0802eb08   0x00000015   Data   RO         5272    .rodata.name        cmd.o
-    0x0802eb1d   0x0802eb1d   0x00000011   Data   RO         5273    .rodata.name        cmd.o
-    0x0802eb2e   0x0802eb2e   0x00000015   Data   RO         5274    .rodata.name        cmd.o
-    0x0802eb43   0x0802eb43   0x0000000b   Data   RO         5275    .rodata.name        cmd.o
-    0x0802eb4e   0x0802eb4e   0x00000015   Data   RO         5276    .rodata.name        cmd.o
-    0x0802eb63   0x0802eb63   0x00000011   Data   RO         5277    .rodata.name        cmd.o
-    0x0802eb74   0x0802eb74   0x00000015   Data   RO         5278    .rodata.name        cmd.o
-    0x0802eb89   0x0802eb89   0x0000000d   Data   RO         5279    .rodata.name        cmd.o
-    0x0802eb96   0x0802eb96   0x00000018   Data   RO         5280    .rodata.name        cmd.o
-    0x0802ebae   0x0802ebae   0x00000013   Data   RO         5281    .rodata.name        cmd.o
-    0x0802ebc1   0x0802ebc1   0x00000018   Data   RO         5282    .rodata.name        cmd.o
-    0x0802ebd9   0x0802ebd9   0x0000000e   Data   RO         5283    .rodata.name        cmd.o
-    0x0802ebe7   0x0802ebe7   0x0000001d   Data   RO         5284    .rodata.name        cmd.o
-    0x0802ec04   0x0802ec04   0x00000014   Data   RO         5285    .rodata.name        cmd.o
-    0x0802ec18   0x0802ec18   0x0000001d   Data   RO         5286    .rodata.name        cmd.o
-    0x0802ec35   0x0802ec35   0x0000000d   Data   RO         5287    .rodata.name        cmd.o
-    0x0802ec42   0x0802ec42   0x0000001b   Data   RO         5288    .rodata.name        cmd.o
-    0x0802ec5d   0x0802ec5d   0x00000013   Data   RO         5289    .rodata.name        cmd.o
-    0x0802ec70   0x0802ec70   0x0000001b   Data   RO         5290    .rodata.name        cmd.o
-    0x0802ec8b   0x0802ec8b   0x0000000b   Data   RO         5291    .rodata.name        cmd.o
-    0x0802ec96   0x0802ec96   0x00000015   Data   RO         5292    .rodata.name        cmd.o
-    0x0802ecab   0x0802ecab   0x00000011   Data   RO         5293    .rodata.name        cmd.o
-    0x0802ecbc   0x0802ecbc   0x00000015   Data   RO         5294    .rodata.name        cmd.o
-    0x0802ecd1   0x0802ecd1   0x0000000c   Data   RO         5295    .rodata.name        cmd.o
-    0x0802ecdd   0x0802ecdd   0x00000016   Data   RO         5296    .rodata.name        cmd.o
-    0x0802ecf3   0x0802ecf3   0x00000012   Data   RO         5297    .rodata.name        cmd.o
-    0x0802ed05   0x0802ed05   0x00000016   Data   RO         5298    .rodata.name        cmd.o
-    0x0802ed1b   0x0802ed1b   0x00000005   Data   RO         5299    .rodata.name        cmd.o
-    0x0802ed20   0x0802ed20   0x0000001a   Data   RO         5300    .rodata.name        cmd.o
-    0x0802ed3a   0x0802ed3a   0x0000000b   Data   RO         5411    .rodata.name        msh.o
-    0x0802ed45   0x0802ed45   0x00000016   Data   RO         5412    .rodata.name        msh.o
-    0x0802ed5b   0x0802ed5b   0x00000009   Data   RO         5413    .rodata.name        msh.o
-    0x0802ed64   0x0802ed64   0x0000001c   Data   RO         5414    .rodata.name        msh.o
-    0x0802ed80   0x0802ed80   0x0000000b   Data   RO         5415    .rodata.name        msh.o
-    0x0802ed8b   0x0802ed8b   0x00000025   Data   RO         5416    .rodata.name        msh.o
-    0x0802edb0   0x0802edb0   0x00000012   Data   RO         5665    .rodata.name        beep.o
-    0x0802edc2   0x0802edc2   0x00000017   Data   RO         5666    .rodata.name        beep.o
-    0x0802edd9   0x0802edd9   0x00000013   Data   RO         5770    .rodata.name        motor.o
-    0x0802edec   0x0802edec   0x00000015   Data   RO         5771    .rodata.name        motor.o
-    0x0802ee01   0x0802ee01   0x0000000d   Data   RO         5902    .rodata.name        mj_3000.o
-    0x0802ee0e   0x0802ee0e   0x00000015   Data   RO         5903    .rodata.name        mj_3000.o
-    0x0802ee23   0x0802ee23   0x00000015   Data   RO         6077    .rodata.name        process.o
-    0x0802ee38   0x0802ee38   0x00000002   Data   RO         6078    .rodata.name        process.o
-    0x0802ee3a   0x0802ee3a   0x00000002   PAD
-    0x0802ee3c   0x0802ee3c   0x00000004   Data   RO         4019    .rti_fn.0           components.o
-    0x0802ee40   0x0802ee40   0x00000004   Data   RO         4020    .rti_fn.0.end       components.o
-    0x0802ee44   0x0802ee44   0x00000004   Data   RO           22    .rti_fn.1           main.o
-    0x0802ee48   0x0802ee48   0x00000004   Data   RO         5186    .rti_fn.1           board.o
-    0x0802ee4c   0x0802ee4c   0x00000004   Data   RO         4021    .rti_fn.1.end       components.o
-    0x0802ee50   0x0802ee50   0x00000004   Data   RO           23    .rti_fn.3           main.o
-    0x0802ee54   0x0802ee54   0x00000004   Data   RO         5714    .rti_fn.3           can_init.o
-    0x0802ee58   0x0802ee58   0x00000004   Data   RO         5772    .rti_fn.3           motor.o
-    0x0802ee5c   0x0802ee5c   0x00000004   Data   RO         5904    .rti_fn.3           mj_3000.o
-    0x0802ee60   0x0802ee60   0x00000004   Data   RO         5988    .rti_fn.3           communication.o
-    0x0802ee64   0x0802ee64   0x00000004   Data   RO         5485    .rti_fn.6           shell.o
-    0x0802ee68   0x0802ee68   0x00000004   Data   RO         5667    .rti_fn.6           beep.o
-    0x0802ee6c   0x0802ee6c   0x00000004   Data   RO         5773    .rti_fn.6           motor.o
-    0x0802ee70   0x0802ee70   0x00000004   Data   RO         5905    .rti_fn.6           mj_3000.o
-    0x0802ee74   0x0802ee74   0x00000004   Data   RO         5989    .rti_fn.6           communication.o
-    0x0802ee78   0x0802ee78   0x00000004   Data   RO         6079    .rti_fn.6           process.o
-    0x0802ee7c   0x0802ee7c   0x00000004   Data   RO         4022    .rti_fn.6.end       components.o
-    0x0802ee80   0x0802ee80   0x0000000c   Data   RO           24    FSymTab             main.o
-    0x0802ee8c   0x0802ee8c   0x0000000c   Data   RO         4615    FSymTab             mem.o
-    0x0802ee98   0x0802ee98   0x00000108   Data   RO         5301    FSymTab             cmd.o
-    0x0802efa0   0x0802efa0   0x00000024   Data   RO         5417    FSymTab             msh.o
-    0x0802efc4   0x0802efc4   0x0000000c   Data   RO         5668    FSymTab             beep.o
-    0x0802efd0   0x0802efd0   0x0000000c   Data   RO         5774    FSymTab             motor.o
-    0x0802efdc   0x0802efdc   0x0000000c   Data   RO         5906    FSymTab             mj_3000.o
-    0x0802efe8   0x0802efe8   0x0000000c   Data   RO         6080    FSymTab             process.o
-    0x0802eff4   0x0802eff4   0x00000020   Data   RO         6418    Region$$Table       anon$$obj.o
-    0x0802f014   0x0802f014   0x00000110   Data   RO         6277    locale$$data        c_w.l(lc_ctype_c.o)
+    0x0802b9d0   0x0802b9d0   0x000000a8   Code   RO         5574    i.rt_device_open    device.o
+    0x0802ba78   0x0802ba78   0x00000024   Code   RO         5575    i.rt_device_read    device.o
+    0x0802ba9c   0x0802ba9c   0x00000006   Code   RO         5577    i.rt_device_set_rx_indicate  device.o
+    0x0802baa2   0x0802baa2   0x00000024   Code   RO         5580    i.rt_device_write   device.o
+    0x0802bac6   0x0802bac6   0x00000002   PAD
+    0x0802bac8   0x0802bac8   0x0000001c   Code   RO         4819    i.rt_enter_critical  scheduler.o
+    0x0802bae4   0x0802bae4   0x00000020   Code   RO         4127    i.rt_event_create   ipc.o
+    0x0802bb04   0x0802bb04   0x000000d0   Code   RO         4131    i.rt_event_recv     ipc.o
+    0x0802bbd4   0x0802bbd4   0x00000092   Code   RO         4132    i.rt_event_send     ipc.o
+    0x0802bc66   0x0802bc66   0x00000002   PAD
+    0x0802bc68   0x0802bc68   0x00000038   Code   RO         4820    i.rt_exit_critical  scheduler.o
+    0x0802bca0   0x0802bca0   0x000000c4   Code   RO         4606    i.rt_free           mem.o
+    0x0802bd64   0x0802bd64   0x00000008   Code   RO         5179    i.rt_heap_begin_get  board.o
+    0x0802bd6c   0x0802bd6c   0x00000008   Code   RO         5180    i.rt_heap_end_get   board.o
+    0x0802bd74   0x0802bd74   0x00000036   Code   RO         5181    i.rt_hw_board_init  board.o
+    0x0802bdaa   0x0802bdaa   0x00000002   PAD
+    0x0802bdac   0x0802bdac   0x00000028   Code   RO         5182    i.rt_hw_console_getchar  board.o
+    0x0802bdd4   0x0802bdd4   0x00000048   Code   RO         5183    i.rt_hw_console_output  board.o
+    0x0802be1c   0x0802be1c   0x00000218   Code   RO         5119    i.rt_hw_hard_fault_exception  cpuport.o
+    0x0802c034   0x0802c034   0x0000003c   Code   RO         5120    i.rt_hw_stack_init  cpuport.o
+    0x0802c070   0x0802c070   0x0000001c   Code   RO         4389    i.rt_interrupt_enter  irq.o
+    0x0802c08c   0x0802c08c   0x00000018   Code   RO         4390    i.rt_interrupt_get_nest  irq.o
+    0x0802c0a4   0x0802c0a4   0x0000001c   Code   RO         4391    i.rt_interrupt_leave  irq.o
+    0x0802c0c0   0x0802c0c0   0x0000000e   Code   RO         4133    i.rt_ipc_list_resume  ipc.o
+    0x0802c0ce   0x0802c0ce   0x00000002   PAD
+    0x0802c0d0   0x0802c0d0   0x00000052   Code   RO         4135    i.rt_ipc_list_suspend  ipc.o
+    0x0802c122   0x0802c122   0x00000002   PAD
+    0x0802c124   0x0802c124   0x00000048   Code   RO         4424    i.rt_kprintf        kservice.o
+    0x0802c16c   0x0802c16c   0x0000000e   Code   RO         4731    i.rt_list_insert_after  object.o
+    0x0802c17a   0x0802c17a   0x0000000e   Code   RO         4888    i.rt_list_insert_after  thread.o
+    0x0802c188   0x0802c188   0x0000000e   Code   RO         5018    i.rt_list_insert_after  timer.o
+    0x0802c196   0x0802c196   0x0000000e   Code   RO         4136    i.rt_list_insert_before  ipc.o
+    0x0802c1a4   0x0802c1a4   0x00000012   Code   RO         5252    i.rt_list_len       cmd.o
+    0x0802c1b6   0x0802c1b6   0x00000012   Code   RO         4732    i.rt_list_remove    object.o
+    0x0802c1c8   0x0802c1c8   0x00000012   Code   RO         4889    i.rt_list_remove    thread.o
+    0x0802c1da   0x0802c1da   0x00000012   Code   RO         5019    i.rt_list_remove    timer.o
+    0x0802c1ec   0x0802c1ec   0x000000f0   Code   RO         4607    i.rt_malloc         mem.o
+    0x0802c2dc   0x0802c2dc   0x00000032   Code   RO         4428    i.rt_memcpy         kservice.o
+    0x0802c30e   0x0802c30e   0x00000002   PAD
+    0x0802c310   0x0802c310   0x00000032   Code   RO         4429    i.rt_memmove        kservice.o
+    0x0802c342   0x0802c342   0x00000012   Code   RO         4430    i.rt_memset         kservice.o
+    0x0802c354   0x0802c354   0x00000078   Code   RO         4146    i.rt_mq_create      ipc.o
+    0x0802c3cc   0x0802c3cc   0x00000112   Code   RO         4150    i.rt_mq_recv        ipc.o
+    0x0802c4de   0x0802c4de   0x00000006   Code   RO         4151    i.rt_mq_send        ipc.o
+    0x0802c4e4   0x0802c4e4   0x00000118   Code   RO         4152    i.rt_mq_send_wait   ipc.o
+    0x0802c5fc   0x0802c5fc   0x0000002a   Code   RO         4155    i.rt_mutex_create   ipc.o
+    0x0802c626   0x0802c626   0x000000a4   Code   RO         4159    i.rt_mutex_release  ipc.o
+    0x0802c6ca   0x0802c6ca   0x000000bc   Code   RO         4160    i.rt_mutex_take     ipc.o
+    0x0802c786   0x0802c786   0x00000050   Code   RO         4733    i.rt_object_allocate  object.o
+    0x0802c7d6   0x0802c7d6   0x00000026   Code   RO         4734    i.rt_object_delete  object.o
+    0x0802c7fc   0x0802c7fc   0x00000020   Code   RO         4735    i.rt_object_detach  object.o
+    0x0802c81c   0x0802c81c   0x00000048   Code   RO         4736    i.rt_object_find    object.o
+    0x0802c864   0x0802c864   0x00000024   Code   RO         4737    i.rt_object_get_information  object.o
+    0x0802c888   0x0802c888   0x00000050   Code   RO         4741    i.rt_object_init    object.o
+    0x0802c8d8   0x0802c8d8   0x0000000e   Code   RO         4742    i.rt_object_is_systemobject  object.o
+    0x0802c8e6   0x0802c8e6   0x00000002   PAD
+    0x0802c8e8   0x0802c8e8   0x00000058   Code   RO         4821    i.rt_schedule       scheduler.o
+    0x0802c940   0x0802c940   0x00000050   Code   RO         4822    i.rt_schedule_insert_thread  scheduler.o
+    0x0802c990   0x0802c990   0x00000048   Code   RO         4823    i.rt_schedule_remove_thread  scheduler.o
+    0x0802c9d8   0x0802c9d8   0x00000020   Code   RO         4162    i.rt_sem_create     ipc.o
+    0x0802c9f8   0x0802c9f8   0x00000024   Code   RO         4165    i.rt_sem_init       ipc.o
+    0x0802ca1c   0x0802ca1c   0x00000048   Code   RO         4166    i.rt_sem_release    ipc.o
+    0x0802ca64   0x0802ca64   0x0000006e   Code   RO         4167    i.rt_sem_take       ipc.o
+    0x0802cad2   0x0802cad2   0x00000002   PAD
+    0x0802cad4   0x0802cad4   0x00000020   Code   RO         4431    i.rt_set_errno      kservice.o
+    0x0802caf4   0x0802caf4   0x000000b0   Code   RO         4432    i.rt_show_version   kservice.o
+    0x0802cba4   0x0802cba4   0x00000010   Code   RO         4438    i.rt_strlen         kservice.o
+    0x0802cbb4   0x0802cbb4   0x00000020   Code   RO         4439    i.rt_strncmp        kservice.o
+    0x0802cbd4   0x0802cbd4   0x00000026   Code   RO         4440    i.rt_strncpy        kservice.o
+    0x0802cbfa   0x0802cbfa   0x00000002   PAD
+    0x0802cbfc   0x0802cbfc   0x000000ac   Code   RO         4610    i.rt_system_heap_init  mem.o
+    0x0802cca8   0x0802cca8   0x00000034   Code   RO         4824    i.rt_system_scheduler_init  scheduler.o
+    0x0802ccdc   0x0802ccdc   0x00000028   Code   RO         4825    i.rt_system_scheduler_start  scheduler.o
+    0x0802cd04   0x0802cd04   0x0000000c   Code   RO         5020    i.rt_system_timer_init  timer.o
+    0x0802cd10   0x0802cd10   0x00000002   Code   RO         5021    i.rt_system_timer_thread_init  timer.o
+    0x0802cd12   0x0802cd12   0x00000076   Code   RO         4890    i.rt_thread_control  thread.o
+    0x0802cd88   0x0802cd88   0x00000048   Code   RO         4891    i.rt_thread_create  thread.o
+    0x0802cdd0   0x0802cdd0   0x00000004   Code   RO         4892    i.rt_thread_delay   thread.o
+    0x0802cdd4   0x0802cdd4   0x0000004c   Code   RO         4894    i.rt_thread_delete  thread.o
+    0x0802ce20   0x0802ce20   0x00000060   Code   RO         4895    i.rt_thread_detach  thread.o
+    0x0802ce80   0x0802ce80   0x0000005c   Code   RO         4896    i.rt_thread_exit    thread.o
+    0x0802cedc   0x0802cedc   0x00000006   Code   RO         4091    i.rt_thread_idle_entry  idle.o
+    0x0802cee2   0x0802cee2   0x00000002   PAD
+    0x0802cee4   0x0802cee4   0x0000004c   Code   RO         4092    i.rt_thread_idle_excute  idle.o
+    0x0802cf30   0x0802cf30   0x00000038   Code   RO         4094    i.rt_thread_idle_init  idle.o
+    0x0802cf68   0x0802cf68   0x00000030   Code   RO         4898    i.rt_thread_init    thread.o
+    0x0802cf98   0x0802cf98   0x0000000e   Code   RO         4899    i.rt_thread_mdelay  thread.o
+    0x0802cfa6   0x0802cfa6   0x0000003c   Code   RO         4900    i.rt_thread_resume  thread.o
+    0x0802cfe2   0x0802cfe2   0x00000002   PAD
+    0x0802cfe4   0x0802cfe4   0x0000000c   Code   RO         4901    i.rt_thread_self    thread.o
+    0x0802cff0   0x0802cff0   0x00000040   Code   RO         4902    i.rt_thread_sleep   thread.o
+    0x0802d030   0x0802d030   0x0000002c   Code   RO         4903    i.rt_thread_startup  thread.o
+    0x0802d05c   0x0802d05c   0x00000042   Code   RO         4904    i.rt_thread_suspend  thread.o
+    0x0802d09e   0x0802d09e   0x00000020   Code   RO         4905    i.rt_thread_timeout  thread.o
+    0x0802d0be   0x0802d0be   0x00000002   PAD
+    0x0802d0c0   0x0802d0c0   0x00000060   Code   RO         4906    i.rt_thread_yield   thread.o
+    0x0802d120   0x0802d120   0x00000032   Code   RO         3966    i.rt_tick_from_millisecond  clock.o
+    0x0802d152   0x0802d152   0x00000002   PAD
+    0x0802d154   0x0802d154   0x0000000c   Code   RO         3967    i.rt_tick_get       clock.o
+    0x0802d160   0x0802d160   0x0000002c   Code   RO         3968    i.rt_tick_increase  clock.o
+    0x0802d18c   0x0802d18c   0x0000008c   Code   RO         5022    i.rt_timer_check    timer.o
+    0x0802d218   0x0802d218   0x00000048   Code   RO         5023    i.rt_timer_control  timer.o
+    0x0802d260   0x0802d260   0x00000028   Code   RO         5026    i.rt_timer_detach   timer.o
+    0x0802d288   0x0802d288   0x00000028   Code   RO         5027    i.rt_timer_init     timer.o
+    0x0802d2b0   0x0802d2b0   0x00000084   Code   RO         5029    i.rt_timer_start    timer.o
+    0x0802d334   0x0802d334   0x0000002e   Code   RO         5030    i.rt_timer_stop     timer.o
+    0x0802d362   0x0802d362   0x00000002   PAD
+    0x0802d364   0x0802d364   0x00000284   Code   RO         4443    i.rt_vsnprintf      kservice.o
+    0x0802d5e8   0x0802d5e8   0x00000004   Code   RO         4014    i.rti_board_end     components.o
+    0x0802d5ec   0x0802d5ec   0x00000004   Code   RO         4015    i.rti_board_start   components.o
+    0x0802d5f0   0x0802d5f0   0x00000004   Code   RO         4016    i.rti_end           components.o
+    0x0802d5f4   0x0802d5f4   0x00000004   Code   RO         4017    i.rti_start         components.o
+    0x0802d5f8   0x0802d5f8   0x0000002a   Code   RO         4018    i.rtthread_startup  components.o
+    0x0802d622   0x0802d622   0x00000002   PAD
+    0x0802d624   0x0802d624   0x00000130   Code   RO         5982    i.send_can_frame    communication.o
+    0x0802d754   0x0802d754   0x00000058   Code   RO         5983    i.send_can_message  communication.o
+    0x0802d7ac   0x0802d7ac   0x0000003c   Code   RO         5984    i.send_tube_state   communication.o
+    0x0802d7e8   0x0802d7e8   0x00000048   Code   RO         5985    i.send_tube_state_all  communication.o
+    0x0802d830   0x0802d830   0x0000009c   Code   RO         5866    i.sensor_state_check  sensor.o
+    0x0802d8cc   0x0802d8cc   0x00000030   Code   RO         5253    i.show_wait_queue   cmd.o
+    0x0802d8fc   0x0802d8fc   0x00000028   Code   RO         4445    i.skip_atoi         kservice.o
+    0x0802d924   0x0802d924   0x000000a0   Code   RO         6118    i.stmflash_get_flash_sector  stmflash.o
+    0x0802d9c4   0x0802d9c4   0x00000004   Code   RO         6120    i.stmflash_read_word  stmflash.o
+    0x0802d9c8   0x0802d9c8   0x000000b4   Code   RO         6121    i.stmflash_write    stmflash.o
+    0x0802da7c   0x0802da7c   0x0000000c   Code   RO         6122    i.test_write        stmflash.o
+    0x0802da88   0x0802da88   0x00000034   Code   RO         5184    i.uart_init         board.o
+    0x0802dabc   0x0802dabc   0x00000100   Code   RO           19    i.update_success_todo  main.o
+    0x0802dbbc   0x0802dbbc   0x000000d0   Code   RO         5121    i.usage_fault_track  cpuport.o
+    0x0802dc8c   0x0802dc8c   0x0000000a   Code   RO         5254    i.version           cmd.o
+    0x0802dc96   0x0802dc96   0x00000002   PAD
+    0x0802dc98   0x0802dc98   0x0000002c   Code   RO         6278    locale$$code        c_w.l(lc_ctype_c.o)
+    0x0802dcc4   0x0802dcc4   0x000002b0   Code   RO         6194    x$fpl$ddiv          fz_wm.l(ddiv.o)
+    0x0802df74   0x0802df74   0x0000005e   Code   RO         6197    x$fpl$dfix          fz_wm.l(dfix.o)
+    0x0802dfd2   0x0802dfd2   0x00000002   PAD
+    0x0802dfd4   0x0802dfd4   0x00000154   Code   RO         6201    x$fpl$dmul          fz_wm.l(dmul.o)
+    0x0802e128   0x0802e128   0x0000009c   Code   RO         6233    x$fpl$dnaninf       fz_wm.l(dnaninf.o)
+    0x0802e1c4   0x0802e1c4   0x0000000c   Code   RO         6235    x$fpl$dretinf       fz_wm.l(dretinf.o)
+    0x0802e1d0   0x0802e1d0   0x00000198   Code   RO         6237    x$fpl$dsqrt         fz_wm.l(dsqrt_umaal.o)
+    0x0802e368   0x0802e368   0x00000056   Code   RO         6203    x$fpl$f2d           fz_wm.l(f2d.o)
+    0x0802e3be   0x0802e3be   0x0000008c   Code   RO         6239    x$fpl$fnaninf       fz_wm.l(fnaninf.o)
+    0x0802e44a   0x0802e44a   0x0000000a   Code   RO         6362    x$fpl$fpinit        fz_wm.l(fpinit.o)
+    0x0802e454   0x0802e454   0x00000000   Code   RO         6241    x$fpl$usenofp       fz_wm.l(usenofp.o)
+    0x0802e454   0x0802e454   0x00000010   Data   RO         3928    .constdata          system_stm32f4xx.o
+    0x0802e464   0x0802e464   0x00000008   Data   RO         3929    .constdata          system_stm32f4xx.o
+    0x0802e46c   0x0802e46c   0x00000122   Data   RO         4447    .constdata          kservice.o
+    0x0802e58e   0x0802e58e   0x00000002   PAD
+    0x0802e590   0x0802e590   0x00000058   Data   RO         5255    .constdata          cmd.o
+    0x0802e5e8   0x0802e5e8   0x0000017d   Data   RO         5256    .conststring        cmd.o
+    0x0802e765   0x0802e765   0x00000003   PAD
+    0x0802e768   0x0802e768   0x000001e5   Data   RO         6075    .conststring        process.o
+    0x0802e94d   0x0802e94d   0x0000000d   Data   RO           20    .rodata.name        main.o
+    0x0802e95a   0x0802e95a   0x0000000e   Data   RO           21    .rodata.name        main.o
+    0x0802e968   0x0802e968   0x00000009   Data   RO         4613    .rodata.name        mem.o
+    0x0802e971   0x0802e971   0x0000001e   Data   RO         4614    .rodata.name        mem.o
+    0x0802e98f   0x0802e98f   0x00000006   Data   RO         5257    .rodata.name        cmd.o
+    0x0802e995   0x0802e995   0x00000010   Data   RO         5258    .rodata.name        cmd.o
+    0x0802e9a5   0x0802e9a5   0x00000008   Data   RO         5259    .rodata.name        cmd.o
+    0x0802e9ad   0x0802e9ad   0x00000023   Data   RO         5260    .rodata.name        cmd.o
+    0x0802e9d0   0x0802e9d0   0x0000000e   Data   RO         5261    .rodata.name        cmd.o
+    0x0802e9de   0x0802e9de   0x00000023   Data   RO         5262    .rodata.name        cmd.o
+    0x0802ea01   0x0802ea01   0x0000000c   Data   RO         5263    .rodata.name        cmd.o
+    0x0802ea0d   0x0802ea0d   0x0000000c   Data   RO         5264    .rodata.name        cmd.o
+    0x0802ea19   0x0802ea19   0x00000012   Data   RO         5265    .rodata.name        cmd.o
+    0x0802ea2b   0x0802ea2b   0x0000000c   Data   RO         5266    .rodata.name        cmd.o
+    0x0802ea37   0x0802ea37   0x00000009   Data   RO         5267    .rodata.name        cmd.o
+    0x0802ea40   0x0802ea40   0x00000019   Data   RO         5268    .rodata.name        cmd.o
+    0x0802ea59   0x0802ea59   0x0000000f   Data   RO         5269    .rodata.name        cmd.o
+    0x0802ea68   0x0802ea68   0x00000019   Data   RO         5270    .rodata.name        cmd.o
+    0x0802ea81   0x0802ea81   0x0000000b   Data   RO         5271    .rodata.name        cmd.o
+    0x0802ea8c   0x0802ea8c   0x00000015   Data   RO         5272    .rodata.name        cmd.o
+    0x0802eaa1   0x0802eaa1   0x00000011   Data   RO         5273    .rodata.name        cmd.o
+    0x0802eab2   0x0802eab2   0x00000015   Data   RO         5274    .rodata.name        cmd.o
+    0x0802eac7   0x0802eac7   0x0000000b   Data   RO         5275    .rodata.name        cmd.o
+    0x0802ead2   0x0802ead2   0x00000015   Data   RO         5276    .rodata.name        cmd.o
+    0x0802eae7   0x0802eae7   0x00000011   Data   RO         5277    .rodata.name        cmd.o
+    0x0802eaf8   0x0802eaf8   0x00000015   Data   RO         5278    .rodata.name        cmd.o
+    0x0802eb0d   0x0802eb0d   0x0000000d   Data   RO         5279    .rodata.name        cmd.o
+    0x0802eb1a   0x0802eb1a   0x00000018   Data   RO         5280    .rodata.name        cmd.o
+    0x0802eb32   0x0802eb32   0x00000013   Data   RO         5281    .rodata.name        cmd.o
+    0x0802eb45   0x0802eb45   0x00000018   Data   RO         5282    .rodata.name        cmd.o
+    0x0802eb5d   0x0802eb5d   0x0000000e   Data   RO         5283    .rodata.name        cmd.o
+    0x0802eb6b   0x0802eb6b   0x0000001d   Data   RO         5284    .rodata.name        cmd.o
+    0x0802eb88   0x0802eb88   0x00000014   Data   RO         5285    .rodata.name        cmd.o
+    0x0802eb9c   0x0802eb9c   0x0000001d   Data   RO         5286    .rodata.name        cmd.o
+    0x0802ebb9   0x0802ebb9   0x0000000d   Data   RO         5287    .rodata.name        cmd.o
+    0x0802ebc6   0x0802ebc6   0x0000001b   Data   RO         5288    .rodata.name        cmd.o
+    0x0802ebe1   0x0802ebe1   0x00000013   Data   RO         5289    .rodata.name        cmd.o
+    0x0802ebf4   0x0802ebf4   0x0000001b   Data   RO         5290    .rodata.name        cmd.o
+    0x0802ec0f   0x0802ec0f   0x0000000b   Data   RO         5291    .rodata.name        cmd.o
+    0x0802ec1a   0x0802ec1a   0x00000015   Data   RO         5292    .rodata.name        cmd.o
+    0x0802ec2f   0x0802ec2f   0x00000011   Data   RO         5293    .rodata.name        cmd.o
+    0x0802ec40   0x0802ec40   0x00000015   Data   RO         5294    .rodata.name        cmd.o
+    0x0802ec55   0x0802ec55   0x0000000c   Data   RO         5295    .rodata.name        cmd.o
+    0x0802ec61   0x0802ec61   0x00000016   Data   RO         5296    .rodata.name        cmd.o
+    0x0802ec77   0x0802ec77   0x00000012   Data   RO         5297    .rodata.name        cmd.o
+    0x0802ec89   0x0802ec89   0x00000016   Data   RO         5298    .rodata.name        cmd.o
+    0x0802ec9f   0x0802ec9f   0x00000005   Data   RO         5299    .rodata.name        cmd.o
+    0x0802eca4   0x0802eca4   0x0000001a   Data   RO         5300    .rodata.name        cmd.o
+    0x0802ecbe   0x0802ecbe   0x0000000b   Data   RO         5411    .rodata.name        msh.o
+    0x0802ecc9   0x0802ecc9   0x00000016   Data   RO         5412    .rodata.name        msh.o
+    0x0802ecdf   0x0802ecdf   0x00000009   Data   RO         5413    .rodata.name        msh.o
+    0x0802ece8   0x0802ece8   0x0000001c   Data   RO         5414    .rodata.name        msh.o
+    0x0802ed04   0x0802ed04   0x0000000b   Data   RO         5415    .rodata.name        msh.o
+    0x0802ed0f   0x0802ed0f   0x00000025   Data   RO         5416    .rodata.name        msh.o
+    0x0802ed34   0x0802ed34   0x00000012   Data   RO         5665    .rodata.name        beep.o
+    0x0802ed46   0x0802ed46   0x00000017   Data   RO         5666    .rodata.name        beep.o
+    0x0802ed5d   0x0802ed5d   0x00000013   Data   RO         5770    .rodata.name        motor.o
+    0x0802ed70   0x0802ed70   0x00000015   Data   RO         5771    .rodata.name        motor.o
+    0x0802ed85   0x0802ed85   0x0000000d   Data   RO         5902    .rodata.name        mj_3000.o
+    0x0802ed92   0x0802ed92   0x00000015   Data   RO         5903    .rodata.name        mj_3000.o
+    0x0802eda7   0x0802eda7   0x00000015   Data   RO         6077    .rodata.name        process.o
+    0x0802edbc   0x0802edbc   0x00000002   Data   RO         6078    .rodata.name        process.o
+    0x0802edbe   0x0802edbe   0x00000002   PAD
+    0x0802edc0   0x0802edc0   0x00000004   Data   RO         4019    .rti_fn.0           components.o
+    0x0802edc4   0x0802edc4   0x00000004   Data   RO         4020    .rti_fn.0.end       components.o
+    0x0802edc8   0x0802edc8   0x00000004   Data   RO           22    .rti_fn.1           main.o
+    0x0802edcc   0x0802edcc   0x00000004   Data   RO         5186    .rti_fn.1           board.o
+    0x0802edd0   0x0802edd0   0x00000004   Data   RO         4021    .rti_fn.1.end       components.o
+    0x0802edd4   0x0802edd4   0x00000004   Data   RO           23    .rti_fn.3           main.o
+    0x0802edd8   0x0802edd8   0x00000004   Data   RO         5714    .rti_fn.3           can_init.o
+    0x0802eddc   0x0802eddc   0x00000004   Data   RO         5772    .rti_fn.3           motor.o
+    0x0802ede0   0x0802ede0   0x00000004   Data   RO         5904    .rti_fn.3           mj_3000.o
+    0x0802ede4   0x0802ede4   0x00000004   Data   RO         5988    .rti_fn.3           communication.o
+    0x0802ede8   0x0802ede8   0x00000004   Data   RO         5485    .rti_fn.6           shell.o
+    0x0802edec   0x0802edec   0x00000004   Data   RO         5667    .rti_fn.6           beep.o
+    0x0802edf0   0x0802edf0   0x00000004   Data   RO         5773    .rti_fn.6           motor.o
+    0x0802edf4   0x0802edf4   0x00000004   Data   RO         5905    .rti_fn.6           mj_3000.o
+    0x0802edf8   0x0802edf8   0x00000004   Data   RO         5989    .rti_fn.6           communication.o
+    0x0802edfc   0x0802edfc   0x00000004   Data   RO         6079    .rti_fn.6           process.o
+    0x0802ee00   0x0802ee00   0x00000004   Data   RO         4022    .rti_fn.6.end       components.o
+    0x0802ee04   0x0802ee04   0x0000000c   Data   RO           24    FSymTab             main.o
+    0x0802ee10   0x0802ee10   0x0000000c   Data   RO         4615    FSymTab             mem.o
+    0x0802ee1c   0x0802ee1c   0x00000108   Data   RO         5301    FSymTab             cmd.o
+    0x0802ef24   0x0802ef24   0x00000024   Data   RO         5417    FSymTab             msh.o
+    0x0802ef48   0x0802ef48   0x0000000c   Data   RO         5668    FSymTab             beep.o
+    0x0802ef54   0x0802ef54   0x0000000c   Data   RO         5774    FSymTab             motor.o
+    0x0802ef60   0x0802ef60   0x0000000c   Data   RO         5906    FSymTab             mj_3000.o
+    0x0802ef6c   0x0802ef6c   0x0000000c   Data   RO         6080    FSymTab             process.o
+    0x0802ef78   0x0802ef78   0x00000020   Data   RO         6418    Region$$Table       anon$$obj.o
+    0x0802ef98   0x0802ef98   0x00000110   Data   RO         6277    locale$$data        c_w.l(lc_ctype_c.o)
 
 
-    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x0802f124, Size: 0x00005228, Max: 0x0001c000, ABSOLUTE, COMPRESSED[0x000001a4])
+    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x0802f0a8, Size: 0x00005228, Max: 0x0001c000, ABSOLUTE, COMPRESSED[0x000001a4])
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
@@ -4756,7 +4756,7 @@ Memory Map of the image
     0x20004e28        -       0x00000400   Zero   RW            1    STACK               startup_stm32f407xx.o
 
 
-    Execution Region RW_IRAM2 (Exec base: 0x2001c000, Load base: 0x0802f2c8, Size: 0x00000000, Max: 0x00004000, ABSOLUTE)
+    Execution Region RW_IRAM2 (Exec base: 0x2001c000, Load base: 0x0802f24c, Size: 0x00000000, Max: 0x00004000, ABSOLUTE)
 
     **** No section assigned to this execution region ****
 
@@ -4788,10 +4788,10 @@ Image component sizes
        582        178         47          0          0     734648   main.o
        826        248         51         24         32       6147   mem.o
        982        270         54        148         64       8523   mj_3000.o
-      8050        390         60       1148          0      33705   motor.o
+      7922        388         60       1148          0      33573   motor.o
        780        162        154          0          0       8904   msh.o
        384          6          0        144          0      10621   object.o
-      7696       2406        524         12          0      11203   process.o
+      7700       2408        524         12          0      11203   process.o
        416         56          0         20        256       9238   scheduler.o
        156         26          0          0          0       1009   sensor.o
       1164        184          4         24        129      12931   shell.o
@@ -4819,7 +4819,7 @@ Image component sizes
        300         36          0          0        144       2657   usart.o
 
     ----------------------------------------------------------------------
-     54106      10402       3276       1612      19324    1146104   Object Totals
+     53982      10402       3276       1612      19324    1145972   Object Totals
          0          0         32          0          0          0   (incl. Generated)
         72          0          7          3          3          0   (incl. Padding)
 
@@ -4902,15 +4902,15 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-     58184      10664       3548       1612      19420    1112776   Grand Totals
-     58184      10664       3548        420      19420    1112776   ELF Image Totals (compressed)
-     58184      10664       3548        420          0          0   ROM Totals
+     58060      10664       3548       1612      19420    1112644   Grand Totals
+     58060      10664       3548        420      19420    1112644   ELF Image Totals (compressed)
+     58060      10664       3548        420          0          0   ROM Totals
 
 ==============================================================================
 
-    Total RO  Size (Code + RO Data)                61732 (  60.29kB)
+    Total RO  Size (Code + RO Data)                61608 (  60.16kB)
     Total RW  Size (RW Data + ZI Data)             21032 (  20.54kB)
-    Total ROM Size (Code + RO Data + RW Data)      62152 (  60.70kB)
+    Total ROM Size (Code + RO Data + RW Data)      62028 (  60.57kB)
 
 ==============================================================================
 
