@@ -151,8 +151,8 @@ void send_tube_state_all(uint8_t *tube_state)
     for (int i = 0; i < 4; i++)
     {
         data[4] = i + 1;
-        data[5] =tube_state[tube_num] ;
-        data[6] =tube_state[tube_num+1] ;
+        data[5] = tube_state[tube_num];
+        data[6] = tube_state[tube_num + 1];
         tube_num += 2;
         send_can_message(&communication_obj_t, data, sizeof(data));
     }
@@ -574,6 +574,7 @@ static void communication_rx_message_decode(struct communication_obj *communicat
             communication_obj_rx_decode->communication_instruction_t = A_RESET_HORIZONTAL;
             break;
         }
+#if USE_SHAKE_TUBE_SENSOR
         case 0x6A:
         {
             horizontal_par.current_tube_num = communication_buffer[4];
@@ -587,6 +588,7 @@ static void communication_rx_message_decode(struct communication_obj *communicat
             communication_obj_rx_decode->communication_instruction_t = T_SHAKE_SENSOR_SCAN_ALL;
             break;
         }
+#endif
         default:
         {
             communication_obj_rx_decode->communication_instruction_t = T_NO_INSTRUCTION;
@@ -815,7 +817,7 @@ static void communication_assignment(struct communication_obj *communication_obj
         rt_event_send(process_event, PROCESS_EVENT_SLEEP);
         break;
     }
-
+#if USE_SHAKE_TUBE_SENSOR
     case T_SHAKE_SENSOR_SCAN:
     {
         debug_printf(LOG_TAG, "order is T_SHAKE_SENSOR_SCAN\n");
@@ -829,7 +831,7 @@ static void communication_assignment(struct communication_obj *communication_obj
         rt_event_send(process_event, PROCESS_EVENT_SHAKE_SENSOR_SCAN_ALL);
         break;
     }
-
+#endif
     case P_SCAN_HEAD_GET:
     {
         debug_printf(LOG_TAG, "order is P_SCAN_HEAD_GET\n");

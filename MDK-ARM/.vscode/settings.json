@@ -1,5 +1,6 @@
 {
     "files.associations": {
+        "*.cc": "cpp",
         "main.h": "c",
         "stm32f4xx_hal.h": "c",
         "stdio.h": "c",
@@ -16,6 +17,7 @@
         "encoder.h": "c",
         "sensor.h": "c",
         "process.h": "c",
-        "stmflash.h": "c"
+        "stmflash.h": "c",
+        "24cxx.h": "c"
     }
 }

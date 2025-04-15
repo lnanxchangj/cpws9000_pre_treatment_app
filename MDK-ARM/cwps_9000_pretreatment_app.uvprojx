@@ -725,6 +725,11 @@
               <FileType>1</FileType>
               <FilePath>..\Src\stmflash.c</FilePath>
             </File>
+            <File>
+              <FileName>24cxx.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Src\24cxx.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -769,6 +774,11 @@
               <FileName>stmflash.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\Inc\stmflash.h</FilePath>
+            </File>
+            <File>
+              <FileName>24cxx.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Inc\24cxx.h</FilePath>
             </File>
           </Files>
         </Group>

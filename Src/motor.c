@@ -40,9 +40,9 @@ motor_t motor_scan_rotation = {
     .pin_step = MOTOR_SCAN_ROTATION_STEP_PIN,
     .timer = MOTOR_SCAN_ROTATION_TIM,
     .pwm_channel = MOTOR_SCAN_ROTATION_TIM_CH,
-    .speed = 30,
-    .accel = 100,
-    .decel = 150,
+    .speed = 100,
+    .accel = 300,
+    .decel = 300,
 };
 motor_t motor_scan_cam = {
     .group_dir = MOTOR_SCAN_CAM_DIR_GROUP,
@@ -53,9 +53,9 @@ motor_t motor_scan_cam = {
     .pin_step = MOTOR_SCAN_CAM_STEP_PIN,
     .timer = MOTOR_SCAN_CAM_TIM,
     .pwm_channel = MOTOR_SCAN_CAM_TIM_CH,
-    .speed = 400,
-    .accel = 200,
-    .decel = 200,
+    .speed = 500,
+    .accel = 1000,
+    .decel = 1000,
 };
 motor_t motor_shake_lift = {
     .group_dir = MOTOR_SHAKE_LIFT_DIR_GROUP,
@@ -93,8 +93,8 @@ motor_t motor_cap_gripper = {
     .timer = MOTOR_CAP_GRIPPER_TIM,
     .pwm_channel = MOTOR_CAP_GRIPPER_TIM_CH,
     .speed = 400,
-    .accel = 200,
-    .decel = 200,
+    .accel = 400,
+    .decel = 400,
 };
 motor_t motor_cap_lift = {
     .group_dir = MOTOR_CAP_LIFT_DIR_GROUP,
@@ -105,9 +105,9 @@ motor_t motor_cap_lift = {
     .pin_step = MOTOR_CAP_LIFT_STEP_PIN,
     .timer = MOTOR_CAP_LIFT_TIM,
     .pwm_channel = MOTOR_CAP_LIFT_TIM_CH,
-    .speed = 200,
-    .accel = 150,
-    .decel = 150,
+    .speed = 500,
+    .accel = 600,
+    .decel = 700,
 };
 motor_t motor_cap_front_behind = {
     .group_dir = MOTOR_CAP_FRONT_BEHIND_DIR_GROUP,
@@ -118,9 +118,9 @@ motor_t motor_cap_front_behind = {
     .pin_step = MOTOR_CAP_FRONT_BEHIND_STEP_PIN,
     .timer = MOTOR_CAP_FRONT_BEHIND_TIM,
     .pwm_channel = MOTOR_CAP_FRONT_BEHIND_TIM_CH,
-    .speed = 300,
-    .accel = 200,
-    .decel = 200,
+    .speed = 400,
+    .accel = 300,
+    .decel = 300,
 };
 motor_t motor_horizontal = {
     .group_dir = MOTOR_HORIZONTAL_DIR_GROUP,
@@ -131,9 +131,9 @@ motor_t motor_horizontal = {
     .pin_step = MOTOR_HORIZONTAL_STEP_PIN,
     .timer = MOTOR_HORIZONTAL_TIM,
     .pwm_channel = MOTOR_HORIZONTAL_TIM_CH,
-    .speed = 250,
-    .accel = 200,
-    .decel = 200,
+    .speed = 600,
+    .accel = 500,
+    .decel = 500,
 };
 
 Horizontal_Par_t horizontal_par = {.cap_count = ENCODER_CAP_COUNT,
@@ -546,6 +546,7 @@ void motor_position_control_thread_entry(void *parameter)
     rt_uint32_t recv_event;
     rt_uint32_t time_cnt[SENSOR_QUANTITY] = {0};
     SENSOR_STATE sensor_flag_before_move[SENSOR_QUANTITY] = {UNCHECK};
+    rt_uint8_t sensor_check_cnt[SENSOR_QUANTITY] = {0};
     rt_uint32_t sensor_flag = 0;
     rt_uint32_t encoder_error_time = 0, encoder_error_step = 0;
     rt_uint8_t encoder_error_decation_flag = 0;
@@ -570,6 +571,8 @@ void motor_position_control_thread_entry(void *parameter)
                 }
                 time_cnt[SENSOR_SAMPLE_IN_FRONT] = 0;
                 time_cnt[SENSOR_SAMPLE_IN_LIMIT] = 0;
+                sensor_check_cnt[SENSOR_SAMPLE_IN_FRONT] = 0;
+                sensor_check_cnt[SENSOR_SAMPLE_IN_LIMIT] = 0;
                 sensor_flag |= ON << SENSOR_SAMPLE_IN_FRONT;
                 sensor_flag |= ON << SENSOR_SAMPLE_IN_LIMIT;
                 sensor_flag &= ~(ON << SENSOR_SAMPLE_IN_BEHIND);
@@ -588,6 +591,7 @@ void motor_position_control_thread_entry(void *parameter)
                     sensor_flag_before_move[SENSOR_SAMPLE_IN_BEHIND] = SENSOR_MOTOR_SAMPLE_IN_BEHIND_UNCHECK;
                 }
                 time_cnt[SENSOR_SAMPLE_IN_BEHIND] = 0;
+                sensor_check_cnt[SENSOR_SAMPLE_IN_BEHIND] = 0;
                 sensor_flag &= ~(ON << SENSOR_SAMPLE_IN_FRONT);
                 sensor_flag &= ~(ON << SENSOR_SAMPLE_IN_LIMIT);
                 sensor_flag |= ON << SENSOR_SAMPLE_IN_BEHIND;
@@ -607,6 +611,7 @@ void motor_position_control_thread_entry(void *parameter)
                     sensor_flag_before_move[SENSOR_SAMPLE_OUT_FRONT] = SENSOR_MOTOR_SAMPLE_OUT_FRONT_UNCHECK;
                 }
                 time_cnt[SENSOR_SAMPLE_OUT_FRONT] = 0;
+                sensor_check_cnt[SENSOR_SAMPLE_OUT_FRONT] = 0;
                 sensor_flag |= ON << SENSOR_SAMPLE_OUT_FRONT;
                 sensor_flag &= ~(ON << SENSOR_SAMPLE_OUT_BEHIND);
             }
@@ -616,6 +621,7 @@ void motor_position_control_thread_entry(void *parameter)
 
                 motor_movement_ctrl(&motor_sample_out, DIR_MOTOR_SAMPLE_OUT_BEHIND, ON, firmware_parameter.Step_Extraction, OFF);
                 time_cnt[SENSOR_SAMPLE_OUT_BEHIND] = 0;
+                sensor_check_cnt[SENSOR_SAMPLE_OUT_BEHIND] = 0;
                 sensor_flag |= ON << SENSOR_SAMPLE_OUT_BEHIND;
                 sensor_flag &= ~(ON << SENSOR_SAMPLE_OUT_FRONT);
             }
@@ -630,6 +636,7 @@ void motor_position_control_thread_entry(void *parameter)
                 // debug_printf(LOG_TAG, "The current task is changed to MOTOR_EVENT_SCAN_CAM_FRONT\n");
                 motor_movement_ctrl(&motor_scan_cam, DIR_MOTOR_SCAN_CAM_FRONT, ON, 1200, OFF);
                 time_cnt[SENSOR_SCANCODE] = 0;
+                sensor_check_cnt[SENSOR_SCANCODE] = 0;
                 sensor_flag |= ON << SENSOR_SCANCODE;
             }
 
@@ -643,10 +650,11 @@ void motor_position_control_thread_entry(void *parameter)
                 }
                 else
                 {
-                    motor_movement_ctrl(&motor_shake_lift, DIR_MOTOR_SHAKE_LIFT_TOP, ON, firmware_parameter.Step_Shake_Lift_Get_Toss + 200, OFF);
+                    motor_movement_ctrl(&motor_shake_lift, DIR_MOTOR_SHAKE_LIFT_TOP, ON, firmware_parameter.Step_Shake_Lift_Get_Toss + 1000, OFF);
                     sensor_flag_before_move[SENSOR_SHAKE_LIFT] = SENSOR_MOTOR_SHAKE_LIFT_UNCHECK;
                 }
                 time_cnt[SENSOR_SHAKE_LIFT] = 0;
+                sensor_check_cnt[SENSOR_SHAKE_LIFT] = 0;
                 sensor_flag |= ON << SENSOR_SHAKE_LIFT;
             }
             else if (recv_event & MOTOR_EVENT_SHAKE_LIFT_DOWN)
@@ -674,6 +682,7 @@ void motor_position_control_thread_entry(void *parameter)
                 motor_movement_ctrl(&motor_shake_front_behind, DIR_MOTOR_SHAKE_F_B_FRONT, ON, firmware_parameter.Step_Shake_Inside_Get_Toss, OFF);
 #endif
                 time_cnt[SENSOR_SHAKE_FRONT] = 0;
+                sensor_check_cnt[SENSOR_SHAKE_FRONT] = 0;
                 sensor_flag |= ON << SENSOR_SHAKE_FRONT;
                 sensor_flag &= ~(ON << SENSOR_SHAKE_BEHIND);
             }
@@ -691,6 +700,7 @@ void motor_position_control_thread_entry(void *parameter)
                     sensor_flag_before_move[SENSOR_SHAKE_BEHIND] = SENSOR_MOTOR_SHAKE_F_B_BEHIND_UNCHECK;
                 }
                 time_cnt[SENSOR_SHAKE_BEHIND] = 0;
+                sensor_check_cnt[SENSOR_SHAKE_BEHIND] = 0;
                 sensor_flag &= ~(ON << SENSOR_SHAKE_FRONT);
                 sensor_flag |= ON << SENSOR_SHAKE_BEHIND;
             }
@@ -709,6 +719,7 @@ void motor_position_control_thread_entry(void *parameter)
                     sensor_flag_before_move[SENSOR_CAP_CLAMPING] = SENSOR_MOTOR_CAP_GRIPPER_UNCHECK;
                 }
                 time_cnt[SENSOR_CAP_CLAMPING] = 0;
+                sensor_check_cnt[SENSOR_CAP_CLAMPING] = 0;
                 sensor_flag |= ON << SENSOR_CAP_CLAMPING;
             }
             else if (recv_event & MOTOR_EVENT_CAP_GRIPPER_CLAMP)
@@ -727,10 +738,11 @@ void motor_position_control_thread_entry(void *parameter)
                 }
                 else
                 {
-                    motor_movement_ctrl(&motor_cap_lift, DIR_MOTOR_CAP_LIFT_TOP, ON, firmware_parameter.Step_Uncap_Lift_Close_Lid + 200, OFF);
+                    motor_movement_ctrl(&motor_cap_lift, DIR_MOTOR_CAP_LIFT_TOP, ON, firmware_parameter.Step_Uncap_Lift_Close_Lid + 500, OFF);
                     sensor_flag_before_move[SENSOR_CAP_LIFT] = SENSOR_MOTOR_CAP_LIFT_UNCHECK;
                 }
                 time_cnt[SENSOR_CAP_LIFT] = 0;
+                sensor_check_cnt[SENSOR_CAP_LIFT] = 0;
                 sensor_flag |= ON << SENSOR_CAP_LIFT;
             }
             else if (recv_event & MOTOR_EVENT_CAP_LIFT_DOWN_GET_LID)
@@ -763,6 +775,7 @@ void motor_position_control_thread_entry(void *parameter)
                     sensor_flag_before_move[SENSOR_CAP_FRONT] = SENSOR_MOTOR_CAP_F_B_UNCHECK;
                 }
                 time_cnt[SENSOR_CAP_FRONT] = 0;
+                sensor_check_cnt[SENSOR_CAP_FRONT] = 0;
                 sensor_flag |= ON << SENSOR_CAP_FRONT;
             }
 
@@ -771,6 +784,7 @@ void motor_position_control_thread_entry(void *parameter)
                 // debug_printf(LOG_TAG, "The current task is changed to MOTOR_EVENT_HORIZONTAL_LEFT\n");
                 motor_movement_ctrl(&motor_horizontal, DIR_MOTOR_HORIZONTAL_LEFT, ON, 62000, OFF);
                 time_cnt[SENSOR_CROSS_LEFT] = 0;
+                sensor_check_cnt[SENSOR_CROSS_LEFT] = 0;
                 sensor_flag |= ON << SENSOR_CROSS_LEFT;
                 sensor_flag &= ~(ON << SENSOR_CROSS_RIGHT);
             }
@@ -779,6 +793,7 @@ void motor_position_control_thread_entry(void *parameter)
                 // debug_printf(LOG_TAG, "The current task is changed to MOTOR_EVENT_HORIZONTAL_RIGHT\n");
                 motor_movement_ctrl(&motor_horizontal, DIR_MOTOR_HORIZONTAL_RIGHT, ON, 62000, OFF);
                 time_cnt[SENSOR_CROSS_RIGHT] = 0;
+                sensor_check_cnt[SENSOR_CROSS_RIGHT] = 0;
                 sensor_flag |= ON << SENSOR_CROSS_RIGHT;
                 sensor_flag &= ~(ON << SENSOR_CROSS_LEFT);
             }
@@ -924,11 +939,16 @@ void motor_position_control_thread_entry(void *parameter)
                 time_cnt[SENSOR_SAMPLE_IN_FRONT]++;
                 if (sensor_state_check(SENSOR_SAMPLE_IN_FRONT) != sensor_flag_before_move[SENSOR_SAMPLE_IN_FRONT])
                 {
-                    // debug_printf(LOG_TAG, "sensor sample_in front is triggered\n");
-                    motor_movement_ctrl(&motor_sample_in, DIR_MOTOR_SAMPLE_IN_FRONT, OFF, 0, OFF);
-                    motor_sample_in.state_error = 0;
-                    sensor_flag &= ~(ON << SENSOR_SAMPLE_IN_FRONT);
-                    sensor_flag &= ~(ON << SENSOR_SAMPLE_IN_LIMIT);
+                    sensor_check_cnt[SENSOR_SAMPLE_IN_FRONT]++;
+                    if (sensor_check_cnt[SENSOR_SAMPLE_IN_FRONT] > 2)
+                    {
+                        sensor_check_cnt[SENSOR_SAMPLE_IN_FRONT] = 0;
+                        // debug_printf(LOG_TAG, "sensor sample_in front is triggered\n");
+                        motor_movement_ctrl(&motor_sample_in, DIR_MOTOR_SAMPLE_IN_FRONT, OFF, 0, OFF);
+                        motor_sample_in.state_error = 0;
+                        sensor_flag &= ~(ON << SENSOR_SAMPLE_IN_FRONT);
+                        sensor_flag &= ~(ON << SENSOR_SAMPLE_IN_LIMIT);
+                    }
                 }
                 else if (time_cnt[SENSOR_SAMPLE_IN_FRONT] > TIME_MOTOR_SENSOR_OVER_TIME)
                 {
@@ -952,10 +972,15 @@ void motor_position_control_thread_entry(void *parameter)
                 time_cnt[SENSOR_SAMPLE_IN_BEHIND]++;
                 if (sensor_state_check(SENSOR_SAMPLE_IN_BEHIND) != sensor_flag_before_move[SENSOR_SAMPLE_IN_BEHIND])
                 {
-                    // debug_printf(LOG_TAG, "sensor sample_in behind is triggered\n");
-                    motor_movement_ctrl(&motor_sample_in, DIR_MOTOR_SAMPLE_IN_FRONT, OFF, 0, OFF);
-                    motor_sample_in.state_error = 0;
-                    sensor_flag &= ~(ON << SENSOR_SAMPLE_IN_BEHIND);
+                    sensor_check_cnt[SENSOR_SAMPLE_IN_BEHIND]++;
+                    if (sensor_check_cnt[SENSOR_SAMPLE_IN_BEHIND] > 2)
+                    {
+                        sensor_check_cnt[SENSOR_SAMPLE_IN_BEHIND] = 0;
+                        // debug_printf(LOG_TAG, "sensor sample_in behind is triggered\n");
+                        motor_movement_ctrl(&motor_sample_in, DIR_MOTOR_SAMPLE_IN_FRONT, OFF, 0, OFF);
+                        motor_sample_in.state_error = 0;
+                        sensor_flag &= ~(ON << SENSOR_SAMPLE_IN_BEHIND);
+                    }
                 }
                 else if (time_cnt[SENSOR_SAMPLE_IN_BEHIND] > TIME_MOTOR_SENSOR_OVER_TIME)
                 {
@@ -977,11 +1002,16 @@ void motor_position_control_thread_entry(void *parameter)
                 time_cnt[SENSOR_SAMPLE_IN_LIMIT]++;
                 if (sensor_state_check(SENSOR_SAMPLE_IN_LIMIT) == SENSOR_MOTOR_SAMPLE_IN_LIMIT_CHECK)
                 {
-                    // debug_printf(LOG_TAG, "sensor sample_in limit is triggered\n");
-                    motor_movement_ctrl(&motor_sample_in, DIR_MOTOR_SAMPLE_IN_FRONT, OFF, 0, OFF);
-                    motor_sample_in.state_error = 0;
-                    sensor_flag &= ~(ON << SENSOR_SAMPLE_IN_FRONT);
-                    sensor_flag &= ~(ON << SENSOR_SAMPLE_IN_LIMIT);
+                    sensor_check_cnt[SENSOR_SAMPLE_IN_LIMIT]++;
+                    if (sensor_check_cnt[SENSOR_SAMPLE_IN_LIMIT] > 2)
+                    {
+                        sensor_check_cnt[SENSOR_SAMPLE_IN_LIMIT] = 0;
+                        // debug_printf(LOG_TAG, "sensor sample_in limit is triggered\n");
+                        motor_movement_ctrl(&motor_sample_in, DIR_MOTOR_SAMPLE_IN_FRONT, OFF, 0, OFF);
+                        motor_sample_in.state_error = 0;
+                        sensor_flag &= ~(ON << SENSOR_SAMPLE_IN_FRONT);
+                        sensor_flag &= ~(ON << SENSOR_SAMPLE_IN_LIMIT);
+                    }
                 }
                 else if (time_cnt[SENSOR_SAMPLE_IN_LIMIT] > TIME_MOTOR_SENSOR_OVER_TIME)
                 {
@@ -1005,10 +1035,15 @@ void motor_position_control_thread_entry(void *parameter)
                 time_cnt[SENSOR_SAMPLE_OUT_FRONT]++;
                 if (sensor_state_check(SENSOR_SAMPLE_OUT_FRONT) != sensor_flag_before_move[SENSOR_SAMPLE_OUT_FRONT])
                 {
-                    // debug_printf(LOG_TAG, "sensor sample_out front is triggered\n");
-                    motor_sample_out.state_error = 0;
-                    motor_movement_ctrl(&motor_sample_out, DIR_MOTOR_SAMPLE_OUT_FRONT, OFF, 0, OFF);
-                    sensor_flag &= ~(ON << SENSOR_SAMPLE_OUT_FRONT);
+                    sensor_check_cnt[SENSOR_SAMPLE_OUT_FRONT]++;
+                    if (sensor_check_cnt[SENSOR_SAMPLE_OUT_FRONT] > 2)
+                    {
+                        sensor_check_cnt[SENSOR_SAMPLE_OUT_FRONT] = 0;
+                        // debug_printf(LOG_TAG, "sensor sample_out front is triggered\n");
+                        motor_movement_ctrl(&motor_sample_out, DIR_MOTOR_SAMPLE_OUT_FRONT, OFF, 0, OFF);
+                        motor_sample_out.state_error = 0;
+                        sensor_flag &= ~(ON << SENSOR_SAMPLE_OUT_FRONT);
+                    }
                 }
                 else if (time_cnt[SENSOR_SAMPLE_OUT_FRONT] > TIME_MOTOR_SENSOR_OVER_TIME)
                 {
@@ -1042,9 +1077,13 @@ void motor_position_control_thread_entry(void *parameter)
                 time_cnt[SENSOR_SCANCODE]++;
                 if (sensor_state_check(SENSOR_SCANCODE) == SENSOR_MOTOR_SCAN_CAM_CHECK)
                 {
-                    // debug_printf(LOG_TAG, "sensor scan cam is triggered\n");
-                    motor_scan_cam.state_error = 0;
-                    sensor_flag &= ~(ON << SENSOR_SCANCODE);
+                    sensor_check_cnt[SENSOR_SCANCODE]++;
+                    if (sensor_check_cnt[SENSOR_SCANCODE] > 2)
+                    {
+                        sensor_check_cnt[SENSOR_SCANCODE] = 0;
+                        motor_scan_cam.state_error = 0;
+                        sensor_flag &= ~(ON << SENSOR_SCANCODE);
+                    }
                 }
                 if (time_cnt[SENSOR_SCANCODE] > TIME_MOTOR_SENSOR_OVER_TIME)
                 {
@@ -1058,10 +1097,15 @@ void motor_position_control_thread_entry(void *parameter)
                 time_cnt[SENSOR_SHAKE_LIFT]++;
                 if (sensor_state_check(SENSOR_SHAKE_LIFT) != sensor_flag_before_move[SENSOR_SHAKE_LIFT])
                 {
-                    // debug_printf(LOG_TAG, "sensor shake lift is triggered\n");
-                    motor_movement_ctrl(&motor_shake_lift, DIR_MOTOR_SHAKE_LIFT_TOP, OFF, 0, OFF);
-                    motor_shake_lift.state_error = 0;
-                    sensor_flag &= ~(ON << SENSOR_SHAKE_LIFT);
+                    sensor_check_cnt[SENSOR_SHAKE_LIFT]++;
+                    if (sensor_check_cnt[SENSOR_SHAKE_LIFT] > 2)
+                    {
+                        sensor_check_cnt[SENSOR_SHAKE_LIFT] = 0;
+                        // debug_printf(LOG_TAG, "sensor shake lift is triggered\n");
+                        motor_movement_ctrl(&motor_shake_lift, DIR_MOTOR_SHAKE_LIFT_DOWN, OFF, 0, OFF);
+                        motor_shake_lift.state_error = 0;
+                        sensor_flag &= ~(ON << SENSOR_SHAKE_LIFT);
+                    }
                 }
                 else if (time_cnt[SENSOR_SHAKE_LIFT] > TIME_MOTOR_SENSOR_OVER_TIME)
                 {
@@ -1084,10 +1128,15 @@ void motor_position_control_thread_entry(void *parameter)
 #if USE_SHAKE_FRONT_SENSOR
                 if (sensor_state_check(SENSOR_SHAKE_FRONT) != sensor_flag_before_move[SENSOR_SHAKE_FRONT])
                 {
-                    // debug_printf(LOG_TAG, "sensor shake front is triggered\n");
-                    motor_movement_ctrl(&motor_shake_front_behind, CCW, OFF, 0, OFF);
-                    motor_shake_front_behind.state_error = 0;
-                    sensor_flag &= ~(ON << SENSOR_SHAKE_FRONT);
+                    sensor_check_cnt[SENSOR_SHAKE_FRONT]++;
+                    if (sensor_check_cnt[SENSOR_SHAKE_FRONT] > 2)
+                    {
+                        sensor_check_cnt[SENSOR_SHAKE_FRONT] = 0;
+                        // debug_printf(LOG_TAG, "sensor shake front is triggered\n");
+                        motor_movement_ctrl(&motor_shake_front_behind, DIR_MOTOR_SHAKE_F_B_BEHIND, OFF, 0, OFF);
+                        motor_shake_front_behind.state_error = 0;
+                        sensor_flag &= ~(ON << SENSOR_SHAKE_FRONT);
+                    }
                 }
                 else if (time_cnt[SENSOR_SHAKE_FRONT] > TIME_MOTOR_SENSOR_OVER_TIME)
                 {
@@ -1124,10 +1173,15 @@ void motor_position_control_thread_entry(void *parameter)
                 time_cnt[SENSOR_SHAKE_BEHIND]++;
                 if (sensor_state_check(SENSOR_SHAKE_BEHIND) != sensor_flag_before_move[SENSOR_SHAKE_BEHIND])
                 {
-                    // debug_printf(LOG_TAG, "sensor shake behind is triggered\n");
-                    motor_movement_ctrl(&motor_shake_front_behind, DIR_MOTOR_SHAKE_F_B_FRONT, OFF, 0, OFF);
-                    motor_shake_front_behind.state_error = 0;
-                    sensor_flag &= ~(ON << SENSOR_SHAKE_BEHIND);
+                    sensor_check_cnt[SENSOR_SHAKE_BEHIND]++;
+                    if (sensor_check_cnt[SENSOR_SHAKE_BEHIND] > 2)
+                    {
+                        sensor_check_cnt[SENSOR_SHAKE_BEHIND] = 0;
+                        // debug_printf(LOG_TAG, "sensor shake behind is triggered\n");
+                        motor_movement_ctrl(&motor_shake_front_behind, DIR_MOTOR_SHAKE_F_B_FRONT, OFF, 0, OFF);
+                        motor_shake_front_behind.state_error = 0;
+                        sensor_flag &= ~(ON << SENSOR_SHAKE_BEHIND);
+                    }
                 }
                 else if (time_cnt[SENSOR_SHAKE_BEHIND] > TIME_MOTOR_SENSOR_OVER_TIME)
                 {
@@ -1149,10 +1203,15 @@ void motor_position_control_thread_entry(void *parameter)
                 time_cnt[SENSOR_CAP_CLAMPING]++;
                 if (sensor_state_check(SENSOR_CAP_CLAMPING) != sensor_flag_before_move[SENSOR_CAP_CLAMPING])
                 {
-                    // debug_printf(LOG_TAG, "sensor cap clamping is triggered\n");
-                    motor_movement_ctrl(&motor_cap_gripper, DIR_MOTOR_CAP_GRIPPER_CLOSE, OFF, 0, OFF);
-                    motor_cap_gripper.state_error = 0;
-                    sensor_flag &= ~(ON << SENSOR_CAP_CLAMPING);
+                    sensor_check_cnt[SENSOR_CAP_CLAMPING]++;
+                    if (sensor_check_cnt[SENSOR_CAP_CLAMPING] > 2)
+                    {
+                        sensor_check_cnt[SENSOR_CAP_CLAMPING] = 0;
+                        // debug_printf(LOG_TAG, "sensor cap clamping is triggered\n");
+                        motor_movement_ctrl(&motor_cap_gripper, DIR_MOTOR_CAP_GRIPPER_CLOSE, OFF, 0, OFF);
+                        motor_cap_gripper.state_error = 0;
+                        sensor_flag &= ~(ON << SENSOR_CAP_CLAMPING);
+                    }
                 }
                 else if (time_cnt[SENSOR_CAP_CLAMPING] > TIME_MOTOR_SENSOR_OVER_TIME)
                 {
@@ -1174,10 +1233,15 @@ void motor_position_control_thread_entry(void *parameter)
                 time_cnt[SENSOR_CAP_LIFT]++;
                 if (sensor_state_check(SENSOR_CAP_LIFT) != sensor_flag_before_move[SENSOR_CAP_LIFT])
                 {
-                    // debug_printf(LOG_TAG, "sensor cap lift is triggered\n");
-                    motor_cap_lift.state_error = 0;
-                    motor_movement_ctrl(&motor_cap_lift, DIR_MOTOR_CAP_LIFT_DOWN, OFF, 0, OFF);
-                    sensor_flag &= ~(ON << SENSOR_CAP_LIFT);
+                    sensor_check_cnt[SENSOR_CAP_LIFT]++;
+                    if (sensor_check_cnt[SENSOR_CAP_LIFT] > 2)
+                    {
+                        sensor_check_cnt[SENSOR_CAP_LIFT] = 0;
+                        // debug_printf(LOG_TAG, "sensor cap lift is triggered\n");
+                        motor_movement_ctrl(&motor_cap_lift, DIR_MOTOR_CAP_LIFT_DOWN, OFF, 0, OFF);
+                        motor_cap_lift.state_error = 0;
+                        sensor_flag &= ~(ON << SENSOR_CAP_LIFT);
+                    }
                 }
                 else if (!motor_cap_lift.state_run && (sensor_state_check(SENSOR_CAP_LIFT) == sensor_flag_before_move[SENSOR_CAP_LIFT]))
                 {
@@ -1199,10 +1263,15 @@ void motor_position_control_thread_entry(void *parameter)
                 time_cnt[SENSOR_CAP_FRONT]++;
                 if (sensor_state_check(SENSOR_CAP_FRONT) != sensor_flag_before_move[SENSOR_CAP_FRONT])
                 {
-                    // debug_printf(LOG_TAG, "sensor cap behind is triggered\n");
-                    motor_movement_ctrl(&motor_cap_front_behind, DIR_MOTOR_CAP_F_B_FRONT, OFF, 0, OFF);
-                    motor_cap_front_behind.state_error = 0;
-                    sensor_flag &= ~(ON << SENSOR_CAP_FRONT);
+                    sensor_check_cnt[SENSOR_CAP_FRONT]++;
+                    if (sensor_check_cnt[SENSOR_CAP_FRONT] > 2)
+                    {
+                        sensor_check_cnt[SENSOR_CAP_FRONT] = 0;
+                        // debug_printf(LOG_TAG, "sensor cap front is triggered\n");
+                        motor_movement_ctrl(&motor_cap_front_behind, DIR_MOTOR_CAP_F_B_BEHIND, OFF, 0, OFF);
+                        motor_cap_front_behind.state_error = 0;
+                        sensor_flag &= ~(ON << SENSOR_CAP_FRONT);
+                    }
                 }
                 else if (time_cnt[SENSOR_CAP_FRONT] > TIME_MOTOR_SENSOR_OVER_TIME)
                 {
@@ -1224,10 +1293,15 @@ void motor_position_control_thread_entry(void *parameter)
                 time_cnt[SENSOR_CROSS_LEFT]++;
                 if (sensor_state_check(SENSOR_CROSS_LEFT) == SENSOR_MOTOR_HORIZONTAL_LEFT_CHECK)
                 {
-                    // debug_printf(LOG_TAG, "sensor cross lift is triggered,horizontal motor on the left\n");
-                    motor_movement_ctrl(&motor_horizontal, DIR_MOTOR_HORIZONTAL_LEFT, OFF, 0, OFF);
-                    motor_horizontal.state_error = 0;
-                    sensor_flag &= ~(ON << SENSOR_CROSS_LEFT);
+                    sensor_check_cnt[SENSOR_CROSS_LEFT]++;
+                    if (sensor_check_cnt[SENSOR_CROSS_LEFT] > 2)
+                    {
+                        sensor_check_cnt[SENSOR_CROSS_LEFT] = 0;
+                        // debug_printf(LOG_TAG, "sensor cross lift is triggered\n");
+                        motor_movement_ctrl(&motor_horizontal, DIR_MOTOR_HORIZONTAL_LEFT, OFF, 0, OFF);
+                        motor_horizontal.state_error = 0;
+                        sensor_flag &= ~(ON << SENSOR_CROSS_LEFT);
+                    }
                 }
                 else if (time_cnt[SENSOR_CROSS_LEFT] > TIME_MOTOR_SENSOR_OVER_TIME)
                 {
@@ -1249,12 +1323,17 @@ void motor_position_control_thread_entry(void *parameter)
                 time_cnt[SENSOR_CROSS_RIGHT]++;
                 if (sensor_state_check(SENSOR_CROSS_RIGHT) == SENSOR_MOTOR_HORIZONTAL_RIGHT_CHECK)
                 {
+                    // sensor_check_cnt[SENSOR_CROSS_RIGHT]++;
+                    // if (sensor_check_cnt[SENSOR_CROSS_RIGHT] > 2)
+                    // {
+                    sensor_check_cnt[SENSOR_CROSS_RIGHT] = 0;
                     // debug_printf(LOG_TAG, "sensor cross right is triggered\n");
                     __HAL_TIM_SET_COUNTER(&htim8, 0); // reset the encoder count
                     horizontal_par.encoder.overflow_count = 0;
                     motor_horizontal.state_error = 0;
                     motor_movement_ctrl(&motor_horizontal, DIR_MOTOR_HORIZONTAL_RIGHT, OFF, 0, OFF);
                     sensor_flag &= ~(ON << SENSOR_CROSS_RIGHT);
+                    // }
                 }
                 else if (time_cnt[SENSOR_CROSS_RIGHT] > TIME_MOTOR_SENSOR_OVER_TIME)
                 {
