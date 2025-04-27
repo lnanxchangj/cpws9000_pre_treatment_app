@@ -1439,6 +1439,14 @@ void motor_reset_thread_entry(void *parameter)
                 motor_reset_task_flag |= MOTOR_EVENT_RESET_SHAKE_LIFT;
                 motor_reset_state[MOTOR_SHAKE_LIFT] = MOTOR_RESET_SHAKE_TOP;
             }
+            else if (recv_event & MOTOR_EVENT_RESET_SHAKE_LIFT_SENSOR)
+            {
+                // debug_printf(LOG_TAG, "The current task is changed to MOTOR_EVENT_RESET_SHAKE_LIFT_SENSOR\n");
+                motor_movement_ctrl(&motor_shake_lift, DIR_MOTOR_SHAKE_LIFT_TOP, OFF, 0, OFF);
+                motor_reset_task_time[MOTOR_SHAKE_LIFT] = 0;
+                motor_reset_task_flag |= MOTOR_EVENT_RESET_SHAKE_LIFT_SENSOR;
+                motor_reset_state[MOTOR_SHAKE_LIFT] = MOTOR_RESET_SHAKE_TOP_SENSOR;
+            }
 
             if (recv_event & MOTOR_EVENT_RESET_CAP_FRONT_BEHIND)
             {
@@ -1728,6 +1736,38 @@ void motor_reset_thread_entry(void *parameter)
                 }
                 default:
                     motor_reset_task_flag &= ~MOTOR_EVENT_RESET_SHAKE_LIFT;
+                    break;
+                }
+            }
+
+            if (motor_reset_task_flag & MOTOR_EVENT_RESET_SHAKE_LIFT_SENSOR)
+            {
+                motor_reset_task_time[MOTOR_SHAKE_LIFT]++;
+                switch (motor_reset_state[MOTOR_SHAKE_LIFT])
+                {
+                case MOTOR_RESET_SHAKE_TOP_SENSOR:
+                {
+                    rt_event_send(motor_position_control_event, MOTOR_EVENT_SHAKE_LIFT_TOP);
+                    motor_reset_state[MOTOR_SHAKE_LIFT] = MOTOR_RESET_SHAKE_TOP_SENSOR_SEND_CODE;
+                    break;
+                }
+
+                case MOTOR_RESET_SHAKE_TOP_SENSOR_SEND_CODE:
+                {
+                    if (!motor_shake_lift.state_run)
+                    {
+                        SEND_REPLY_FINISH(0x6A, 0x00, 0x00, 0x00, 0xff);
+                        motor_reset_state[MOTOR_SHAKE_LIFT] = MOTOR_RESET_NO_EVENT;
+                    }
+                    else if (motor_reset_task_time[MOTOR_SHAKE_LIFT] > 1000)
+                    {
+                        SEND_REPLY_BUG(0x14);
+                        motor_reset_state[MOTOR_SHAKE_LIFT] = MOTOR_RESET_NO_EVENT;
+                    }
+                    break;
+                }
+                default:
+                    motor_reset_task_flag &= ~MOTOR_EVENT_RESET_SHAKE_LIFT_SENSOR;
                     break;
                 }
             }

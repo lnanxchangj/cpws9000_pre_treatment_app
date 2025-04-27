@@ -83,6 +83,7 @@ typedef enum
     A_RESET_CAP_GRIPPER,            // 拔盖夹爪电机复位
     A_RESET_EXTRACTION,             // 出样电机复位
     A_RESET_HORIZONTAL,             // 横向电机复位
+    A_RESET_SHAKE_LIFT_SENSOR,      
 
     T_NO_INSTRUCTION
 } communication_instruction;

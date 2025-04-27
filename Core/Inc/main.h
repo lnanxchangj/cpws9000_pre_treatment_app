@@ -65,8 +65,8 @@ extern "C"
 
 /* USER CODE BEGIN Private defines */
 
-#define USE_SHAKE_FRONT_SENSOR 0
-#define USE_SHAKE_TUBE_SENSOR 0
+#define USE_SHAKE_FRONT_SENSOR 1
+#define USE_SHAKE_TUBE_SENSOR 1
 
 #define debug_error(file, fmt, ...) rt_kprintf(file fmt, ##__VA_ARGS__)
 #define debug_warning(file, fmt, ...) rt_kprintf(file fmt, ##__VA_ARGS__)

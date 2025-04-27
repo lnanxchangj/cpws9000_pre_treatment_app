@@ -653,11 +653,27 @@ void process_thread_entry(void *parameter)
             case SHAKE_EVENT_START_SHAKE_TEST_TUBE:
             {
 #if USE_SHAKE_TUBE_SENSOR
+                static uint8_t sensor_state = 0;
+                static uint8_t state_cnt = 0;
                 if (time_cnt > 50)
                 {
-                    // debug_printf(LOG_TAG, "Shake start: Shaking test tube...\n");
-                    horizontal_par.tube_exist[horizontal_par.current_tube_num - 1] = sensor_state_check(SENSOR_SHAKE_TUBETEST);
-                    state = SHAKE_EVENT_START_SHAKE_FRONT;
+                    if (sensor_state == sensor_state_check(SENSOR_SHAKE_TUBETEST))
+                    {
+                        state_cnt++;
+                    }
+                    else
+                    {
+                        sensor_state = sensor_state_check(SENSOR_SHAKE_TUBETEST);
+                        state_cnt = 0;
+                    }
+                    if (state_cnt > 10)
+                    {
+                        // debug_printf(LOG_TAG, "Shake start: Shaking test tube...\n");
+                        sensor_state = 0;
+                        state_cnt = 0;
+                        horizontal_par.tube_exist[horizontal_par.current_tube_num - 1] = sensor_state_check(SENSOR_SHAKE_TUBETEST);
+                        state = SHAKE_EVENT_START_SHAKE_FRONT;
+                    }
                 }
 #else
                 state = SHAKE_EVENT_START_SHAKE_FRONT;
@@ -873,16 +889,35 @@ void process_thread_entry(void *parameter)
             case SHAKE_EVENT_STOP_SHAKE_TEST_TUBE:
             {
 #if USE_SHAKE_TUBE_SENSOR
-                if (horizontal_par.tube_exist[horizontal_par.current_tube_num - 1] == sensor_state_check(SENSOR_SHAKE_TUBETEST))
+                static uint8_t sensor_state = 0;
+                static uint8_t state_cnt = 0;
+                if (time_cnt > 50)
                 {
-                    rt_event_send(motor_position_control_event, MOTOR_EVENT_SHAKE_LIFT_TOP);
-                    // debug_printf(LOG_TAG, "Shake stop: Stopping test tube shake...\n");
-                    state = SHAKE_EVENT_STOP_SHAKE_SEND_CODE;
-                }
-                else
-                {
-                    // debug_printf(LOG_TAG, "Shake stop: tube error scan tube again...\n");
-                    state = SHAKE_EVENT_STOP_HORIZONTAL_SCAN;
+                    if (sensor_state == sensor_state_check(SENSOR_SHAKE_TUBETEST))
+                    {
+                        state_cnt++;
+                    }
+                    else
+                    {
+                        sensor_state = sensor_state_check(SENSOR_SHAKE_TUBETEST);
+                        state_cnt = 0;
+                    }
+                    if (state_cnt > 10)
+                    {
+                        if (horizontal_par.tube_exist[horizontal_par.current_tube_num - 1] == sensor_state)
+                        {
+                            rt_event_send(motor_position_control_event, MOTOR_EVENT_SHAKE_LIFT_TOP);
+                            // debug_printf(LOG_TAG, "Shake stop: Stopping test tube shake...\n");
+                            state = SHAKE_EVENT_STOP_SHAKE_SEND_CODE;
+                        }
+                        else
+                        {
+                            // debug_printf(LOG_TAG, "Shake stop: tube error scan tube again...\n");
+                            state = SHAKE_EVENT_STOP_HORIZONTAL_SCAN;
+                        }
+                        sensor_state = 0;
+                        state_cnt = 0;
+                    }
                 }
 #else
                 rt_event_send(motor_position_control_event, MOTOR_EVENT_SHAKE_LIFT_TOP);
@@ -948,17 +983,36 @@ void process_thread_entry(void *parameter)
             {
                 if (!motor_horizontal.state_run)
                 {
-                    if (horizontal_par.tube_exist[horizontal_par.current_tube_num - 1] == sensor_state_check(SENSOR_SHAKE_TUBETEST))
+                    static uint8_t sensor_state = 0;
+                    static uint8_t state_cnt = 0;
+                    if (time_cnt > 50)
                     {
-                        rt_event_send(motor_position_control_event, MOTOR_EVENT_SHAKE_LIFT_TOP);
-                        // debug_printf(LOG_TAG, "Shake stop: Tube is exist shake is over...\n");
-                        state = SHAKE_EVENT_STOP_SHAKE_SEND_CODE;
-                    }
-                    else
-                    {
-                        debug_printf(LOG_TAG, "Shake stop: Tube is not exist shake is over...\n");
-                        SEND_REPLY_BUG(0x25);
-                        process_state = PROCESS_NO_RUN;
+                        if (sensor_state == sensor_state_check(SENSOR_SHAKE_TUBETEST))
+                        {
+                            state_cnt++;
+                        }
+                        else
+                        {
+                            sensor_state = sensor_state_check(SENSOR_SHAKE_TUBETEST);
+                            state_cnt = 0;
+                        }
+                        if (state_cnt > 10)
+                        {
+                            if (horizontal_par.tube_exist[horizontal_par.current_tube_num - 1] == sensor_state)
+                            {
+                                rt_event_send(motor_position_control_event, MOTOR_EVENT_SHAKE_LIFT_TOP);
+                                // debug_printf(LOG_TAG, "Shake stop: Tube is exist shake is over...\n");
+                                state = SHAKE_EVENT_STOP_SHAKE_SEND_CODE;
+                            }
+                            else
+                            {
+                                debug_printf(LOG_TAG, "Shake stop: Tube is not exist shake is over...\n");
+                                SEND_REPLY_BUG(0x25);
+                                process_state = PROCESS_NO_RUN;
+                            }
+                            sensor_state = 0;
+                            state_cnt = 0;
+                        }
                     }
                 }
                 break;

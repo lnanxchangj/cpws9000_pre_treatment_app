@@ -141,7 +141,7 @@ void send_can_frame(const rt_uint8_t *uart_buffer)
  *********************************************************************************/
 void send_tube_state(uint8_t tube_state)
 {
-    uint8_t data[8] = {0x04, 0x01, 0x62, 0x6A, horizontal_par.current_tube_num, horizontal_par.tube_exist[horizontal_par.current_tube_num - 1], 0x00, 0xFF};
+    uint8_t data[8] = {0x04, 0x01, 0x62, 0x6C, horizontal_par.current_tube_num, horizontal_par.tube_exist[horizontal_par.current_tube_num - 1], 0x00, 0xFF};
     send_can_message(&communication_obj_t, data, sizeof(data));
 }
 void send_tube_state_all(uint8_t *tube_state)
@@ -574,11 +574,17 @@ static void communication_rx_message_decode(struct communication_obj *communicat
             communication_obj_rx_decode->communication_instruction_t = A_RESET_HORIZONTAL;
             break;
         }
-#if USE_SHAKE_TUBE_SENSOR
         case 0x6A:
         {
+            SEND_REPLY_IMMEDIATELY(0x6A, 0x00, 0x00, 0x00, 0xFF);
+            communication_obj_rx_decode->communication_instruction_t = A_RESET_SHAKE_LIFT_SENSOR;
+            break;
+        }
+#if USE_SHAKE_TUBE_SENSOR
+        case 0x6C:
+        {
             horizontal_par.current_tube_num = communication_buffer[4];
-            SEND_REPLY_IMMEDIATELY(0x6A, communication_buffer[4], 0x00, 0x00, 0xFF);
+            SEND_REPLY_IMMEDIATELY(0x6C, communication_buffer[4], 0x00, 0x00, 0xFF);
             communication_obj_rx_decode->communication_instruction_t = T_SHAKE_SENSOR_SCAN;
             break;
         }
@@ -1138,7 +1144,12 @@ static void communication_assignment(struct communication_obj *communication_obj
         rt_event_send(motor_reset_event, MOTOR_EVENT_RESET_HORIZONTAL);
         break;
     }
-
+    case A_RESET_SHAKE_LIFT_SENSOR:
+    {
+        debug_printf(LOG_TAG, "order is A_RESET_SHAKE_LIFT_SENSOR\n");
+        rt_event_send(motor_reset_event, MOTOR_EVENT_RESET_SHAKE_LIFT_SENSOR);
+        break;
+    }
     default:
     {
         break;

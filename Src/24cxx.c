@@ -100,26 +100,26 @@ static int AT24CXX_sample(void)
     }
     rt_kprintf("AT24C02 check OK.\n");
 
-    // uint8_t test_data = 0x5A;     // 要写入的数据
+    uint8_t test_data = 0x5A;     // 要写入的数据
     uint8_t read_data = 0x00;     // 读取出来的数据
     uint16_t addr = 0x10;         // 测试的地址
 
-    // rt_kprintf("Writing 0x%02X to address 0x%02X...\n", test_data, addr);
-    // AT24CXX_WriteOneByte(addr, test_data);
+    rt_kprintf("Writing 0x%02X to address 0x%02X...\n", test_data, addr);
+    AT24CXX_WriteOneByte(addr, test_data);
 
-    // rt_kprintf("Reading from address 0x%02X...\n", addr);
+    rt_kprintf("Reading from address 0x%02X...\n", addr);
     read_data = AT24CXX_ReadOneByte(addr);
     rt_kprintf("Read data: 0x%02X\n", read_data);
 
-    // if (read_data == test_data)
-    // {
-    //     rt_kprintf("AT24C02 test PASS.\n");
+    if (read_data == test_data)
+    {
+        rt_kprintf("AT24C02 test PASS.\n");
         return 0;
-    // }
-    // else
-    // {
-    //     rt_kprintf("AT24C02 test FAIL.\n");
-    //     return -2;
-    // }
+    }
+    else
+    {
+        rt_kprintf("AT24C02 test FAIL.\n");
+        return -2;
+    }
 }
 MSH_CMD_EXPORT(AT24CXX_sample, Test AT24C02 read and write);
