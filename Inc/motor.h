@@ -208,7 +208,7 @@ typedef struct
 } motor_t;
 
 #define ENCODER_TIMER &htim8
-#define ENCODER_ERROR_RANGE 10 // encoder error max range
+#define ENCODER_ERROR_RANGE 100 // encoder error max range
 
 typedef struct
 {
@@ -244,6 +244,7 @@ typedef struct
     uint32_t Step_Uncap_Lift_Get_Lid;    // Distance of cap removal lifting motor descending
     uint32_t Step_Uncap_Lift_Close_Lid;  // Distance of cover lifting motor descending to close cover
     uint32_t Step_Uncap_Close_Gripper;   // Capping jaw motor clamping step parameters
+    uint16_t Step_Shake_Lift_Top_Add;
 } Firmware_parameter_t;
 
 

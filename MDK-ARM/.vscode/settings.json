@@ -18,6 +18,8 @@
         "sensor.h": "c",
         "process.h": "c",
         "stmflash.h": "c",
-        "24cxx.h": "c"
+        "24cxx.h": "c",
+        "usart.h": "c",
+        "can.h": "c"
     }
 }

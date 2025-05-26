@@ -159,7 +159,8 @@ Firmware_parameter_t firmware_parameter = {.Step_Extraction = 5000,
                                            .Step_Uncap_Close_Gripper = 30000,
                                            .Step_Uncap_Inside_Get_Lid = 27000,
                                            .Step_Uncap_Lift_Close_Lid = 84000,
-                                           .Step_Uncap_Lift_Get_Lid = 80000};
+                                           .Step_Uncap_Lift_Get_Lid = 80000,
+                                           .Step_Shake_Lift_Top_Add=2000};
 
 /**********************************************************************************
  * @brief     motor pulse output timer control
@@ -650,7 +651,7 @@ void motor_position_control_thread_entry(void *parameter)
                 }
                 else
                 {
-                    motor_movement_ctrl(&motor_shake_lift, DIR_MOTOR_SHAKE_LIFT_TOP, ON, firmware_parameter.Step_Shake_Lift_Get_Toss + 1000, OFF);
+                    motor_movement_ctrl(&motor_shake_lift, DIR_MOTOR_SHAKE_LIFT_TOP, ON, firmware_parameter.Step_Shake_Lift_Get_Toss + firmware_parameter.Step_Shake_Lift_Top_Add, OFF);
                     sensor_flag_before_move[SENSOR_SHAKE_LIFT] = SENSOR_MOTOR_SHAKE_LIFT_UNCHECK;
                 }
                 time_cnt[SENSOR_SHAKE_LIFT] = 0;
@@ -1361,7 +1362,7 @@ void motor_position_control_thread_entry(void *parameter)
                 uint32_t Encoder_difference = 0, Step_difference = 0;
                 Encoder_difference = abs(horizontal_par.encoder.current_position - horizontal_par.encoder.last_position);
                 Step_difference = motor_horizontal.step_count - encoder_error_step;
-                if (abs(Step_difference - Encoder_difference * 1.6f) > 20)
+                if (abs(Step_difference - Encoder_difference * 1.6f) > ENCODER_ERROR_RANGE)
                 {
                     encoder_error_decation_flag++;
                 }

@@ -570,7 +570,7 @@ void process_thread_entry(void *parameter)
                 {
                     debug_printf(LOG_TAG, "Executing scan_cam motor moves error...\n");
                     SEND_REPLY_BUG(0x12);
-                    process_state = PROCESS_NO_RUN;
+                    state = SCAN_CODE_EVENT_SCAN_SEND_CODE;
                 }
                 break;
             }
