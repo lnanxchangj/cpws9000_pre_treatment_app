@@ -20,6 +20,9 @@
         "stmflash.h": "c",
         "24cxx.h": "c",
         "usart.h": "c",
-        "can.h": "c"
+        "can.h": "c",
+        "mj_3000.h": "c",
+        "math.h": "c",
+        "i2c.h": "c"
     }
 }

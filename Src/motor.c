@@ -131,9 +131,9 @@ motor_t motor_horizontal = {
     .pin_step = MOTOR_HORIZONTAL_STEP_PIN,
     .timer = MOTOR_HORIZONTAL_TIM,
     .pwm_channel = MOTOR_HORIZONTAL_TIM_CH,
-    .speed = 600,
-    .accel = 500,
-    .decel = 500,
+    .speed = 400,
+    .accel = 400,
+    .decel = 400,
 };
 
 Horizontal_Par_t horizontal_par = {.cap_count = ENCODER_CAP_COUNT,
@@ -792,6 +792,9 @@ void motor_position_control_thread_entry(void *parameter)
             else if (recv_event & MOTOR_EVENT_HORIZONTAL_RIGHT)
             {
                 // debug_printf(LOG_TAG, "The current task is changed to MOTOR_EVENT_HORIZONTAL_RIGHT\n");
+                motor_horizontal.speed=200;
+                    motor_horizontal.accel=400;
+                    motor_horizontal.decel=400;
                 motor_movement_ctrl(&motor_horizontal, DIR_MOTOR_HORIZONTAL_RIGHT, ON, 62000, OFF);
                 time_cnt[SENSOR_CROSS_RIGHT] = 0;
                 sensor_check_cnt[SENSOR_CROSS_RIGHT] = 0;
@@ -1332,6 +1335,10 @@ void motor_position_control_thread_entry(void *parameter)
                     __HAL_TIM_SET_COUNTER(&htim8, 0); // reset the encoder count
                     horizontal_par.encoder.overflow_count = 0;
                     motor_horizontal.state_error = 0;
+                    motor_movement_ctrl(&motor_horizontal, DIR_MOTOR_HORIZONTAL_RIGHT, OFF, 0, ON);
+                    motor_horizontal.speed=500;
+                    motor_horizontal.accel=400;
+                    motor_horizontal.decel=400;
                     motor_movement_ctrl(&motor_horizontal, DIR_MOTOR_HORIZONTAL_RIGHT, OFF, 0, OFF);
                     sensor_flag &= ~(ON << SENSOR_CROSS_RIGHT);
                     // }

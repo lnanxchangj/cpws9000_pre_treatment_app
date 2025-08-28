@@ -476,7 +476,7 @@ void process_thread_entry(void *parameter)
                 {
                     // debug_printf(LOG_TAG, "Executing cam front...\n");
                     horizontal_par.encoder.current_position = __HAL_TIM_GET_COUNTER(&htim8) + (horizontal_par.encoder.overflow_count * (int32_t)65536);
-                    if (abs(horizontal_par.scan_count - horizontal_par.encoder.current_position + abs((horizontal_par.current_tube_num - 1) * ENCODER_TUBE_PITCH * 95.25f)) > 50)
+                    if (abs(horizontal_par.scan_count - horizontal_par.encoder.current_position + abs((horizontal_par.current_tube_num - 1) * ENCODER_TUBE_PITCH * 95.25f)) > 150)
                     {
                         debug_printf(LOG_TAG, "Executing horizontal motor moves error...\n");
                         SEND_REPLY_BUG(0x19);
@@ -626,7 +626,7 @@ void process_thread_entry(void *parameter)
                 if (!motor_horizontal.state_run && !motor_shake_lift.state_run)
                 {
                     horizontal_par.encoder.current_position = __HAL_TIM_GET_COUNTER(&htim8) + (horizontal_par.encoder.overflow_count * (int32_t)65536);
-                    if (abs(horizontal_par.shake_count - horizontal_par.encoder.current_position + abs((horizontal_par.current_tube_num - 1) * ENCODER_TUBE_PITCH * 95.25f)) > 50)
+                    if (abs(horizontal_par.shake_count - horizontal_par.encoder.current_position + abs((horizontal_par.current_tube_num - 1) * ENCODER_TUBE_PITCH * 95.25f)) > 150)
                     {
                         // debug_printf(LOG_TAG, ...\n");
                         SEND_REPLY_BUG(0x18);
@@ -951,7 +951,7 @@ void process_thread_entry(void *parameter)
                 if (motor_scan_cam.state_run == HOLD)
                 {
                     // debug_printf(LOG_TAG, "Shake stop: Rotation start...\n");
-                    motor_movement_ctrl(&motor_scan_rotation, CW, ON, 0.5f * SPR, OFF);
+                    motor_movement_ctrl(&motor_scan_rotation, CW, ON, 0.3f * SPR, OFF);
                     state = SHAKE_EVENT_STOP_SHAKE_SCAN_RESET;
                 }
                 break;
@@ -1062,7 +1062,7 @@ void process_thread_entry(void *parameter)
                 if (!motor_horizontal.state_run)
                 {
                     horizontal_par.encoder.current_position = __HAL_TIM_GET_COUNTER(&htim8) + (horizontal_par.encoder.overflow_count * (int32_t)65536);
-                    if (abs(horizontal_par.cap_count - horizontal_par.encoder.current_position + abs((horizontal_par.current_tube_num - 1) * ENCODER_TUBE_PITCH * 95.25f)) > 50)
+                    if (abs(horizontal_par.cap_count - horizontal_par.encoder.current_position + abs((horizontal_par.current_tube_num - 1) * ENCODER_TUBE_PITCH * 95.25f)) > 150)
                     {
                         SEND_REPLY_BUG(0x19);
                         process_state = PROCESS_NO_RUN;
@@ -1203,7 +1203,7 @@ void process_thread_entry(void *parameter)
                 if (!motor_horizontal.state_run)
                 {
                     horizontal_par.encoder.current_position = __HAL_TIM_GET_COUNTER(&htim8) + (horizontal_par.encoder.overflow_count * (int32_t)65536);
-                    if (abs(horizontal_par.cap_count - 6750 - horizontal_par.encoder.current_position + abs((horizontal_par.current_tube_num - 1) * ENCODER_TUBE_PITCH * 95.25f)) > 50)
+                    if (abs(horizontal_par.cap_count - 6750 - horizontal_par.encoder.current_position + abs((horizontal_par.current_tube_num - 1) * ENCODER_TUBE_PITCH * 95.25f)) > 150)
                     {
                         SEND_REPLY_BUG(0x19);
                         process_state = PROCESS_NO_RUN;
@@ -1476,7 +1476,7 @@ void process_thread_entry(void *parameter)
                 {
                     // debug_printf(LOG_TAG, "Executing scan cam motor moves ...\n");
                     horizontal_par.encoder.current_position = __HAL_TIM_GET_COUNTER(&htim8) + (horizontal_par.encoder.overflow_count * (int32_t)65536);
-                    if (abs(horizontal_par.scan_count - horizontal_par.encoder.current_position + abs((horizontal_par.current_tube_num - 1) * ENCODER_TUBE_PITCH * 95.25f)) > 50)
+                    if (abs(horizontal_par.scan_count - horizontal_par.encoder.current_position + abs((horizontal_par.current_tube_num - 1) * ENCODER_TUBE_PITCH * 95.25f)) > 150)
                     {
                         debug_printf(LOG_TAG, "Executing horizontal motor moves error...\n");
                         SEND_REPLY_BUG(0x19);
@@ -1584,7 +1584,7 @@ void process_thread_entry(void *parameter)
                 if (!motor_horizontal.state_run)
                 {
                     horizontal_par.encoder.current_position = __HAL_TIM_GET_COUNTER(&htim8) + (horizontal_par.encoder.overflow_count * (int32_t)65536);
-                    if (abs(horizontal_par.shake_count - horizontal_par.encoder.current_position + abs((horizontal_par.current_tube_num - 1) * ENCODER_TUBE_PITCH * 95.25f)) > 50)
+                    if (abs(horizontal_par.shake_count - horizontal_par.encoder.current_position + abs((horizontal_par.current_tube_num - 1) * ENCODER_TUBE_PITCH * 95.25f)) > 150)
                     {
                         debug_printf(LOG_TAG, "Executing horizontal motor moves error...\n");
                         SEND_REPLY_BUG(0x19);
@@ -1620,7 +1620,7 @@ void process_thread_entry(void *parameter)
                 if (!motor_horizontal.state_run)
                 {
                     horizontal_par.encoder.current_position = __HAL_TIM_GET_COUNTER(&htim8) + (horizontal_par.encoder.overflow_count * (int32_t)65536);
-                    if (abs(horizontal_par.scan_count - horizontal_par.encoder.current_position + abs((horizontal_par.current_tube_num - 1) * ENCODER_TUBE_PITCH * 95.25f)) > 50)
+                    if (abs(horizontal_par.scan_count - horizontal_par.encoder.current_position + abs((horizontal_par.current_tube_num - 1) * ENCODER_TUBE_PITCH * 95.25f)) > 150)
                     {
                         debug_printf(LOG_TAG, "Executing horizontal motor moves error...\n");
                         SEND_REPLY_BUG(0x19);
@@ -1648,7 +1648,7 @@ void process_thread_entry(void *parameter)
                     }
                     else
                     {
-                        motor_movement_ctrl(&motor_scan_rotation, CCW, ON, 0.5f * SPR, OFF);
+                        motor_movement_ctrl(&motor_scan_rotation, CCW, ON, 0.3f * SPR, OFF);
                         time_cnt = 0;
                         state = SHAKE_SENSOR_SCAN_EVENT_ROTATION_START;
                     }
@@ -1678,7 +1678,7 @@ void process_thread_entry(void *parameter)
                 if (!motor_horizontal.state_run)
                 {
                     horizontal_par.encoder.current_position = __HAL_TIM_GET_COUNTER(&htim8) + (horizontal_par.encoder.overflow_count * (int32_t)65536);
-                    if (abs(horizontal_par.shake_count - horizontal_par.encoder.current_position + abs((horizontal_par.current_tube_num - 1) * ENCODER_TUBE_PITCH * 95.25f)) > 50)
+                    if (abs(horizontal_par.shake_count - horizontal_par.encoder.current_position + abs((horizontal_par.current_tube_num - 1) * ENCODER_TUBE_PITCH * 95.25f)) > 150)
                     {
                         debug_printf(LOG_TAG, "Executing horizontal motor moves error...\n");
                         SEND_REPLY_BUG(0x19);
@@ -1750,7 +1750,7 @@ void process_thread_entry(void *parameter)
                 if (!motor_horizontal.state_run)
                 {
                     horizontal_par.encoder.current_position = __HAL_TIM_GET_COUNTER(&htim8) + (horizontal_par.encoder.overflow_count * (int32_t)65536);
-                    if (abs(horizontal_par.shake_count - horizontal_par.encoder.current_position + abs((horizontal_par.current_tube_num - 1) * ENCODER_TUBE_PITCH * 95.25f)) > 50)
+                    if (abs(horizontal_par.shake_count - horizontal_par.encoder.current_position + abs((horizontal_par.current_tube_num - 1) * ENCODER_TUBE_PITCH * 95.25f)) > 150)
                     {
                         debug_printf(LOG_TAG, "Executing horizontal motor moves error...\n");
                         SEND_REPLY_BUG(0x19);
@@ -1758,7 +1758,7 @@ void process_thread_entry(void *parameter)
                     }
                     else
                     {
-                        rt_thread_mdelay(50);
+                        rt_thread_mdelay(500);
                         horizontal_par.tube_exist[horizontal_par.current_tube_num - 1] = sensor_state_check(SENSOR_SHAKE_TUBETEST);
                         time_cnt = 0;
                         horizontal_par.current_tube_num++;
@@ -1852,6 +1852,7 @@ static int process_sample(int arg, char *argv[])
     case 12:
         rt_event_send(process_event, PROCESS_EVENT_SHAKE_SENSOR_SCAN_ALL);
         break;
+
 #endif
     default:
         break;
