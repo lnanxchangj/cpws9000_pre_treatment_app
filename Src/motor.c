@@ -1336,7 +1336,7 @@ void motor_position_control_thread_entry(void *parameter)
                     horizontal_par.encoder.overflow_count = 0;
                     motor_horizontal.state_error = 0;
                     motor_movement_ctrl(&motor_horizontal, DIR_MOTOR_HORIZONTAL_RIGHT, OFF, 0, ON);
-                    motor_horizontal.speed=500;
+                    motor_horizontal.speed=400;
                     motor_horizontal.accel=400;
                     motor_horizontal.decel=400;
                     motor_movement_ctrl(&motor_horizontal, DIR_MOTOR_HORIZONTAL_RIGHT, OFF, 0, OFF);
