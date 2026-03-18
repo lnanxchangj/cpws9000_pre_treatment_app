@@ -10,6 +10,7 @@ rt_event_t process_event;
 static rt_thread_t process_thread_id = RT_NULL;
 static process_state_t process_state = PROCESS_NO_RUN;
 static state_t state = EMPTY;
+static uint8_t shake_process_tube_check_scan_flag = 0;
 
 void process_thread_entry(void *parameter)
 {
@@ -655,7 +656,7 @@ void process_thread_entry(void *parameter)
 #if USE_SHAKE_TUBE_SENSOR
                 static uint8_t sensor_state = 0;
                 static uint8_t state_cnt = 0;
-                if (time_cnt > 50)
+                if (time_cnt > 20)
                 {
                     if (sensor_state == sensor_state_check(SENSOR_SHAKE_TUBETEST))
                     {
@@ -759,6 +760,7 @@ void process_thread_entry(void *parameter)
                     if (sensor_state_check(SENSOR_SHAKE_LIFT) == SENSOR_MOTOR_SHAKE_LIFT_CHECK)
                     {
                         motor_movement_ctrl(&motor_shake_lift, DIR_MOTOR_SHAKE_LIFT_TOP, ON, firmware_parameter.Step_Shake_Range, OFF);
+                        time_cnt = 0;
                         state = SHAKE_EVENT_RUNNIG_DOWN;
                     }
                     else
@@ -881,6 +883,7 @@ void process_thread_entry(void *parameter)
                 {
                     // debug_printf(LOG_TAG, "Shake stop: Slight adjustment behind...\n");
                     motor_movement_ctrl(&motor_shake_front_behind, DIR_MOTOR_SHAKE_F_B_BEHIND, ON, SPR, OFF);
+                    time_cnt = 0;
                     state = SHAKE_EVENT_STOP_SHAKE_TEST_TUBE;
                 }
                 break;
@@ -891,7 +894,7 @@ void process_thread_entry(void *parameter)
 #if USE_SHAKE_TUBE_SENSOR
                 static uint8_t sensor_state = 0;
                 static uint8_t state_cnt = 0;
-                if (time_cnt > 50)
+                if (time_cnt > 20)
                 {
                     if (sensor_state == sensor_state_check(SENSOR_SHAKE_TUBETEST))
                     {
@@ -951,7 +954,9 @@ void process_thread_entry(void *parameter)
                 if (motor_scan_cam.state_run == HOLD)
                 {
                     // debug_printf(LOG_TAG, "Shake stop: Rotation start...\n");
-                    motor_movement_ctrl(&motor_scan_rotation, CW, ON, 0.3f * SPR, OFF);
+                    motor_movement_ctrl(&motor_scan_rotation, CW, ON, 2.0f * SPR, OFF);
+                    rt_event_send(camera_event, CAMERA_EVENT_SCAN_TUBE);
+                    time_cnt = 0;
                     state = SHAKE_EVENT_STOP_SHAKE_SCAN_RESET;
                 }
                 break;
@@ -959,10 +964,40 @@ void process_thread_entry(void *parameter)
 
             case SHAKE_EVENT_STOP_SHAKE_SCAN_RESET:
             {
-                if (!motor_scan_rotation.state_run)
+                // if (!motor_scan_rotation.state_run)
+                // {
+                //     // debug_printf(LOG_TAG, "Shake stop: Scan reset...\n");
+                //     rt_event_send(motor_position_control_event, MOTOR_EVENT_SCAN_CAM_BEHIND);
+                //     state = SHAKE_EVENT_STOP_HORIZONTAL_SHAKE_AGAIN;
+                // }
+
+                if (camera_finish)
                 {
-                    // debug_printf(LOG_TAG, "Shake stop: Scan reset...\n");
+                    // debug_printf(LOG_TAG, "Executing camera finish...\n");
+                    motor_movement_ctrl(&motor_scan_rotation, CCW, OFF, 0, OFF);
                     rt_event_send(motor_position_control_event, MOTOR_EVENT_SCAN_CAM_BEHIND);
+                    time_cnt = 0;
+                    camera_finish = 0;
+                    shake_process_tube_check_scan_flag = 1;
+                    state = SHAKE_EVENT_STOP_HORIZONTAL_SHAKE_AGAIN;
+                }
+                else if (time_cnt == 200)
+                {
+                    // debug_printf(LOG_TAG, "Executing camera scan code stop...\n");
+                    motor_movement_ctrl(&motor_scan_rotation, CCW, OFF, 0, OFF);
+                }
+                else if (time_cnt == 400)
+                {
+                    // debug_printf(LOG_TAG, "Executing rotation and camera start again...\n");
+                    motor_movement_ctrl(&motor_scan_rotation, CCW, ON, 2 * SPR, OFF);
+                }
+                else if (time_cnt == 600)
+                {
+                    // debug_printf(LOG_TAG, "Executing camera can't scan code...\n");
+                    motor_movement_ctrl(&motor_scan_rotation, CCW, OFF, 0, OFF);
+                    rt_event_send(motor_position_control_event, MOTOR_EVENT_SCAN_CAM_BEHIND);
+                    time_cnt = 0;
+                    shake_process_tube_check_scan_flag = 0;
                     state = SHAKE_EVENT_STOP_HORIZONTAL_SHAKE_AGAIN;
                 }
                 break;
@@ -974,6 +1009,7 @@ void process_thread_entry(void *parameter)
                 {
                     // debug_printf(LOG_TAG, "Shake stop: Horizontal shake again...\n");
                     rt_event_send(motor_position_control_event, MOTOR_EVENT_HORIZONTAL_SHAKE);
+                    time_cnt = 0;
                     state = SHAKE_EVENT_STOP_SHAKE_TEST_TUBE_AGAIN;
                 }
                 break;
@@ -985,7 +1021,7 @@ void process_thread_entry(void *parameter)
                 {
                     static uint8_t sensor_state = 0;
                     static uint8_t state_cnt = 0;
-                    if (time_cnt > 50)
+                    if (time_cnt > 20)
                     {
                         if (sensor_state == sensor_state_check(SENSOR_SHAKE_TUBETEST))
                         {
@@ -998,8 +1034,9 @@ void process_thread_entry(void *parameter)
                         }
                         if (state_cnt > 10)
                         {
-                            if (horizontal_par.tube_exist[horizontal_par.current_tube_num - 1] == sensor_state)
+                            if (horizontal_par.tube_exist[horizontal_par.current_tube_num - 1] == sensor_state && shake_process_tube_check_scan_flag)
                             {
+                                shake_process_tube_check_scan_flag = 0;
                                 rt_event_send(motor_position_control_event, MOTOR_EVENT_SHAKE_LIFT_TOP);
                                 // debug_printf(LOG_TAG, "Shake stop: Tube is exist shake is over...\n");
                                 state = SHAKE_EVENT_STOP_SHAKE_SEND_CODE;
