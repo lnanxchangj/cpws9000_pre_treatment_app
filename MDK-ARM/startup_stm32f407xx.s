@@ -157,7 +157,7 @@ __Vectors       DCD     __initial_sp               ; Top of Stack
                 DCD     0                                 ; Reserved				                              
                 DCD     HASH_RNG_IRQHandler               ; Hash and Rng
                 DCD     FPU_IRQHandler                    ; FPU
-                
+                DCD     0                                 ; Reserved
                                          
 __Vectors_End
 
