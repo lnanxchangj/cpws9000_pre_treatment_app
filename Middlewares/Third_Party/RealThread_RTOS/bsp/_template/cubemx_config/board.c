@@ -74,7 +74,7 @@ static UART_HandleTypeDef UartHandle;
 static int uart_init(void)
 {
     /* TODO: Please modify the UART port number according to your needs */
-    UartHandle.Instance = UART4;
+    UartHandle.Instance = UART5;
     UartHandle.Init.BaudRate = 115200;
     UartHandle.Init.WordLength = UART_WORDLENGTH_8B;
     UartHandle.Init.StopBits = UART_STOPBITS_1;

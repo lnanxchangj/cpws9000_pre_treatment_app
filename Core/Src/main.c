@@ -122,6 +122,7 @@ int main(void)
   MX_TIM8_Init();
   MX_I2C2_Init();
   MX_RTC_Init();
+  MX_UART5_Init();
   /* USER CODE BEGIN 2 */
   DeviceInfo_Init();
   return 0;
