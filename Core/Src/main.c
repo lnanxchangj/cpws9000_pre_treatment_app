@@ -30,6 +30,7 @@
 #include "motor.h"
 #include "stmflash.h"
 #include "can_init.h"
+#include "boot.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -122,6 +123,7 @@ int main(void)
   MX_I2C2_Init();
   MX_RTC_Init();
   /* USER CODE BEGIN 2 */
+  DeviceInfo_Init();
   return 0;
 }
 INIT_BOARD_EXPORT(cubemx_board_init);
