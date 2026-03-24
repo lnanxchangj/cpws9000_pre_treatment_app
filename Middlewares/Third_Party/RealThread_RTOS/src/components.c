@@ -140,7 +140,8 @@ extern int $Super$$main(void);
 /* re-define main function */
 int $Sub$$main(void)
 {
-    SCB->VTOR = FLASH_APP1_ADDR;
+    extern const unsigned long __Vectors[];
+    SCB->VTOR = (unsigned long)&__Vectors[0];
     rtthread_startup();
     return 0;
 }

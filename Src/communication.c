@@ -789,9 +789,9 @@ static void communication_assignment(struct communication_obj *communication_obj
 
     case T_BOOTLOADER:
     {
-        debug_printf(LOG_TAG, "order is T_BOOTLOADER\n");
-        test_write(UPDATA_STATE, UPDATA_ON);
-        HAL_NVIC_SystemReset();
+        // debug_printf(LOG_TAG, "order is T_BOOTLOADER\n");
+        // test_write(UPDATA_STATE, UPDATA_ON);
+        // HAL_NVIC_SystemReset();
         break;
     }
 
@@ -1209,6 +1209,8 @@ static int bsp_communication_init(void)
 }
 
 INIT_DEVICE_EXPORT(bsp_communication_init);
+#define UPGRADE_FLAG_VALUE (0xDEADBEEF)
+#define RTC_BKP_DR0_ADDR (0x40002850)
 /**********************************************************************************
  * @brief     Receive CAN message callback function
  * @author    xx
@@ -1224,7 +1226,19 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
     {
         Error_Handler();
     }
-
+    if ((RxHeader.IDE == CAN_ID_EXT) &&
+        (RxHeader.ExtId == 0x66A) &&
+        (RxData[0] == 0xFF) &&
+        (RxHeader.DLC == 2))
+    {
+        __HAL_RCC_PWR_CLK_ENABLE();
+        PWR->CR |= PWR_CR_DBP;
+        __HAL_RCC_RTC_ENABLE();
+        *(volatile uint32_t *)RTC_BKP_DR0_ADDR = UPGRADE_FLAG_VALUE;
+        #define SCB_AIRCR (*(volatile unsigned long *)0xE000ED0C)
+  #define SCB_RESET_VALUE 0x05FA0004
+  SCB_AIRCR = SCB_RESET_VALUE;
+    }
     if (rt_mq_send(communication_obj_t.communication_message_queue, RxData, sizeof(RxData)) != RT_EOK)
     {
         debug_error(LOG_TAG, "Failed to send to message queue.\n");
