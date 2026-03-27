@@ -40,8 +40,8 @@ typedef enum {
 extern "C" {
 #endif
 
-/** \brief 检测升级激活请求 (主循环中周期性调用) */
-void BootComCheckActivationRequest(void);
+/** \brief 启动RS232中断接收Boot检测 (初始化时调用一次) */
+void BootComRs232Start(void);
 
 /** \brief 请求进入 Bootloader 升级模式 (设置RTC标志位后软复位) */
 void RequestEnterBootloaderMode(void);

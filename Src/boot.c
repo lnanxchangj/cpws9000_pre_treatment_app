@@ -2,9 +2,6 @@
 #include "stm32f4xx_hal.h"
 #include "stm32f4xx_hal_pwr.h"
 
-/** \brief UART接收超时 (ms), 从收到第一个字节开始计时 */
-#define RS232_CTO_RX_PACKET_TIMEOUT_MS (100u)
-
 /** \brief 串口 CTO 最大数据长度 (不含长度字节和校验字节) */
 #define RS232_CTO_RX_MAX_DATA (129u)
 
@@ -13,7 +10,7 @@
 // ** \return    The 32-bit value stored in RTC_BKP_DR0.
 // **
 // ****************************************************************************************/
-//static uint32_t RTC_BKP_DR0_Read(void)
+// static uint32_t RTC_BKP_DR0_Read(void)
 //{
 //    return *(volatile uint32_t *)RTC_BKP_DR0_ADDR;
 //} /*** end of RTC_BKP_DR0_Read ***/
@@ -112,73 +109,73 @@ static void Flash_WriteWord(uint32_t addr, uint32_t value)
 /****************************************************************************************
  *   P U B L I C   F U N C T I O N S
  ****************************************************************************************/
+
 #if (BOOT_COM_RS232_ENABLE > 0)
-static unsigned char Rs232ReceiveByte(unsigned char *data)
-{
-    if (HAL_UART_Receive(&huart4, data, 1, 0) == HAL_OK)
-    {
-        return 1;
-    }
-    return 0;
-}
-#endif
+/** \brief RS232中断接收状态机所需的静态变量 */
+static volatile uint8_t rs232RxByte;
+static volatile uint8_t xcpCtoReqPacket[RS232_CTO_RX_MAX_DATA + 1];
+static volatile uint8_t xcpCtoRxLength;
+static volatile uint8_t xcpCtoRxInProgress;
 
 /**
- * @brief      检测升级激活请求（仅处理RS232，CAN由中断处理）
- * @note       CAN使用中断方式，无需轮询。此函数仅处理RS232的轮询检测。
+ * @brief      启动RS232中断接收（接收第一个字节）
+ * @note       需要在系统初始化完成后调用一次
  */
-void BootComCheckActivationRequest(void)
+void BootComRs232Start(void)
 {
-#if (BOOT_COM_RS232_ENABLE > 0)
-    static unsigned char xcpCtoReqPacket[RS232_CTO_RX_MAX_DATA + 1];
-    static unsigned char xcpCtoRxLength;
-    static unsigned char xcpCtoRxInProgress = 0;
-    static unsigned long xcpCtoRxStartTime = 0;
+    xcpCtoRxInProgress = 0;
+    xcpCtoRxLength = 0;
+    HAL_UART_Receive_IT(&huart4, (uint8_t *)&rs232RxByte, 1);
+}
+
+/**
+ * @brief      UART接收完成回调（中断上下文）
+ * @details    实现XCP协议帧的中断接收状态机：
+ *             1. 首字节为长度字段
+ *             2. 后续字节为数据
+ *             3. 检测到 XCP CONNECT (0xFF + 长度2) 后触发进入Bootloader
+ */
+void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
+{
+    if (huart->Instance != UART4)
+    {
+        return;
+    }
 
     if (xcpCtoRxInProgress == 0)
     {
-        /* 等待接收第一个字节 (长度字段) */
-        if (Rs232ReceiveByte(&xcpCtoReqPacket[0]) == 1)
+        /* 第一个字节是长度字段 */
+        if ((rs232RxByte > 0) && (rs232RxByte <= RS232_CTO_RX_MAX_DATA))
         {
-            if ((xcpCtoReqPacket[0] > 0) &&
-                (xcpCtoReqPacket[0] <= RS232_CTO_RX_MAX_DATA))
-            {
-                xcpCtoRxStartTime = HAL_GetTick();
-                xcpCtoRxInProgress = 1;
-                xcpCtoRxLength = 0;
-            }
+            xcpCtoReqPacket[0] = rs232RxByte;
+            xcpCtoRxLength = 0;
+            xcpCtoRxInProgress = 1;
         }
     }
     else
     {
-        /* 接收后续数据字节 */
-        if (Rs232ReceiveByte(&xcpCtoReqPacket[xcpCtoRxLength + 1]) == 1)
-        {
-            xcpCtoRxLength++;
+        /* 后续数据字节 */
+        xcpCtoReqPacket[xcpCtoRxLength + 1] = rs232RxByte;
+        xcpCtoRxLength++;
 
-            /* 检查是否接收完整 */
-            if (xcpCtoRxLength == xcpCtoReqPacket[0])
-            {
-                xcpCtoRxInProgress = 0;
-
-                /* 判断是否为 XCP CONNECT: 命令码=0xFF, 数据长度=2 */
-                if ((xcpCtoReqPacket[1] == 0xFF) && (xcpCtoRxLength == 2))
-                {
-                    RequestEnterBootloaderMode();
-                }
-            }
-        }
-        else
+        /* 检查是否接收完整 */
+        if (xcpCtoRxLength == xcpCtoReqPacket[0])
         {
-            /* 接收超时, 放弃当前包 */
-            if ((HAL_GetTick() - xcpCtoRxStartTime) > RS232_CTO_RX_PACKET_TIMEOUT_MS)
+            xcpCtoRxInProgress = 0;
+
+            /* 判断是否为 XCP CONNECT: 命令码=0xFF, 数据长度=2 */
+            if ((xcpCtoReqPacket[1] == 0xFF) && (xcpCtoRxLength == 2))
             {
-                xcpCtoRxInProgress = 0;
+                RequestEnterBootloaderMode();
+                return;
             }
         }
     }
-#endif
+
+    /* 继续接收下一个字节 */
+    HAL_UART_Receive_IT(&huart4, (uint8_t *)&rs232RxByte, 1);
 }
+#endif
 
 /**
  * @brief      请求进入 Bootloader 升级模式

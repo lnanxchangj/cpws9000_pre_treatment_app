@@ -125,6 +125,7 @@ int main(void)
   MX_UART5_Init();
   /* USER CODE BEGIN 2 */
   DeviceInfo_Init();
+  BootComRs232Start();
   return 0;
 }
 INIT_BOARD_EXPORT(cubemx_board_init);

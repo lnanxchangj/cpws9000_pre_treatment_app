@@ -5,6 +5,7 @@
 #include "mj_3000.h"
 #include "motor.h"
 #include "stmflash.h"
+#include "boot.h"
 
 #define LOG_TAG "communication:"
 
@@ -1209,8 +1210,6 @@ static int bsp_communication_init(void)
 }
 
 INIT_DEVICE_EXPORT(bsp_communication_init);
-#define UPGRADE_FLAG_VALUE (0xDEADBEEF)
-#define RTC_BKP_DR0_ADDR (0x40002850)
 /**********************************************************************************
  * @brief     Receive CAN message callback function
  * @author    xx
@@ -1224,23 +1223,18 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
 
     if (HAL_CAN_GetRxMessage(hcan, CAN_RX_FIFO0, &RxHeader, RxData) != HAL_OK)
     {
-        Error_Handler();
+        return;
     }
+
+    /* Check for OpenBLT XCP CONNECT command via CAN: ExtID=0x66A, DLC=2, data[0]=0xFF */
     if ((RxHeader.IDE == CAN_ID_EXT) &&
-        (RxHeader.ExtId == 0x66A) &&
+        (RxHeader.ExtId == (BOOT_COM_CAN_RX_MSG_ID & 0x1FFFFFFF)) &&
         (RxData[0] == 0xFF) &&
         (RxHeader.DLC == 2))
     {
-        __HAL_RCC_PWR_CLK_ENABLE();
-        PWR->CR |= PWR_CR_DBP;
-        __HAL_RCC_RTC_ENABLE();
-        *(volatile uint32_t *)RTC_BKP_DR0_ADDR = UPGRADE_FLAG_VALUE;
-        #define SCB_AIRCR (*(volatile unsigned long *)0xE000ED0C)
-  #define SCB_RESET_VALUE 0x05FA0004
-  SCB_AIRCR = SCB_RESET_VALUE;
+        RequestEnterBootloaderMode();
+        return;
     }
-    if (rt_mq_send(communication_obj_t.communication_message_queue, RxData, sizeof(RxData)) != RT_EOK)
-    {
-        debug_error(LOG_TAG, "Failed to send to message queue.\n");
-    }
+
+    rt_mq_send(communication_obj_t.communication_message_queue, RxData, sizeof(RxData));
 }
