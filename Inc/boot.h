@@ -7,7 +7,7 @@
 #define BOOT_COM_RS232_ENABLE            (1)
 #define BOOT_COM_CAN_ENABLE              (1)
 
-#define BOOT_COM_CAN_RX_MSG_ID           (0x66A | 0x80000000)
+#define BOOT_COM_CAN_RX_MSG_ID           (0x66B | 0x80000000)
 #define RTC_BKP_DR0_ADDR                 (0x40002850)
 #define UPGRADE_FLAG_VALUE               (0xDEADBEEF)
 
@@ -31,8 +31,8 @@ typedef enum {
 // 固件版本
 #define FW_VERSION_MAJOR    1
 #define FW_VERSION_MINOR    1
-#define FW_VERSION_REVISION 1
-#define FW_VERSION_BUILD    3
+#define FW_VERSION_REVISION 2
+#define FW_VERSION_BUILD    0
 
 #define DRIVE_NAME "CWPS_9000_TEST_MODULE"
 

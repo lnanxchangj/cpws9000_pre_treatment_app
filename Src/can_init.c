@@ -35,21 +35,45 @@ static void BSP_CAN_ConfigFilter(void)
 {
     CAN_FilterTypeDef sFilterConfig;
 
-    // Configure filter parameters
+    // Filter Bank 0: Accept extended IDs 0x000-0x03F
+    // Mask: match ID[28:6] and IDE, don't care ID[5:0] and RTR
+    // FilterID = 0x000 (extended, IDE=1)  => FilterIdHigh=0x0000, FilterIdLow=0x0004
+    // Mask: ID[28:6]=1, IDE=1, ID[5:0]=0, RTR=0  => FilterMaskIdHigh=0xFFFF, FilterMaskIdLow=0xFE04
     sFilterConfig.FilterBank = 0;
     sFilterConfig.FilterMode = CAN_FILTERMODE_IDMASK;
     sFilterConfig.FilterScale = CAN_FILTERSCALE_32BIT;
     sFilterConfig.FilterIdHigh = 0x0000;
-    sFilterConfig.FilterIdLow = 0x0000;
-    sFilterConfig.FilterMaskIdHigh = 0x0000;
-    sFilterConfig.FilterMaskIdLow = 0x0000;
+    sFilterConfig.FilterIdLow = 0x0004;
+    sFilterConfig.FilterMaskIdHigh = 0xFFFF;
+    sFilterConfig.FilterMaskIdLow = 0xFE04;
     sFilterConfig.FilterFIFOAssignment = CAN_FILTER_FIFO0;
     sFilterConfig.FilterActivation = ENABLE;
     sFilterConfig.SlaveStartFilterBank = 14;
 
     if (HAL_CAN_ConfigFilter(&hcan1, &sFilterConfig) != HAL_OK)
     {
-        debug_error(LOG_TAG, "CAN ConfigFilter error\n");
+        debug_error(LOG_TAG, "CAN ConfigFilter bank0 error\n");
+        Error_Handler();
+    }
+
+    // Filter Bank 1: Accept extended ID 0x66B (XCP bootloader response)
+    // Exact match: all ID bits and IDE must match
+    // FilterID = 0x66B (extended, IDE=1)  => FilterIdHigh=0x0000, FilterIdLow=0x335C
+    // Mask: all ID bits must match, IDE=1, RTR don't care  => FilterMaskIdHigh=0xFFFF, FilterMaskIdLow=0xFFFC
+    sFilterConfig.FilterBank = 1;
+    sFilterConfig.FilterMode = CAN_FILTERMODE_IDMASK;
+    sFilterConfig.FilterScale = CAN_FILTERSCALE_32BIT;
+    sFilterConfig.FilterIdHigh = 0x0000;
+    sFilterConfig.FilterIdLow = 0x335C;
+    sFilterConfig.FilterMaskIdHigh = 0xFFFF;
+    sFilterConfig.FilterMaskIdLow = 0xFFFC;
+    sFilterConfig.FilterFIFOAssignment = CAN_FILTER_FIFO0;
+    sFilterConfig.FilterActivation = ENABLE;
+    sFilterConfig.SlaveStartFilterBank = 14;
+
+    if (HAL_CAN_ConfigFilter(&hcan1, &sFilterConfig) != HAL_OK)
+    {
+        debug_error(LOG_TAG, "CAN ConfigFilter bank1 error\n");
         Error_Handler();
     }
 }

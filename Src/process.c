@@ -1176,9 +1176,17 @@ void process_thread_entry(void *parameter)
             {
                 if (motor_cap_gripper.state_run == HOLD)
                 {
-                    rt_event_send(motor_position_control_event, MOTOR_EVENT_CAP_LIFT_TOP);
-                    time_cnt = 0;
-                    state = COVER_REMOVE_EVENT_TOP_ALITTLE;
+                    if (sensor_state_check(SENSOR_CAP_CLAMPING) == SENSOR_MOTOR_CAP_GRIPPER_CHECK)
+                    {
+                        SEND_REPLY_BUG(0x17);
+                        process_state = PROCESS_NO_RUN;
+                    }
+                    else
+                    {
+                        rt_event_send(motor_position_control_event, MOTOR_EVENT_CAP_LIFT_TOP);
+                        time_cnt = 0;
+                        state = COVER_REMOVE_EVENT_TOP_ALITTLE;
+                    }
                 }
                 else if (time_cnt > 1000)
                 {

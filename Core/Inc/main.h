@@ -72,7 +72,7 @@ void Error_Handler(void);
 #define debug_printf(file, fmt, ...) rt_kprintf(file fmt, ##__VA_ARGS__)
 
 #define HARDWART_VERSION 2404
-#define SOFTWARE_VERSION "1.1.1.3"
+#define SOFTWARE_VERSION "1.1.2.0"
 
 #define FLASH_APP1_ADDR         0x08020000
 #define FLASH_APP2_ADDR         0x08040000
