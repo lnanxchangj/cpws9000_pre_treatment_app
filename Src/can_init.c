@@ -139,9 +139,16 @@ INIT_DEVICE_EXPORT(BSP_CAN_Init);
  *********************************************************************************/
 void CAN_Send_end(void)
 {
+    uint32_t timeout = 0x000FFFFF;
     // debug_printf(LOG_TAG, "Waiting for CAN transmission to complete...\n");
     while (HAL_CAN_GetTxMailboxesFreeLevel(&hcan1) != 3)
-        ; // Wait until all sending mailboxes are free
+    {
+        if (--timeout == 0)
+        {
+            debug_error(LOG_TAG, "CAN send timeout, bus may be offline\n");
+            return;
+        }
+    }
     // debug_printf(LOG_TAG, "CAN transmission complete.\n");
     return;
 }
