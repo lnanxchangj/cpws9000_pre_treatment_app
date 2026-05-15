@@ -18,6 +18,47 @@ static int encoder_init(void)
 }
 INIT_DEVICE_EXPORT(encoder_init);
 
+/**********************************************************************************
+ * @brief     Horizontal motor encoder-assisted movement
+ *            Stop horizontal motor, read encoder, calculate difference,
+ *            and move to target position.
+ * @param     target_count - target encoder count
+ *********************************************************************************/
+void horizontal_encoder_move(uint32_t target_count)
+{
+    DIR direction = DIR_MOTOR_HORIZONTAL_LEFT;
+
+    motor_movement_ctrl(&motor_horizontal, DIR_MOTOR_HORIZONTAL_LEFT, OFF, 0, OFF);
+
+    horizontal_par.encoder.current_position = __HAL_TIM_GET_COUNTER(&htim8) + (horizontal_par.encoder.overflow_count * (int32_t)65536);
+    horizontal_par.encoder.last_position = horizontal_par.encoder.current_position;
+    horizontal_par.encoder.position_difference = (target_count - horizontal_par.encoder.current_position);
+
+    if (horizontal_par.encoder.position_difference <= 0 - ENCODER_ERROR_RANGE)
+    {
+        horizontal_par.encoder.position_difference = abs(horizontal_par.encoder.position_difference);
+        direction = DIR_MOTOR_HORIZONTAL_RIGHT;
+        horizontal_par.encoder.position_difference = abs(horizontal_par.encoder.position_difference) * 1.6f;
+        horizontal_par.encoder.position_difference -= (horizontal_par.current_tube_num - 1) * ENCODER_TUBE_PITCH * 152.4f;
+    }
+    else
+    {
+        horizontal_par.encoder.position_difference = abs(horizontal_par.encoder.position_difference) * 1.6f;
+        horizontal_par.encoder.position_difference += (horizontal_par.current_tube_num - 1) * ENCODER_TUBE_PITCH * 152.4f;
+    }
+
+    if (horizontal_par.encoder.position_difference <= 0 - ENCODER_ERROR_RANGE)
+    {
+        direction = DIR_MOTOR_HORIZONTAL_LEFT;
+        horizontal_par.encoder.position_difference = abs(horizontal_par.encoder.position_difference);
+        motor_movement_ctrl(&motor_horizontal, direction, ON, (uint32_t)horizontal_par.encoder.position_difference, OFF);
+    }
+    else if (horizontal_par.encoder.position_difference >= 0 + ENCODER_ERROR_RANGE)
+    {
+        motor_movement_ctrl(&motor_horizontal, direction, ON, (uint32_t)horizontal_par.encoder.position_difference, OFF);
+    }
+}
+
 static rt_thread_t encoder_thread_id = RT_NULL;
 rt_event_t encoder_event;
 
@@ -33,135 +74,19 @@ void encoder_thread_entry(void *parameter)
         {
             if (recv_event & MOTOR_EVENT_HORIZONTAL_SCAN)
             {
-                // debug_printf(LOG_TAG, "The current task is changed to MOTOR_EVENT_HORIZONTAL_SCAN\n");
-                motor_movement_ctrl(&motor_horizontal, DIR_MOTOR_HORIZONTAL_LEFT, OFF, 0);
-                DIR direction = DIR_MOTOR_HORIZONTAL_LEFT;
-                encoder_error_step = motor_horizontal.step_count;
-                horizontal_par.encoder.current_position = __HAL_TIM_GET_COUNTER(&htim8) + (horizontal_par.encoder.overflow_count * (int32_t)65536);
-                horizontal_par.encoder.last_position = horizontal_par.encoder.current_position;
-                horizontal_par.encoder.position_difference = (horizontal_par.scan_count - horizontal_par.encoder.current_position);
-                if (horizontal_par.encoder.position_difference <= 0 - ENCODER_ERROR_RANGE)
-                {
-                    horizontal_par.encoder.position_difference = abs(horizontal_par.encoder.position_difference);
-                    direction = DIR_MOTOR_HORIZONTAL_RIGHT;
-                    horizontal_par.encoder.position_difference = abs(horizontal_par.encoder.position_difference) * 1.6f;
-                    horizontal_par.encoder.position_difference -= (horizontal_par.current_tube_num - 1) * ENCODER_TUBE_PITCH * 152.4f;
-                }
-                else
-                {
-                    horizontal_par.encoder.position_difference = abs(horizontal_par.encoder.position_difference) * 1.6f;
-                    horizontal_par.encoder.position_difference += (horizontal_par.current_tube_num - 1) * ENCODER_TUBE_PITCH * 152.4f;
-                }
-                if (horizontal_par.encoder.position_difference <= 0 - ENCODER_ERROR_RANGE)
-                {
-                    direction = DIR_MOTOR_HORIZONTAL_LEFT;
-                    horizontal_par.encoder.position_difference = abs(horizontal_par.encoder.position_difference);
-                    motor_movement_ctrl(&motor_horizontal, direction, ON, (uint32_t)horizontal_par.encoder.position_difference);
-                }
-                else if (horizontal_par.encoder.position_difference >= 0 + ENCODER_ERROR_RANGE)
-                {
-                    motor_movement_ctrl(&motor_horizontal, direction, ON, (uint32_t)horizontal_par.encoder.position_difference);
-                }
-                encoder_error_decation_flag = 1;
+                horizontal_encoder_move(horizontal_par.scan_count);
             }
             else if (recv_event & MOTOR_EVENT_HORIZONTAL_SHAKE)
             {
-                // debug_printf(LOG_TAG, "The current task is changed to MOTOR_EVENT_HORIZONTAL_SHAKE\n");
-                motor_movement_ctrl(&motor_horizontal, DIR_MOTOR_HORIZONTAL_LEFT, OFF, 0);
-                enum DIR direction = DIR_MOTOR_HORIZONTAL_LEFT;
-                encoder_error_step = motor_horizontal.step_count;
-                horizontal_par.encoder.current_position = __HAL_TIM_GET_COUNTER(&htim8) + (horizontal_par.encoder.overflow_count * (int32_t)65536);
-                horizontal_par.encoder.last_position = horizontal_par.encoder.current_position;
-                horizontal_par.encoder.position_difference = (horizontal_par.shake_count - horizontal_par.encoder.current_position);
-                if (horizontal_par.encoder.position_difference <= 0 - ENCODER_ERROR_RANGE)
-                {
-                    horizontal_par.encoder.position_difference = abs(horizontal_par.encoder.position_difference);
-                    direction = DIR_MOTOR_HORIZONTAL_RIGHT;
-                    horizontal_par.encoder.position_difference = abs(horizontal_par.encoder.position_difference) * 1.6f;
-                    horizontal_par.encoder.position_difference -= (horizontal_par.current_tube_num - 1) * ENCODER_TUBE_PITCH * 152.4f;
-                }
-                else
-                {
-                    horizontal_par.encoder.position_difference = abs(horizontal_par.encoder.position_difference) * 1.6f;
-                    horizontal_par.encoder.position_difference += (horizontal_par.current_tube_num - 1) * ENCODER_TUBE_PITCH * 152.4f;
-                }
-                if (horizontal_par.encoder.position_difference <= 0 - ENCODER_ERROR_RANGE)
-                {
-                    direction = DIR_MOTOR_HORIZONTAL_LEFT;
-                    horizontal_par.encoder.position_difference = abs(horizontal_par.encoder.position_difference);
-                    motor_movement_ctrl(&motor_horizontal, direction, ON, (uint32_t)horizontal_par.encoder.position_difference);
-                }
-                else if (horizontal_par.encoder.position_difference >= 0 + ENCODER_ERROR_RANGE)
-                {
-                    motor_movement_ctrl(&motor_horizontal, direction, ON, (uint32_t)horizontal_par.encoder.position_difference);
-                }
-                encoder_error_decation_flag = 1;
+                horizontal_encoder_move(horizontal_par.shake_count);
             }
             else if (recv_event & MOTOR_EVENT_HORIZONTAL_CAP)
             {
-                // debug_printf(LOG_TAG, "The current task is changed to MOTOR_EVENT_HORIZONTAL_CAP\n");
-                motor_movement_ctrl(&motor_horizontal, DIR_MOTOR_HORIZONTAL_LEFT, OFF, 0);
-                enum DIR direction = DIR_MOTOR_HORIZONTAL_LEFT;
-                encoder_error_step = motor_horizontal.step_count;
-                horizontal_par.encoder.current_position = __HAL_TIM_GET_COUNTER(&htim8) + (horizontal_par.encoder.overflow_count * (int32_t)65536);
-                horizontal_par.encoder.last_position = horizontal_par.encoder.current_position;
-                horizontal_par.encoder.position_difference = (horizontal_par.cap_count - horizontal_par.encoder.current_position);
-                if (horizontal_par.encoder.position_difference <= 0 - ENCODER_ERROR_RANGE)
-                {
-                    horizontal_par.encoder.position_difference = abs(horizontal_par.encoder.position_difference);
-                    direction = DIR_MOTOR_HORIZONTAL_RIGHT;
-                    horizontal_par.encoder.position_difference = abs(horizontal_par.encoder.position_difference) * 1.6f;
-                    horizontal_par.encoder.position_difference -= (horizontal_par.current_tube_num - 1) * ENCODER_TUBE_PITCH * 152.4f;
-                }
-                else
-                {
-                    horizontal_par.encoder.position_difference = abs(horizontal_par.encoder.position_difference) * 1.6f;
-                    horizontal_par.encoder.position_difference += (horizontal_par.current_tube_num - 1) * ENCODER_TUBE_PITCH * 152.4f;
-                }
-                if (horizontal_par.encoder.position_difference <= 0 - ENCODER_ERROR_RANGE)
-                {
-                    direction = DIR_MOTOR_HORIZONTAL_LEFT;
-                    horizontal_par.encoder.position_difference = abs(horizontal_par.encoder.position_difference);
-                    motor_movement_ctrl(&motor_horizontal, direction, ON, (uint32_t)horizontal_par.encoder.position_difference);
-                }
-                else if (horizontal_par.encoder.position_difference >= 0 + ENCODER_ERROR_RANGE)
-                {
-                    motor_movement_ctrl(&motor_horizontal, direction, ON, (uint32_t)horizontal_par.encoder.position_difference);
-                }
-                encoder_error_decation_flag = 1;
+                horizontal_encoder_move(horizontal_par.cap_count);
             }
             else if (recv_event & MOTOR_EVENT_HORIZONTAL_INTAKE)
             {
-                // debug_printf(LOG_TAG, "The current task is changed to MOTOR_EVENT_HORIZONTAL_INTAKE\n");
-                motor_movement_ctrl(&motor_horizontal, DIR_MOTOR_HORIZONTAL_LEFT, OFF, 0);
-                enum DIR direction = DIR_MOTOR_HORIZONTAL_LEFT;
-                encoder_error_step = motor_horizontal.step_count;
-                horizontal_par.encoder.current_position = __HAL_TIM_GET_COUNTER(&htim8) + (horizontal_par.encoder.overflow_count * (int32_t)65536);
-                horizontal_par.encoder.last_position = horizontal_par.encoder.current_position;
-                horizontal_par.encoder.position_difference = (horizontal_par.cap_count - 6750 - horizontal_par.encoder.current_position);
-                if (horizontal_par.encoder.position_difference <= 0 - ENCODER_ERROR_RANGE)
-                {
-                    horizontal_par.encoder.position_difference = abs(horizontal_par.encoder.position_difference);
-                    direction = DIR_MOTOR_HORIZONTAL_RIGHT;
-                    horizontal_par.encoder.position_difference = abs(horizontal_par.encoder.position_difference) * 1.6f;
-                    horizontal_par.encoder.position_difference -= (horizontal_par.current_tube_num - 1) * ENCODER_TUBE_PITCH * 152.4f;
-                }
-                else
-                {
-                    horizontal_par.encoder.position_difference = abs(horizontal_par.encoder.position_difference) * 1.6f;
-                    horizontal_par.encoder.position_difference += (horizontal_par.current_tube_num - 1) * ENCODER_TUBE_PITCH * 152.4f;
-                }
-                if (horizontal_par.encoder.position_difference <= 0 - ENCODER_ERROR_RANGE)
-                {
-                    direction = DIR_MOTOR_HORIZONTAL_LEFT;
-                    horizontal_par.encoder.position_difference = abs(horizontal_par.encoder.position_difference);
-                    motor_movement_ctrl(&motor_horizontal, direction, ON, (uint32_t)horizontal_par.encoder.position_difference);
-                }
-                else if (horizontal_par.encoder.position_difference >= 0 + ENCODER_ERROR_RANGE)
-                {
-                    motor_movement_ctrl(&motor_horizontal, direction, ON, (uint32_t)horizontal_par.encoder.position_difference);
-                }
-                encoder_error_decation_flag = 1;
+                horizontal_encoder_move(horizontal_par.cap_count - 6750);
             }
         }
     }
